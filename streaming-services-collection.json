@@ -15,7 +15,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_netflix.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_netflix.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_netflix.png",
         "sources": [
           {
@@ -50,7 +50,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_hulu.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_hulu.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_hulu.png",
         "sources": [
           {
@@ -85,7 +85,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_disney.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/9zcbqSxdsRMZWHYtyCd1nXPr2xq.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_disney.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_disney.png",
         "sources": [
           {
@@ -120,7 +120,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_max.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_max.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_max.png",
         "sources": [
           {
@@ -155,7 +155,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_prime.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/bq28ajZaoMyzEIm6REelqyqtEDZ.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_prime.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_prime.png",
         "sources": [
           {
@@ -190,7 +190,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_apple.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_apple.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_apple.png",
         "sources": [
           {
@@ -225,7 +225,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_paramount.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/mh2UczqEXJJVgqohbyZbHTuxwhL.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_paramount.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_paramount.png",
         "sources": [
           {
@@ -260,7 +260,7 @@
         "hideTitle": true,
         "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_crunchyroll.webp",
         "focusGifEnabled": true,
-        "heroBackdropUrl": "https://image.tmdb.org/t/p/original/xMNH87maNLt9n2bMDYeI6db5VFm.jpg",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_crunchyroll.jpg",
         "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_crunchyroll.png",
         "sources": [
           {

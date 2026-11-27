@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvio Home Mockup</title>
+<style>
+  :root { --bg: #08080b; --text: #f2f2f5; --muted: #a0a0ab; --focus: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, sans-serif; overflow-x: hidden; }
+  .hero { position: relative; height: 62vh; min-height: 320px; overflow: hidden; }
+  .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: opacity .4s; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(8,8,11,.85) 0%, rgba(8,8,11,.2) 55%, rgba(8,8,11,0) 100%),
+                linear-gradient(to top, var(--bg) 0%, rgba(8,8,11,0) 45%); }
+  .hero img.logo { position: absolute; z-index: 1; left: 5%; bottom: 22%; max-width: 38%; max-height: 28%; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+  .hero .label { position: absolute; z-index: 1; left: 5%; bottom: 12%; color: var(--muted); font-size: 14px; }
+  .row { padding: 0 5% 32px; margin-top: -40px; position: relative; z-index: 2; }
+  .row h2 { font-size: 17px; margin: 0 0 12px; font-weight: 600; }
+  .tiles { display: flex; gap: 14px; overflow-x: auto; padding: 8px 4px 12px; scrollbar-width: none; }
+  .tile { flex: 0 0 auto; width: 220px; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; cursor: pointer;
+          outline: 3px solid transparent; outline-offset: 2px; transition: transform .2s, outline-color .2s; background: #1a1a20; border: 0; padding: 0; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile.on { outline-color: var(--focus); transform: scale(1.08); box-shadow: 0 0 24px rgba(255,255,255,.25); }
+  .hint { padding: 0 5% 24px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 600px) { .tile { width: 160px; } .hero img.logo { max-width: 60%; } }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <img class="bg" id="heroBg" alt="">
+    <img class="logo" id="heroLogo" alt="">
+    <div class="label" id="heroLabel"></div>
+  </section>
+  <section class="row">
+    <h2>Streaming Services</h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+  <div class="hint">Hover or click a tile (or use ← → keys) — like moving the TV remote.</div>
+<script>
+  const B = "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/";
+  const T = "https://image.tmdb.org/t/p/original/";
+  const S = [
+    ["Netflix","netflix","9P4IIMYY3HifqeruZq0ZZ9g7YUi","Stranger Things"],
+    ["Hulu","hulu","aJtG4txtmiRHwAAqENQHZvBs6kY","The Bear"],
+    ["Disney+","disney","9zcbqSxdsRMZWHYtyCd1nXPr2xq","The Mandalorian"],
+    ["Max","max","577eXC8wFQT0eUrJcgznSiFPRmk","House of the Dragon"],
+    ["Prime Video","prime","bq28ajZaoMyzEIm6REelqyqtEDZ","The Boys"],
+    ["Apple TV","apple","ixgFmf1X59PUZam2qbAfskx2gQr","Severance"],
+    ["Paramount+","paramount","mh2UczqEXJJVgqohbyZbHTuxwhL","Landman"],
+    ["Crunchyroll","crunchyroll","xMNH87maNLt9n2bMDYeI6db5VFm","Solo Leveling"],
+  ];
+  const wrap = document.getElementById("tiles");
+  const tiles = S.map(([name, slug], i) => {
+    const b = document.createElement("button");
+    b.className = "tile"; b.setAttribute("aria-label", name);
+    b.innerHTML = `<img src="${B}tile_${slug}.jpg" alt="${name}">`;
+    // only real mouse movement selects (scrolling the row under a still pointer shouldn't)
+    b.addEventListener("pointermove", e => { if (e.movementX || e.movementY) select(i); });
+    b.addEventListener("click", () => select(i));
+    wrap.appendChild(b); return b;
+  });
+  let cur = -1;
+  function select(i) {
+    if (i === cur) return;
+    if (cur >= 0) { tiles[cur].classList.remove("on"); tiles[cur].querySelector("img").src = `${B}tile_${S[cur][1]}.jpg`; }
+    cur = i; const [name, slug, bd, show] = S[i];
+    tiles[i].classList.add("on");
+    tiles[i].querySelector("img").src = `${B}slideshow_${slug}.webp`;  // tile plays its slideshow when selected
+    document.getElementById("heroBg").src = `https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_${slug}.jpg`; // big area: refreshed weekly
+    document.getElementById("heroLogo").src = `${B}logo_${slug}.png`;  // big logo on top
+    document.getElementById("heroLabel").textContent = `${name} · ${show}`;
+    tiles[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") select(Math.min(cur + 1, S.length - 1));
+    if (e.key === "ArrowLeft") select(Math.max(cur - 1, 0));
+  });
+  select(2);
+</script>
+</body>
+</html>

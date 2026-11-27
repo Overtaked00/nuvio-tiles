@@ -8,6 +8,7 @@ import json
 import sys
 
 TMDB = "https://image.tmdb.org/t/p/"
+RAW = "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main"
 
 # name, slug, TMDB US watch-provider ids, TMDB backdrop, TMDB network logo
 SERVICES = [
@@ -43,7 +44,9 @@ def build(base=None):
             "hideTitle": hosted,  # logo is baked into the hosted tile
             # slideshow of 4 shows that plays while the tile is selected
             **({"focusGifUrl": f"{base}/images/slideshow_{slug}.webp", "focusGifEnabled": True} if hosted else {}),
-            "heroBackdropUrl": f"{TMDB}original/{backdrop}.jpg",
+            # big picture above the row; replaced weekly by update_hero.py (GitHub Actions).
+            # Served from raw.githubusercontent (5-min cache) so the new picture shows up quickly.
+            "heroBackdropUrl": f"{RAW}/images/hero_{slug}.jpg" if hosted else f"{TMDB}original/{backdrop}.jpg",
             "titleLogoUrl": f"{base}/images/logo_{slug}.png" if hosted else f"{TMDB}w500/{logo}.png",
             "sources": [source("Movies", "MOVIE", providers), source("Series", "TV", providers)],
         })
