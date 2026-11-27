@@ -67,7 +67,8 @@ def pick(rule, used):
     if "networks" in rule:
         # originals with a new episode in the last year (skips old classics like The Wire)
         since = (today - datetime.timedelta(days=365)).isoformat()
-        params.update(with_networks=rule["networks"], **{"air_date.gte": since})
+        params.update(with_networks=rule["networks"], with_original_language="en",
+                      **{"air_date.gte": since})  # TMDB popularity is worldwide; keep US-style picks
     else:
         since = (today - datetime.timedelta(days=90)).isoformat()
         params.update(watch_region="US", with_watch_providers=rule["providers"],
