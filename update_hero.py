@@ -62,12 +62,15 @@ def pick(rule, used):
     """Most popular show for the service with a background picture, not used by another tile."""
     params = dict(sort_by="popularity.desc", include_adult="false", language="en-US",
                   **{"vote_count.gte": 20})
+    today = datetime.date.today()
     if "networks" in rule:
-        params["with_networks"] = rule["networks"]
+        # originals with a new episode in the last year (skips old classics like The Wire)
+        since = (today - datetime.timedelta(days=365)).isoformat()
+        params.update(with_networks=rule["networks"], **{"air_date.gte": since})
     else:
-        recent = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
+        since = (today - datetime.timedelta(days=90)).isoformat()
         params.update(watch_region="US", with_watch_providers=rule["providers"],
-                      with_watch_monetization_types="flatrate", **{"air_date.gte": recent})
+                      with_watch_monetization_types="flatrate", **{"air_date.gte": since})
     for show in get("/discover/tv", **params).get("results", []):
         if show.get("backdrop_path") and show["id"] not in used:
             return show
