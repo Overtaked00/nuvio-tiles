@@ -10,6 +10,7 @@ Needs a free TMDB key in the environment, either:
   TMDB_TOKEN     (v4 "API Read Access Token")
 Runs on GitHub Actions every week (.github/workflows/update-hero.yml).
 """
+import datetime
 import json
 import os
 import sys
@@ -19,16 +20,19 @@ import urllib.request
 API = "https://api.themoviedb.org/3"
 IMG = "https://image.tmdb.org/t/p/w1280"
 
-# slug -> TMDB US watch-provider ids (same as build_collection.py)
+# What counts as "this service's show":
+#   networks  -> the service's own originals (TMDB network ids), e.g. Netflix originals
+#   providers -> anything streaming on it (used for Crunchyroll, which has no originals),
+#                limited to shows with an episode in the last 90 days (what's airing now)
 SERVICES = {
-    "netflix": "8",
-    "hulu": "15",
-    "disney": "337",
-    "max": "1899",
-    "prime": "9",
-    "apple": "350",
-    "paramount": "2303|2616",
-    "crunchyroll": "283",
+    "netflix": {"networks": "213"},
+    "hulu": {"networks": "453"},
+    "disney": {"networks": "2739"},
+    "max": {"networks": "3186|49"},       # HBO Max + HBO
+    "prime": {"networks": "1024"},
+    "apple": {"networks": "2552"},
+    "paramount": {"networks": "4330"},
+    "crunchyroll": {"providers": "283"},
 }
 
 KEY = os.environ.get("TMDB_API_KEY", "").strip()
@@ -54,13 +58,18 @@ def textless_backdrop(show_id, fallback):
     return imgs[0]["file_path"] if imgs else fallback
 
 
-def pick(providers):
-    """Most popular show on the service that has a background picture."""
-    data = get("/discover/tv", watch_region="US", with_watch_providers=providers,
-               with_watch_monetization_types="flatrate", sort_by="popularity.desc",
-               include_adult="false", language="en-US")
-    for show in data.get("results", []):
-        if show.get("backdrop_path"):
+def pick(rule, used):
+    """Most popular show for the service with a background picture, not used by another tile."""
+    params = dict(sort_by="popularity.desc", include_adult="false", language="en-US",
+                  **{"vote_count.gte": 20})
+    if "networks" in rule:
+        params["with_networks"] = rule["networks"]
+    else:
+        recent = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
+        params.update(watch_region="US", with_watch_providers=rule["providers"],
+                      with_watch_monetization_types="flatrate", **{"air_date.gte": recent})
+    for show in get("/discover/tv", **params).get("results", []):
+        if show.get("backdrop_path") and show["id"] not in used:
             return show
     return None
 
@@ -69,10 +78,10 @@ def main():
     if not (KEY or TOKEN):
         sys.exit("Missing TMDB_API_KEY or TMDB_TOKEN")
     os.makedirs("images", exist_ok=True)
-    picked = {}
-    for slug, providers in SERVICES.items():
+    picked, used = {}, set()
+    for slug, rule in SERVICES.items():
         try:
-            show = pick(providers)
+            show = pick(rule, used)
             if not show:
                 print(f"{slug}: no show found, keeping old picture")
                 continue
@@ -85,6 +94,7 @@ def main():
             with open(f"images/hero_{slug}.jpg", "wb") as fh:
                 fh.write(data)
             picked[slug] = show["name"]
+            used.add(show["id"])
             print(f"{slug}: {show['name']}")
         except Exception as e:  # one service failing must not stop the others
             print(f"{slug}: failed ({e}), keeping old picture")
