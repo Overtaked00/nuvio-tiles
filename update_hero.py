@@ -61,6 +61,7 @@ def textless_backdrop(show_id, fallback):
 def pick(rule, used):
     """Most popular show for the service with a background picture, not used by another tile."""
     params = dict(sort_by="popularity.desc", include_adult="false", language="en-US",
+                  without_genres="10763|10764|10767",  # no news, reality or talk shows
                   **{"vote_count.gte": 20})
     today = datetime.date.today()
     if "networks" in rule:
