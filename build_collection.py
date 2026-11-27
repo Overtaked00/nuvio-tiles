@@ -41,6 +41,8 @@ def build(base=None):
             "coverImageUrl": f"{base}/images/tile_{slug}.jpg" if hosted else f"{TMDB}w780/{backdrop}.jpg",
             "tileShape": "LANDSCAPE",
             "hideTitle": hosted,  # logo is baked into the hosted tile
+            # slideshow of 4 shows that plays while the tile is selected
+            **({"focusGifUrl": f"{base}/images/slideshow_{slug}.webp", "focusGifEnabled": True} if hosted else {}),
             "heroBackdropUrl": f"{TMDB}original/{backdrop}.jpg",
             "titleLogoUrl": f"{base}/images/logo_{slug}.png" if hosted else f"{TMDB}w500/{logo}.png",
             "sources": [source("Movies", "MOVIE", providers), source("Series", "TV", providers)],

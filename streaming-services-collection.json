@@ -10,11 +10,13 @@
       {
         "id": "svc-netflix",
         "title": "Netflix",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_netflix.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_netflix.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/wwemzKWzjKYJFfCeiB57q3r4Bcm.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_netflix.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -43,11 +45,13 @@
       {
         "id": "svc-hulu",
         "title": "Hulu",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_hulu.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_hulu.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/pqUTCleNUiTLAVlelGxUgWn1ELh.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_hulu.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -76,11 +80,13 @@
       {
         "id": "svc-disney",
         "title": "Disney+",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/9zcbqSxdsRMZWHYtyCd1nXPr2xq.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_disney.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_disney.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/9zcbqSxdsRMZWHYtyCd1nXPr2xq.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/1edZOYAfoyZyZ3rklNSiUpXX30Q.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_disney.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -109,11 +115,13 @@
       {
         "id": "svc-max",
         "title": "Max",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_max.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_max.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/nmU0UMDJB3dRRQSTUqawzF2Od1a.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_max.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -142,11 +150,13 @@
       {
         "id": "svc-prime",
         "title": "Prime Video",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/bq28ajZaoMyzEIm6REelqyqtEDZ.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_prime.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_prime.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/bq28ajZaoMyzEIm6REelqyqtEDZ.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/w7HfLNm9CWwRmAMU58udl2L7We7.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_prime.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -175,11 +185,13 @@
       {
         "id": "svc-apple",
         "title": "Apple TV",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_apple.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_apple.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/bngHRFi794mnMq34gfVcm9nDxN1.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_apple.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -208,11 +220,13 @@
       {
         "id": "svc-paramount",
         "title": "Paramount+",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/mh2UczqEXJJVgqohbyZbHTuxwhL.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_paramount.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_paramount.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/mh2UczqEXJJVgqohbyZbHTuxwhL.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/fi83B1oztoS47xxcemFdPMhIzK.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_paramount.png",
         "sources": [
           {
             "provider": "tmdb",
@@ -241,11 +255,13 @@
       {
         "id": "svc-crunchyroll",
         "title": "Crunchyroll",
-        "coverImageUrl": "https://image.tmdb.org/t/p/w780/xMNH87maNLt9n2bMDYeI6db5VFm.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_crunchyroll.jpg",
         "tileShape": "LANDSCAPE",
-        "hideTitle": false,
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_crunchyroll.webp",
+        "focusGifEnabled": true,
         "heroBackdropUrl": "https://image.tmdb.org/t/p/original/xMNH87maNLt9n2bMDYeI6db5VFm.jpg",
-        "titleLogoUrl": "https://image.tmdb.org/t/p/w500/qqyXcZlJQKlRmAD1TCKV7mGLQlt.png",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_crunchyroll.png",
         "sources": [
           {
             "provider": "tmdb",
