@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvio Home Designs</title>
+<style>
+  :root { --bg:#08080b; --panel:#14141a; --text:#f2f2f5; --muted:#9c9ca8; --accent:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui,-apple-system,sans-serif; overflow-x:hidden; }
+  button { font:inherit; color:inherit; }
+
+  /* design switcher */
+  .switch { position:sticky; top:0; z-index:20; display:flex; gap:8px; padding:10px 16px; background:rgba(8,8,11,.92); backdrop-filter:blur(8px); border-bottom:1px solid #22222a; overflow-x:auto; }
+  .switch button { flex:0 0 auto; background:var(--panel); border:1px solid #2a2a33; border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .switch button.on { background:#fff; color:#000; border-color:#fff; }
+  .note { padding:10px 5% 0; color:var(--muted); font-size:13px; }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; }
+  .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to right,rgba(8,8,11,.88),rgba(8,8,11,.15) 60%,rgba(8,8,11,0)),linear-gradient(to top,var(--bg),rgba(8,8,11,0) 50%); }
+  .hero .info { position:absolute; z-index:1; left:5%; bottom:16%; max-width:min(520px,80%); }
+  .hero img.logo { max-width:100%; max-height:110px; display:block; filter:drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+  .hero h1 { margin:0 0 6px; font-size:clamp(26px,4vw,44px); line-height:1.05; }
+  .hero p { margin:8px 0 0; color:#d0d0d8; font-size:14px; }
+  .hero .meta { color:var(--muted); font-size:13px; margin-top:8px; }
+
+  /* rows */
+  .rows { padding:0 5% 40px; position:relative; z-index:2; }
+  .row { margin-top:22px; }
+  .row h2 { font-size:16px; font-weight:600; margin:0 0 10px; }
+  .strip { display:flex; gap:12px; overflow-x:auto; padding:6px 4px 10px; scrollbar-width:none; }
+  .t { flex:0 0 auto; position:relative; border-radius:10px; overflow:hidden; background:#1a1a20; cursor:pointer; border:0; padding:0;
+       outline:3px solid transparent; outline-offset:2px; transition:transform .2s,outline-color .2s; }
+  .t:hover, .t:focus-visible { outline-color:var(--accent); transform:scale(1.06); z-index:1; }
+  .t img { width:100%; height:100%; object-fit:cover; display:block; }
+  .wide { width:220px; aspect-ratio:16/9; }
+  .square { width:120px; aspect-ratio:1; }
+  .poster { width:130px; aspect-ratio:2/3; }
+  .shade::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.15) 60%); }
+  .label { position:absolute; z-index:1; left:10px; right:10px; bottom:8px; font-weight:700; text-align:left; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  .wide .label.big { font-size:22px; bottom:auto; top:50%; transform:translateY(-50%); text-align:center; letter-spacing:.5px; }
+  .t img.ovlogo { position:absolute; z-index:1; left:12%; bottom:10%; width:76%; height:auto; max-height:22%; object-fit:contain; filter:drop-shadow(0 2px 8px rgba(0,0,0,.8)); }
+  .bar { position:absolute; z-index:1; left:0; bottom:0; height:4px; background:#e5484d; }
+  .emoji { width:100%; height:100%; display:grid; place-items:center; font-size:46px; }
+  .cap { font-size:12px; color:var(--muted); margin-top:6px; width:100%; text-align:center; }
+  .sq-wrap { display:flex; flex-direction:column; align-items:center; flex:0 0 auto; }
+  .icon { border-radius:22px; }
+  .live { display:grid; place-items:center; font-size:15px; font-weight:700; text-align:center; padding:8px; }
+  .live span { display:block; font-size:30px; margin-bottom:4px; }
+  .pill { position:absolute; z-index:1; top:8px; left:8px; background:#e5484d; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; letter-spacing:.5px; }
+
+  /* design 2: clean */
+  .d2 .hero { height:38vh; min-height:240px; margin:16px 5% 0; border-radius:18px; }
+  .d2 .hero .info { bottom:12%; }
+  .d2 .hero img.logo { max-height:70px; }
+  .d2 .row h2 { font-size:14px; text-transform:uppercase; letter-spacing:1.2px; color:var(--muted); }
+  /* design 3: poster wall */
+  .d3 .hero { height:52vh; min-height:300px; }
+  @media (max-width:600px){ .wide{width:170px} .poster{width:110px} .square{width:96px} .d1 .hero{height:48vh} }
+  .d1 .hero { height:58vh; min-height:300px; }
+
+  /* service page (opens when a Streaming Services tile is clicked) */
+  .folder { position:fixed; inset:0; z-index:30; background:var(--bg); overflow-y:auto; display:none; }
+  .folder.open { display:block; }
+  .folder .top { position:relative; height:34vh; min-height:200px; overflow:hidden; }
+  .folder .top img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; }
+  .folder .top::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,var(--bg) 5%,rgba(8,8,11,.35) 70%,rgba(8,8,11,.55)); }
+  .folder .head { position:absolute; z-index:1; left:5%; right:5%; bottom:12px; display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .folder .head img { max-height:64px; max-width:240px; object-fit:contain; filter:drop-shadow(0 3px 10px rgba(0,0,0,.7)); }
+  .back { position:absolute; z-index:2; top:12px; left:12px; background:rgba(0,0,0,.55); border:1px solid #3a3a44; border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .tabs { display:flex; gap:8px; padding:8px 5% 4px; position:sticky; top:0; background:var(--bg); z-index:2; }
+  .tabs button { background:transparent; border:1px solid #33333d; border-radius:999px; padding:7px 16px; cursor:pointer; color:var(--muted); }
+  .tabs button.on { background:#fff; color:#000; border-color:#fff; }
+  .tabs small { display:block; font-size:10px; opacity:.7; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:16px 12px; padding:14px 5% 40px; }
+  .grid .item { text-align:left; background:none; border:0; padding:0; cursor:pointer; }
+  .grid .item .pic { aspect-ratio:2/3; border-radius:8px; overflow:hidden; background:#1a1a20; outline:3px solid transparent; outline-offset:2px; transition:transform .2s,outline-color .2s; }
+  .grid .item:hover .pic { outline-color:#fff; transform:scale(1.04); }
+  .grid .item img { width:100%; height:100%; object-fit:cover; display:block; }
+  .grid .item .nm { font-size:12px; margin-top:6px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .grid .item .ty { font-size:11px; color:var(--muted); }
+  .d2 .folder .grid { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+  .d3 .folder .top { height:26vh; }
+  .hint { color:var(--muted); font-size:12px; padding:0 5%; }
+  .cwnote { border:1px dashed #3a3a44; border-radius:10px; padding:14px 16px; color:var(--muted); font-size:13px; max-width:620px; }
+  .folder .poster { width:118px; }
+</style>
+</head>
+<body>
+  <nav class="switch" aria-label="Designs">
+    <button data-d="1" class="on">1 · Cinematic</button>
+    <button data-d="2">2 · Clean Icons</button>
+    <button data-d="3">3 · Poster Wall</button>
+  </nav>
+  <div class="note" id="note"></div>
+  <main id="app"></main>
+  <section class="folder" id="folder" aria-modal="true" role="dialog">
+    <div class="top"><img class="bg" id="fBg" alt=""><button class="back" id="fBack">← Back</button>
+      <div class="head"><img id="fLogo" alt=""></div></div>
+    <div class="tabs" id="fTabs">
+      <button data-tab="rows" class="on">Browse<small>Categories</small></button>
+      <button data-tab="all">All<small>Combined</small></button>
+      <button data-tab="movie">Movies<small>Movie</small></button>
+      <button data-tab="tv">Series<small>Series</small></button>
+    </div>
+    <div id="fRows"></div>
+    <div class="hint" id="fHint"></div>
+    <div class="grid" id="fGrid"></div>
+  </section>
+
+<script>
+const P = "https://image.tmdb.org/t/p/";
+const H = "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/";
+const RAW = "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/";
+const bd = (p, s = "w780") => `${P}${s}/${p}.jpg`;
+const po = p => `${P}w342/${p}.jpg`;
+
+const services = [
+  ["Netflix","netflix","rK1KljqmbvO9HQa1PBFLILWah72","uOOtwVbSr4QDjAGIifLDwpb2Pdl"],
+  ["Hulu","hulu","44uAnmSqvA4yBOdbPWN8YgQHjWm","eKfVzzEazSIjJMrw9ADa2x8ksLz"],
+  ["Disney+","disney","5eZ872CghnHFLB1j8grszbrx0dx","sWgBv7LV2PRoQgkxwlibdGXKz1S"],
+  ["Max","max","skypuy7SXuugIQeYg0IglmzoKaS","7V0Ebks0GgpKvQ7QbLAIdX5dos4"],
+  ["Prime Video","prime","gMZdpavHmxFNnLpMHwVxfqeux2g","in1R2dDc421JxsoRWaIIAqVI2KE"],
+  ["Apple TV","apple","v9SnyvYt0U3KGgBH3Sbh3z4yODe","pPHpeI2X1qEd1CS1SeyrdhZ4qnT"],
+  ["Paramount+","paramount","4N4BMd0Mm0kHAmF7RZgL5lW3cwc","hYthRgS1nvQkGILn9YmqsF8kSk6"],
+  ["Crunchyroll","crunchyroll","uFL3c4Cq8M6WoLymlC5Y8bmGytV","geCRueV3ElhRTr0xtJuEWJt6dJ1"],
+];
+const cont = [["The Last of Us","lY2DhbA7Hy44fAKddr06UrXWWaQ",62],["Severance","ixgFmf1X59PUZam2qbAfskx2gQr",35],["Fallout","coaPCIqQBPUZsOnJcWZxhaORcDT",80],["Wednesday","iHSwvRVsRyxpX7FE7GbviaDvgGZ",18],["Silo","lfxJ4XNXClsJTKhweJtV4644lya",50]];
+const trending = [["Dune: Part Two","6izwz7rsy95ARzTR3poZ8H6c5pp","eZ239CUp1d6OryZEBPnO2n87gMG","Paul Atreides unites with the Fremen while seeking revenge against those who destroyed his family."],
+  ["Deadpool & Wolverine","8cdWjvZQUExUUTzyp4t6EDMubfO","by8z9Fe8y7p4jo2YlW2SZDnptyT","A reluctant Wolverine joins a wisecracking Deadpool to save his universe."],
+  ["Oppenheimer","8Gxv8gSFCU0XGDykEGv7zR1n2ua","neeNHeXjMF5fXoCJRsOmkNGC7q","The story of the physicist behind the atomic bomb."],
+  ["Spider-Man: Across the Spider-Verse","8Vt6mWEReuy4Of61Lnj5Xj704m8","kVd3a9YeLGkoeR50jGEXM6EqseS","Miles Morales is catapulted across the Multiverse."],
+  ["Inside Out 2","vpnVM9B6NMmQpWeZvzLvDESb2QY","p5ozvmdgsmbWe0H8Xk7Rc8SCwAB","Riley's mind makes room for some new emotions."],
+  ["Alien: Romulus","2uSWRTtCG336nuBiG8jOTEUKSy8","iYqSQaWDttQIQzsxg9xHyg0bttG","Young colonists face the most terrifying life form in the universe."],
+  ["Furiosa","iADOJ8Zymht2JPMoy3R7xceZprc","raph7qjAGTMXaIjVxt6ZDSXRzUr","The origin story of the renegade warrior Furiosa."],
+  ["Barbie","iuFNMS8U5cb6xfzi51Dbkovj7vM","1esAE8sLJRWWFsLLeh5r3g2WanI","Barbie and Ken go to the real world."]];
+const genres = [["Action","💥","raph7qjAGTMXaIjVxt6ZDSXRzUr","iADOJ8Zymht2JPMoy3R7xceZprc","#b4232c,#3b0a0e"],
+  ["Comedy","😂","4bG49jVR7NrCNQjahDUsDqvIwle","uRHsiw1wLxPHFXkkv4Ix1s0O6f4","#f2b33d,#6b3d00"],
+  ["Horror","👻","iYqSQaWDttQIQzsxg9xHyg0bttG","2uSWRTtCG336nuBiG8jOTEUKSy8","#3a3a3a,#000"],
+  ["Sci-Fi","🚀","eZ239CUp1d6OryZEBPnO2n87gMG","6izwz7rsy95ARzTR3poZ8H6c5pp","#2f6fde,#0a1838"],
+  ["Drama","🎭","neeNHeXjMF5fXoCJRsOmkNGC7q","8Gxv8gSFCU0XGDykEGv7zR1n2ua","#8a5a3c,#2a160a"],
+  ["Fantasy","🐉","577eXC8wFQT0eUrJcgznSiFPRmk","7V0Ebks0GgpKvQ7QbLAIdX5dos4","#7a3fbf,#1d0b33"],
+  ["Anime","⚔️","nTvM4mhqNlHIvUkI1gVnW6XP7GG","xUfRZu2mi8jH6SzQEJGP6tjBuYj","#ff6a00,#4a1400"],
+  ["Family","🎈","p5ozvmdgsmbWe0H8Xk7Rc8SCwAB","vpnVM9B6NMmQpWeZvzLvDESb2QY","#2bb673,#06301c"]];
+const live = [["Sports Live","🏟️","#1f8a4c,#062814",1],["PPV & Events","🥊","#c0392b,#2c0705",1],["News","📰","#2c5aa0,#081a33",0],["Kids","🧸","#e67e22,#3a1a02",0],["Movies 24/7","🎬","#8e44ad,#200a2a",0],["Jio TV+","📺","#1abc9c,#05302a",1]];
+const franchises = [["Marvel","q3jHCb4dMfYF6ojikKuHd6LscxC","kEl2t3OhXc3Zb9FBh1AuYzRTgZp"],["Star Wars","ajztm40qDPqMONaSJhQ2PaNe2Xd","khZqmwHQicTYoS7Flreb9EddFZC"],["Spider-Verse","kVd3a9YeLGkoeR50jGEXM6EqseS","8Vt6mWEReuy4Of61Lnj5Xj704m8"],["Dune","eZ239CUp1d6OryZEBPnO2n87gMG","6izwz7rsy95ARzTR3poZ8H6c5pp"],["Alien","iYqSQaWDttQIQzsxg9xHyg0bttG","2uSWRTtCG336nuBiG8jOTEUKSy8"]];
+
+const notes = {
+  1: "Cinematic — big picture on top, wide tiles with art everywhere. Closest to the video you sent. Click a Streaming Services tile to open its page.",
+  2: "Clean Icons — smaller rounded picture on top, square app-style icons and emoji genre tiles. Click a service icon to open its page.",
+  3: "Poster Wall — tall posters like Netflix, featured movie on top. Click a service poster to open its page.",
+};
+
+const row = (title, items) => `<section class="row"><h2>${title}</h2><div class="strip">${items.join("")}</div></section>`;
+const grad = g => `background:linear-gradient(135deg,${g})`;
+
+function heroServices(cls) {
+  return `<section class="hero" id="hero"><img class="bg" id="heroBg" alt=""><div class="info"><img class="logo" id="heroLogo" alt=""><div class="meta" id="heroMeta"></div></div></section>`;
+}
+function bindServiceHero() {
+  const set = i => { const [n, s] = services[i];
+    document.getElementById("heroBg").src = `${RAW}hero_${s}.jpg`;
+    document.getElementById("heroLogo").src = `${H}logo_${s}.png`;
+    document.getElementById("heroMeta").textContent = n; };
+  document.querySelectorAll("[data-svc]").forEach(el => {
+    const i = +el.dataset.svc, s = services[i][1];
+    el.addEventListener("pointerenter", () => { set(i); const im = el.querySelector("img.anim"); if (im) im.src = `${H}slideshow_${s}.webp`; });
+    el.addEventListener("pointerleave", () => { const im = el.querySelector("img.anim"); if (im) im.src = `${H}tile_${s}.jpg`; });
+  });
+  set(0);
+}
+
+function design1() {
+  return heroServices() + `<div class="rows" style="margin-top:-30px">` +
+    row("Continue Watching", cont.map(([n,b,p]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label">${n}</div><div class="bar" style="width:${p}%"></div></button>`)) +
+    row("Streaming Services", services.map(([n,s],i) => `<button class="t wide" data-svc="${i}" aria-label="${n}"><img class="anim" src="${H}tile_${s}.jpg" alt=""></button>`)) +
+    row("Trending Movies", trending.map(([n,p]) => `<button class="t poster" aria-label="${n}"><img src="${po(p)}" alt=""></button>`)) +
+    row("Genres", genres.map(([n,,b]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label big">${n}</div></button>`)) +
+    row("Live TV & Sports", live.map(([n,e,g,l]) => `<button class="t wide live" style="${grad(g)}">${l?'<div class="pill">LIVE</div>':''}<div><span>${e}</span>${n}</div></button>`)) +
+    row("Franchises", franchises.map(([n,b]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label big">${n}</div></button>`)) +
+    `</div>`;
+}
+
+function design2() {
+  return heroServices() + `<div class="rows">` +
+    row("Streaming Services", services.map(([n,s,ic],i) => `<div class="sq-wrap"><button class="t square icon" data-svc="${i}" aria-label="${n}"><img src="${P}original/${ic}.png" alt=""></button><div class="cap">${n}</div></div>`)) +
+    row("Continue Watching", cont.map(([n,b,p]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label">${n}</div><div class="bar" style="width:${p}%"></div></button>`)) +
+    row("Genres", genres.map(([n,e,,,g]) => `<div class="sq-wrap"><button class="t square icon" style="${grad(g)}" aria-label="${n}"><div class="emoji">${e}</div></button><div class="cap">${n}</div></div>`)) +
+    row("Trending Movies", trending.map(([n,p]) => `<button class="t poster" aria-label="${n}"><img src="${po(p)}" alt=""></button>`)) +
+    row("Live TV & Sports", live.map(([n,e,g,l]) => `<div class="sq-wrap"><button class="t square icon live" style="${grad(g)}" aria-label="${n}">${l?'<div class="pill">LIVE</div>':''}<div><span>${e}</span></div></button><div class="cap">${n}</div></div>`)) +
+    `</div>`;
+}
+
+function design3() {
+  return `<section class="hero"><img class="bg" id="heroBg" alt=""><div class="info"><h1 id="heroTitle"></h1><p id="heroDesc"></p><div class="meta">Trending now · Movie</div></div></section><div class="rows" style="margin-top:-30px">` +
+    row("Continue Watching", cont.map(([n,b,p]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label">${n}</div><div class="bar" style="width:${p}%"></div></button>`)) +
+    row("Streaming Services", services.map(([n,s,,pp],i) => `<button class="t poster shade" data-svc3="${i}" aria-label="${n}"><img src="${po(pp)}" alt=""><img class="ovlogo" src="${H}logo_${s}.png" alt=""></button>`)) +
+    row("Trending Movies", trending.map(([n,p],i) => `<button class="t poster" data-mv="${i}" aria-label="${n}"><img src="${po(p)}" alt=""></button>`)) +
+    row("Genres", genres.map(([n,,,p]) => `<button class="t poster shade"><img src="${po(p)}" alt=""><div class="label" style="font-size:18px">${n}</div></button>`)) +
+    row("Franchises", franchises.map(([n,,p]) => `<button class="t poster shade"><img src="${po(p)}" alt=""><div class="label" style="font-size:18px">${n}</div></button>`)) +
+    row("Live TV & Sports", live.map(([n,e,g,l]) => `<button class="t wide live" style="${grad(g)}">${l?'<div class="pill">LIVE</div>':''}<div><span>${e}</span>${n}</div></button>`)) +
+    `</div>`;
+}
+function bindMovieHero() {
+  const set = i => { const [n,,b,d] = trending[i];
+    document.getElementById("heroBg").src = bd(b, "w1280");
+    document.getElementById("heroTitle").textContent = n;
+    document.getElementById("heroDesc").textContent = d; };
+  document.querySelectorAll("[data-mv]").forEach(el => el.addEventListener("pointerenter", () => set(+el.dataset.mv)));
+  set(0);
+}
+
+// ---- service page: category rows (Browse) or All / Movies / Series poster grid ----
+let catalog = null, svcRows = null;
+fetch("services_catalog.json").then(r => r.json()).then(j => catalog = j).catch(() => {});
+fetch("service_rows.json").then(r => r.json()).then(j => svcRows = j).catch(() => {});
+let fSvc = 0;
+const cwNote = `<section class="row"><h2>Continue Watching</h2><div class="cwnote">Nuvio can't show a Continue Watching row for just one service — it doesn't record which app a show came from. Your normal Continue Watching stays on the home screen.</div></section>`;
+function fillRows() {
+  const slug = services[fSvc][1], rows = (svcRows && svcRows[slug]) || [];
+  document.getElementById("fGrid").innerHTML = "";
+  document.getElementById("fHint").textContent = slug === "crunchyroll"
+    ? "Anime rows come from the free Anime Kitsu addon (MyAnimeList-style lists); Anime Movies from TMDB."
+    : "Each row is a TMDB filter on this service: its own originals, new movies, and genres. All update by themselves.";
+  document.getElementById("fRows").innerHTML = `<div class="rows" style="padding-top:6px">` + cwNote +
+    rows.filter(([, items]) => items.length >= 5).map(([title, items]) => row(title,
+      items.map(([n, img]) => `<button class="t poster" aria-label="${n.replace(/"/g, "&quot;")}" title="${n.replace(/"/g, "&quot;")}"><img loading="lazy" src="${img}" alt=""></button>`))).join("") + `</div>`;
+  document.querySelectorAll("#fTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === "rows"));
+}
+function fillGrid(tab) {
+  if (tab === "rows") return fillRows();
+  document.getElementById("fRows").innerHTML = "";
+  document.getElementById("fHint").textContent = "Popular on this service in the US right now (TMDB).";
+  const slug = services[fSvc][1], c = catalog && catalog[slug];
+  if (!c) { document.getElementById("fGrid").innerHTML = "<p class='hint'>Loading…</p>"; return; }
+  let items;
+  if (tab === "all") { items = []; for (let i = 0; i < 12; i++) { if (c.movie[i]) items.push([...c.movie[i], "Movie"]); if (c.tv[i]) items.push([...c.tv[i], "Series"]); } }
+  else items = c[tab].map(x => [...x, tab === "movie" ? "Movie" : "Series"]);
+  document.getElementById("fGrid").innerHTML = items.map(([n, p, ty]) =>
+    `<button class="item"><div class="pic"><img loading="lazy" src="${P}w342/${p}.jpg" alt=""></div><div class="nm">${n}</div><div class="ty">${ty}</div></button>`).join("");
+  document.querySelectorAll("#fTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+}
+function openFolder(i) {
+  fSvc = i; const [, slug] = services[i];
+  document.getElementById("fBg").src = `${RAW}hero_${slug}.jpg`;
+  document.getElementById("fLogo").src = `${H}logo_${slug}.png`;
+  document.getElementById("folder").classList.add("open");
+  document.getElementById("folder").scrollTop = 0;
+  const go = () => fillGrid("rows");
+  catalog ? go() : setTimeout(go, 600);
+}
+const closeFolder = () => document.getElementById("folder").classList.remove("open");
+document.getElementById("fBack").addEventListener("click", closeFolder);
+document.addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Backspace") closeFolder(); });
+document.querySelectorAll("#fTabs button").forEach(b => b.addEventListener("click", () => fillGrid(b.dataset.tab)));
+document.addEventListener("click", e => { const t = e.target.closest("[data-svc],[data-svc3]"); if (t) openFolder(+(t.dataset.svc ?? t.dataset.svc3)); });
+
+const app = document.getElementById("app");
+function show(d) {
+  app.className = "d" + d;
+  app.innerHTML = d === 1 ? design1() : d === 2 ? design2() : design3();
+  document.getElementById("note").textContent = notes[d];
+  document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", +b.dataset.d === d));
+  if (d === 3) bindMovieHero(); else bindServiceHero();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => show(+b.dataset.d)));
+show(1);
+</script>
+</body>
+</html>

@@ -23,13 +23,55 @@ SERVICES = [
 ]
 
 
-def source(title, media, providers):
-    # TMDB "discover": what's popular on that service in the US; refreshes by itself
-    return {
-        "provider": "tmdb", "tmdbSourceType": "DISCOVER", "title": title,
-        "mediaType": media, "sortBy": "popularity.desc",
-        "filters": {"watchRegion": "US", "withWatchProviders": providers},
-    }
+# TMDB network ids = each service's own shows ("Originals")
+NETWORKS = {"netflix": "213", "hulu": "453", "disney": "2739", "max": "3186|49",
+            "prime": "1024", "apple": "2552", "paramount": "4330"}
+NOT_SHOWS = "10762,10763,10764,10767"  # kids, news, reality, talk — kept out of Originals
+
+# Add-on ids the rows point at (both must be installed in Nuvio)
+CW_ADDON = "community.cw.perservice"     # your Continue Watching by Service add-on (Cloudflare)
+KITSU_ADDON = "community.anime.kitsu"    # Anime Kitsu: https://anime-kitsu.strem.fun/manifest.json
+
+
+def source(title, media, providers, sort="popularity.desc", **filters):
+    """A TMDB "discover" row on one service; refreshes by itself."""
+    f = {"watchRegion": "US", "withWatchProviders": providers} if providers else {}
+    f.update(filters)
+    return {"provider": "tmdb", "tmdbSourceType": "DISCOVER", "title": title,
+            "mediaType": media, "sortBy": sort, "filters": f}
+
+
+def addon(addon_id, kind, catalog, genre=None):
+    s = {"provider": "addon", "addonId": addon_id, "type": kind, "catalogId": catalog}
+    if genre:
+        s["genre"] = genre
+    return s
+
+
+def rows_for(slug, providers):
+    """The category rows shown when a service tile is opened (Follow layout)."""
+    cw = addon(CW_ADDON, "series", f"cw-{slug}")
+    if slug == "crunchyroll":
+        k = "kitsu-anime-popular"
+        return [cw,
+                addon(KITSU_ADDON, "anime", "kitsu-anime-trending"),
+                addon(KITSU_ADDON, "anime", "kitsu-anime-airing"),
+                addon(KITSU_ADDON, "anime", k),
+                addon(KITSU_ADDON, "anime", "kitsu-anime-rating"),
+                *[addon(KITSU_ADDON, "anime", k, g) for g in
+                  ("Action", "Romance", "Comedy", "Fantasy", "Slice of Life", "Sports", "Horror")],
+                source("Anime Movies", "MOVIE", providers)]
+    return [cw,
+            source("Originals", "TV", None, withNetworks=NETWORKS[slug], withOriginalLanguage="en",
+                   withoutGenres=NOT_SHOWS, releaseDateGte="2018-01-01"),
+            source("New Movies", "MOVIE", providers, sort="primary_release_date.desc", voteCountGte=40),
+            source("Popular Series", "TV", providers, withoutGenres=NOT_SHOWS),
+            source("Popular Movies", "MOVIE", providers),
+            source("Action", "MOVIE", providers, withGenres="28"),
+            source("Comedy", "MOVIE", providers, withGenres="35"),
+            source("Sci-Fi", "MOVIE", providers, withGenres="878"),
+            source("Horror", "MOVIE", providers, withGenres="27"),
+            source("Documentaries", "MOVIE", providers, withGenres="99")]
 
 
 def build(base=None):
@@ -48,11 +90,12 @@ def build(base=None):
             # Served from raw.githubusercontent (5-min cache) so the new picture shows up quickly.
             "heroBackdropUrl": f"{RAW}/images/hero_{slug}.jpg" if hosted else f"{TMDB}original/{backdrop}.jpg",
             "titleLogoUrl": f"{base}/images/logo_{slug}.png" if hosted else f"{TMDB}w500/{logo}.png",
-            "sources": [source("Movies", "MOVIE", providers), source("Series", "TV", providers)],
+            "sources": rows_for(slug, providers),
         })
     return [{
         "id": "streaming-services", "title": "Streaming Services", "pinToTop": True,
-        "focusGlowEnabled": True, "viewMode": "TABBED_GRID", "showAllTab": True,
+        # FOLLOW_LAYOUT: an opened service looks like its own home screen with category rows
+        "focusGlowEnabled": True, "viewMode": "FOLLOW_LAYOUT", "showAllTab": False,
         "folders": folders,
     }]
 
@@ -65,7 +108,10 @@ def validate(data):
         for f in c["folders"]:
             assert f["id"] and f["title"] and f["tileShape"] in {"POSTER", "LANDSCAPE", "SQUARE"}
             for s in f["sources"]:
-                assert s["provider"] == "tmdb" and isinstance(s["tmdbSourceType"], str)
+                if s["provider"] == "tmdb":
+                    assert isinstance(s["tmdbSourceType"], str)
+                else:
+                    assert s["provider"] == "addon" and all(isinstance(s[k], str) for k in ("addonId", "type", "catalogId"))
 
 
 if __name__ == "__main__":
