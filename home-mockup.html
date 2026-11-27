@@ -69,13 +69,17 @@
     tiles[i].querySelector("img").src = `${B}slideshow_${slug}.webp`;  // tile plays its slideshow when selected
     document.getElementById("heroBg").src = `https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_${slug}.jpg`; // big area: refreshed weekly
     document.getElementById("heroLogo").src = `${B}logo_${slug}.png`;  // big logo on top
-    document.getElementById("heroLabel").textContent = `${name} · ${show}`;
+    document.getElementById("heroLabel").textContent = `${name} · ${(weekly && weekly[slug]) || show}`;
     tiles[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
   }
   document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") select(Math.min(cur + 1, S.length - 1));
     if (e.key === "ArrowLeft") select(Math.max(cur - 1, 0));
   });
+  // this week's picks from the GitHub job, so the caption matches the picture
+  let weekly = null;
+  fetch("https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_shows.json")
+    .then(r => r.json()).then(j => { weekly = j; const i = cur; cur = -1; select(i); }).catch(() => {});
   select(2);
 </script>
 </body>
