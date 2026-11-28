@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "rows": [
   {
    "id": "anime-trending",
@@ -144,21 +144,6 @@
      ]
     },
     {
-     "id": "anilist:204650",
-     "type": "anime",
-     "name": "TOUGEN ANKI: Nikko Kegon Falls Arc",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204650-cAQOzQ84Lwk8.png",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204650-MpownoVlYv69.jpg",
-     "description": "TV · 12 eps · ★ 7.3\n\nAfter battling in Kyoto and Nerima, the Rasetsu Academy students have grown stronger. But Yaoroshi leaves the academy to join the Oni Brigade for their \"the total eradication of the Momotaro.\" When Shiki realizes that they also target noncombatants, he sets out after Yaoroshi to bring him back. Meanwhile in Nikko, there's a research facility for horrific experiments atop the old Kegon Falls… (Source: REMOW)",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Action",
-      "Mystery",
-      "Supernatural"
-     ]
-    },
-    {
      "id": "anilist:97940",
      "type": "anime",
      "name": "Black Clover",
@@ -191,6 +176,21 @@
      ]
     },
     {
+     "id": "anilist:204650",
+     "type": "anime",
+     "name": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204650-cAQOzQ84Lwk8.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204650-MpownoVlYv69.jpg",
+     "description": "TV · 12 eps · ★ 7.3\n\nAfter battling in Kyoto and Nerima, the Rasetsu Academy students have grown stronger. But Yaoroshi leaves the academy to join the Oni Brigade for their \"the total eradication of the Momotaro.\" When Shiki realizes that they also target noncombatants, he sets out after Yaoroshi to bring him back. Meanwhile in Nikko, there's a research facility for horrific experiments atop the old Kegon Falls… (Source: REMOW)",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Action",
+      "Mystery",
+      "Supernatural"
+     ]
+    },
+    {
      "id": "anilist:186742",
      "type": "anime",
      "name": "A Certain Dark Item",
@@ -220,21 +220,6 @@
      ]
     },
     {
-     "id": "anilist:269",
-     "type": "anime",
-     "name": "Bleach",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg",
-     "description": "TV · 366 eps · ★ 7.9\n\nIchigo Kurosaki is a rather normal high school student apart from the fact he has the ability to see ghosts. This ability never impacted his life in a major way until the day he encounters the Shinigami Kuchiki Rukia, who saves him and his family's lives from a Hollow, a corrupt spirit that devours human souls. Wounded during the fight against the Hollow, Rukia chooses the only option available to defeat the monster and passes her Shinigami powers to Ichigo. Now forced to act as a substitute until Rukia recovers, Ichigo hunts down the Hollows that plague his town.",
-     "releaseInfo": "Fall 2004",
-     "genres": [
-      "Action",
-      "Adventure",
-      "Supernatural"
-     ]
-    },
-    {
      "id": "anilist:195604",
      "type": "anime",
      "name": "Black Clover Season 2",
@@ -251,77 +236,18 @@
      ]
     },
     {
-     "id": "anilist:159042",
+     "id": "anilist:269",
      "type": "anime",
-     "name": "Reincarnated as a Sword Season 2",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx159042-GGFwlDskc5vR.png",
+     "name": "Bleach",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/159042-X0mqyaUFBkms.jpg",
-     "description": "ONA · 12 eps · ★ 7.5\n\nThe second season of Tensei Shitara Ken Deshita. Note: Each episode was streamed one week in advance of the TV broadcast starting on October 1, 2026 on Abema. Regular broadcasting began on October 8, 2026.",
-     "releaseInfo": "Fall 2026",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg",
+     "description": "TV · 366 eps · ★ 7.9\n\nIchigo Kurosaki is a rather normal high school student apart from the fact he has the ability to see ghosts. This ability never impacted his life in a major way until the day he encounters the Shinigami Kuchiki Rukia, who saves him and his family's lives from a Hollow, a corrupt spirit that devours human souls. Wounded during the fight against the Hollow, Rukia chooses the only option available to defeat the monster and passes her Shinigami powers to Ichigo. Now forced to act as a substitute until Rukia recovers, Ichigo hunts down the Hollows that plague his town.",
+     "releaseInfo": "Fall 2004",
      "genres": [
       "Action",
       "Adventure",
-      "Fantasy"
-     ]
-    },
-    {
-     "id": "anilist:195539",
-     "type": "anime",
-     "name": "Cyberpunk: Edgerunners 2",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195539-4LdfmKIHzuxr.png",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195539-lO5SUdp4SOrq.jpg",
-     "description": "ONA · 10 eps · ★ 8.3\n\nCyberpunk: Edgerunners 2 pulls you back into Night City, where lives become entangled to the extreme. Weak, a washed-up cyberpunk legend, is now forced to live without chrome as he searches for a sense of purpose in a world that’s passed him by. Meanwhile, the deadly nomad D sets out on a path to revenge that brings him close to corpo secrets never meant to be found. Across this ten-episode standalone series, uncover a story of family, obsession, legacy — and how your lens reflects the stories of the people around you.. When the world is blinded by spectacle, what extreme",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Action",
-      "Drama",
-      "Sci-Fi"
-     ]
-    },
-    {
-     "id": "anilist:11061",
-     "type": "anime",
-     "name": "Hunter x Hunter (2011)",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg",
-     "description": "TV · 148 eps · ★ 8.9\n\nA Hunter is one who travels the world doing all sorts of dangerous tasks. From capturing criminals to searching deep within uncharted lands for any lost treasures. Gon is a young boy whose father disappeared long ago, being a Hunter. He believes if he could also follow his father's path, he could one day reunite with him. After becoming 12, Gon leaves his home and takes on the task of entering the Hunter exam, notorious for its low success rate and high probability of death to become an official Hunter. He befriends the revenge-driven Kurapika, the doctor-to-be Leorio and",
-     "releaseInfo": "Fall 2011",
-     "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-     ]
-    },
-    {
-     "id": "anilist:191656",
-     "type": "anime",
-     "name": "Even the Student Council Has Its Holes!",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx191656-xFHtxM8SUTdU.png",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/191656-JQILdzh3FQxN.jpg",
-     "description": "TV · 12 eps · ★ 7.5\n\nThis is Fujinasu Academy, a private high school with top-achieving students located on the outskirts of town. High School 1st-Year Ume Mizunoe has excellent grades in Japanese language class and has received multiple literary awards. However, his terrible grades in the sciences are affecting his ability to move up a grade. To avoid repeating a year, he becomes a member of the student council to improve his academic standing. However, in the student council, he meets the charismatic yet sullen student council president Kotobuki Hisako, and the scary yet kind and refined tre",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Comedy",
-      "Ecchi",
-      "Slice of Life"
-     ]
-    },
-    {
-     "id": "anilist:212503",
-     "type": "anime",
-     "name": "The Iceblade Sorcerer Shall Rule the World II",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212503-sXBpRZr96c4e.jpg",
-     "posterShape": "poster",
-     "description": "TV · ★ 6.5\n\nOnce dismissed as the sole ordinary student at the elite Arnold Academy of Sorcery, Ray White—secretly, the Iceblade Sorcerer—has finally earned his place. With a new school year comes a new challenge: The Magicks War, a grand competition pitting teams from rival schools against each other. But an ominous shadow looms over Ray and his friends as the other grand sorcerers plot their next moves. (Source: Crunchyroll)",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
+      "Supernatural"
      ]
     },
     {
@@ -358,14 +284,29 @@
      ]
     },
     {
-     "id": "anilist:172192",
+     "id": "anilist:159042",
      "type": "anime",
-     "name": "A Returner's Magic Should be Special Season 2",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172192-W7P5xEUaxF3y.jpg",
+     "name": "Reincarnated as a Sword Season 2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx159042-GGFwlDskc5vR.png",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/172192-jibcmb7wdbzk.jpg",
-     "description": "TV · ★ 7.0\n\nIn a land dominated by the formidable Shadow Worlds, most of humanity has been destroyed. To rescue their planet from impending doom, six brave heroes fight a perilous battle…and fail. But there’s a glimpse of hope when Desir, one of the last mages, is suddenly sent back in time 13 years! Now armed with knowledge of the grim future, can he alter the course of history and save the world? (Source: Crunchyroll)",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/159042-X0mqyaUFBkms.jpg",
+     "description": "ONA · 12 eps · ★ 7.5\n\nThe second season of Tensei Shitara Ken Deshita. Note: Each episode was streamed one week in advance of the TV broadcast starting on October 1, 2026 on Abema. Regular broadcasting began on October 8, 2026.",
      "releaseInfo": "Fall 2026",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:11061",
+     "type": "anime",
+     "name": "Hunter x Hunter (2011)",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg",
+     "description": "TV · 148 eps · ★ 8.9\n\nA Hunter is one who travels the world doing all sorts of dangerous tasks. From capturing criminals to searching deep within uncharted lands for any lost treasures. Gon is a young boy whose father disappeared long ago, being a Hunter. He believes if he could also follow his father's path, he could one day reunite with him. After becoming 12, Gon leaves his home and takes on the task of entering the Hunter exam, notorious for its low success rate and high probability of death to become an official Hunter. He befriends the revenge-driven Kurapika, the doctor-to-be Leorio and",
+     "releaseInfo": "Fall 2011",
      "genres": [
       "Action",
       "Adventure",
@@ -405,17 +346,108 @@
      ]
     },
     {
-     "id": "anilist:206401",
+     "id": "anilist:5114",
      "type": "anime",
-     "name": "FX Fighter Kurumi-chan",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206401-8cAebkI0i8BA.png",
+     "name": "Fullmetal Alchemist: Brotherhood",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-nSWCgQlmOMtj.jpg",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206401-sKPZQks8FxNL.jpg",
-     "description": "TV · 12 eps · ★ 6.7\n\nUniversity student Kurumi Fukuga has finally fulfilled her long-held desire of starting foreign exchange (FX) trading, motivated by recouping the 20 million yen her late mother lost in trading. \"I'll easily make it back,\" she thought, but the world she enters can become heaven or hell in an instant. Unrealized losses, loss-cutting, unstoppable fluctuations… but she still wants to buy, sell and make money! With fellow FX addicts Mochiko, Mebuki and Yasuko along for the ride, the market heats up! Joy, despair, joy, despair — this is an endearing, yet slightly risky money gam",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/5114-q0V5URebphSG.jpg",
+     "description": "TV · 64 eps · ★ 9.0\n\n\"In order for something to be obtained, something of equal value must be lost.\" Alchemy is bound by this Law of Equivalent Exchange—something the young brothers Edward and Alphonse Elric only realize after attempting human transmutation: the one forbidden act of alchemy. They pay a terrible price for their transgression—Edward loses his left leg, Alphonse his physical body. It is only by the desperate sacrifice of Edward's right arm that he is able to affix Alphonse's soul to a suit of armor. Devastated and alone, it is the hope that they would both eventually return to th",
+     "releaseInfo": "Spring 2009",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:191656",
+     "type": "anime",
+     "name": "Even the Student Council Has Its Holes!",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx191656-xFHtxM8SUTdU.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/191656-JQILdzh3FQxN.jpg",
+     "description": "TV · 12 eps · ★ 7.5\n\nThis is Fujinasu Academy, a private high school with top-achieving students located on the outskirts of town. High School 1st-Year Ume Mizunoe has excellent grades in Japanese language class and has received multiple literary awards. However, his terrible grades in the sciences are affecting his ability to move up a grade. To avoid repeating a year, he becomes a member of the student council to improve his academic standing. However, in the student council, he meets the charismatic yet sullen student council president Kotobuki Hisako, and the scary yet kind and refined tre",
      "releaseInfo": "Fall 2026",
      "genres": [
-      "Drama",
+      "Comedy",
+      "Ecchi",
       "Slice of Life"
+     ]
+    },
+    {
+     "id": "anilist:212503",
+     "type": "anime",
+     "name": "The Iceblade Sorcerer Shall Rule the World II",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212503-sXBpRZr96c4e.jpg",
+     "posterShape": "poster",
+     "description": "TV · ★ 6.5\n\nOnce dismissed as the sole ordinary student at the elite Arnold Academy of Sorcery, Ray White—secretly, the Iceblade Sorcerer—has finally earned his place. With a new school year comes a new challenge: The Magicks War, a grand competition pitting teams from rival schools against each other. But an ominous shadow looms over Ray and his friends as the other grand sorcerers plot their next moves. (Source: Crunchyroll)",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:172192",
+     "type": "anime",
+     "name": "A Returner's Magic Should be Special Season 2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172192-W7P5xEUaxF3y.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/172192-jibcmb7wdbzk.jpg",
+     "description": "TV · ★ 7.0\n\nIn a land dominated by the formidable Shadow Worlds, most of humanity has been destroyed. To rescue their planet from impending doom, six brave heroes fight a perilous battle…and fail. But there’s a glimpse of hope when Desir, one of the last mages, is suddenly sent back in time 13 years! Now armed with knowledge of the grim future, can he alter the course of history and save the world? (Source: Crunchyroll)",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:206949",
+     "type": "anime",
+     "name": "Nia Liston: The Merciless Maiden",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206949-4HYI3YuP0eLI.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206949-c5hfhixdgvy5.jpg",
+     "description": "TV · 25 eps · ★ 7.4\n\nA great hero lies undefeated on her deathbed, regretting that she never found a foe who could take her down. She never intended to meet her fate anywhere other than on the battlefield, and her peaceful demise has her wishing desperately that things could have been different... But when she suddenly comes to in the body of the young, frail Nia Liston, she’s got an all-new fight ahead of her. Nia is a sickly child, meaning she has a long way to go before she’s in fighting form. Now that she’s been given a second shot at life, however, she’s determined to get what she wants. ",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Action",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:195539",
+     "type": "anime",
+     "name": "Cyberpunk: Edgerunners 2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195539-4LdfmKIHzuxr.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195539-lO5SUdp4SOrq.jpg",
+     "description": "ONA · 10 eps · ★ 8.3\n\nCyberpunk: Edgerunners 2 pulls you back into Night City, where lives become entangled to the extreme. Weak, a washed-up cyberpunk legend, is now forced to live without chrome as he searches for a sense of purpose in a world that’s passed him by. Meanwhile, the deadly nomad D sets out on a path to revenge that brings him close to corpo secrets never meant to be found. Across this ten-episode standalone series, uncover a story of family, obsession, legacy — and how your lens reflects the stories of the people around you.. When the world is blinded by spectacle, what extreme",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Action",
+      "Drama",
+      "Sci-Fi"
+     ]
+    },
+    {
+     "id": "anilist:1535",
+     "type": "anime",
+     "name": "Death Note",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535.jpg",
+     "description": "TV · 37 eps · ★ 8.4\n\nLight Yagami is a genius high school student who is about to learn about life through a book of death. When a bored shinigami, a God of Death, named Ryuk drops a black notepad called a Death Note, Light receives power over life and death with the stroke of a pen. Determined to use this dark gift for the best, Light sets out to rid the world of evil… namely, the people he believes to be evil. Should anyone hold such power? The consequences of Light’s actions will set the world ablaze. (Source: VIZ Media)",
+     "releaseInfo": "Fall 2006",
+     "genres": [
+      "Mystery",
+      "Psychological",
+      "Supernatural",
+      "Thriller"
      ]
     },
     {
@@ -435,50 +467,6 @@
       "Psychological",
       "Romance",
       "Thriller"
-     ]
-    },
-    {
-     "id": "anilist:5114",
-     "type": "anime",
-     "name": "Fullmetal Alchemist: Brotherhood",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-nSWCgQlmOMtj.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/5114-q0V5URebphSG.jpg",
-     "description": "TV · 64 eps · ★ 9.0\n\n\"In order for something to be obtained, something of equal value must be lost.\" Alchemy is bound by this Law of Equivalent Exchange—something the young brothers Edward and Alphonse Elric only realize after attempting human transmutation: the one forbidden act of alchemy. They pay a terrible price for their transgression—Edward loses his left leg, Alphonse his physical body. It is only by the desperate sacrifice of Edward's right arm that he is able to affix Alphonse's soul to a suit of armor. Devastated and alone, it is the hope that they would both eventually return to th",
-     "releaseInfo": "Spring 2009",
-     "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-     ]
-    },
-    {
-     "id": "anilist:176301",
-     "type": "anime",
-     "name": "The Apothecary Diaries Season 2",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176301-TIGmldLffQGX.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/176301-GkuTF1YTT6b2.jpg",
-     "description": "TV · 24 eps · ★ 8.8\n\nUsing her wit and vast knowledge of medicines and poisons alike, Maomao played a pivotal role in solving a series of mysteries and conspiracies that plagued the imperial court. Having recently come to terms with the secrets of her parents, she returns to fulfill her normal duties on behalf of the emperor's highest-ranking consorts. Maomao also works alongside the eunuch Jinshi to better the consorts' many ladies-in-waiting, including helping them learn to read. However, with the arrival of a merchant caravan comes a new wave of intrigue. A pattern of strange coincidences i",
-     "releaseInfo": "Winter 2025",
-     "genres": [
-      "Drama",
-      "Mystery"
-     ]
-    },
-    {
-     "id": "anilist:207191",
-     "type": "anime",
-     "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207191-VgkIzfH92WoZ.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207191-xYgpkCDnXc5m.jpg",
-     "description": "TV · 12 eps · ★ 7.5\n\n“Make me a love potion.” And with that single sentence, the Good Witch of the Lake’s secret crush on the dashing Sir Harij ends in heartbreak. Still, when he promises to help her gather the ingredients, Rose is thrilled at the chance to gaze upon a man she’d normally never get to interact with. She learns to brace her pounding heart for their usual stilted conversations…but what is she to do when he inexplicably shows up at her doorstep with bread and a jar of apple butter? (Source: Yen Press)",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Fantasy",
-      "Romance"
      ]
     },
     {
@@ -512,22 +500,6 @@
      ]
     },
     {
-     "id": "anilist:178789",
-     "type": "anime",
-     "name": "Mushoku Tensei: Jobless Reincarnation Season 3",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178789-hNXjKFzUq7mk.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178789-9nHWmoRLlcLu.jpg",
-     "description": "TV · 14 eps · ★ 8.6\n\nThe third season of Mushoku Tensei: Isekai Ittara Honki Dasu.",
-     "releaseInfo": "Summer 2026",
-     "genres": [
-      "Adventure",
-      "Drama",
-      "Ecchi",
-      "Fantasy"
-     ]
-    },
-    {
      "id": "anilist:189123",
      "type": "anime",
      "name": "Blue Box Season 2",
@@ -540,63 +512,6 @@
       "Romance",
       "Slice of Life",
       "Sports"
-     ]
-    },
-    {
-     "id": "anilist:206949",
-     "type": "anime",
-     "name": "Nia Liston: The Merciless Maiden",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206949-4HYI3YuP0eLI.png",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206949-c5hfhixdgvy5.jpg",
-     "description": "TV · 25 eps · ★ 7.4\n\nA great hero lies undefeated on her deathbed, regretting that she never found a foe who could take her down. She never intended to meet her fate anywhere other than on the battlefield, and her peaceful demise has her wishing desperately that things could have been different... But when she suddenly comes to in the body of the young, frail Nia Liston, she’s got an all-new fight ahead of her. Nia is a sickly child, meaning she has a long way to go before she’s in fighting form. Now that she’s been given a second shot at life, however, she’s determined to get what she wants. ",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Action",
-      "Fantasy"
-     ]
-    },
-    {
-     "id": "anilist:205896",
-     "type": "anime",
-     "name": "Full Clearing Another World under a Goddess with Zero Believers",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
-     "posterShape": "poster",
-     "description": "TV · ★ 6.5\n\nRPG player Makoto Takatsuki is hurled into another world with awful skills and stats. But he soon meets a goddess named Noah, who asks him to become her 1st believer in return for blessings. (Source: J-Novel Club)",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Adventure",
-      "Fantasy"
-     ]
-    },
-    {
-     "id": "anilist:209502",
-     "type": "anime",
-     "name": "The Cold Sato-san is Only Sweet to Me",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209502-C81oN8M4Smlo.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209502-TATgyznMxQOe.jpg",
-     "description": "TV · 12 eps · ★ 6.6\n\nSato-san is the unattainable flower of the class. She is always cold and curt with classmates, but only I know she's actually very cute when she smiles, even if she's not much of a photographer. Oshio-kun is friendly and lively, but only I know he works at his family's cafe after school. He does a great job with the cafe's SNS account, and his mischievous smile makes my heart skip a beat! Innocent and sweet, but sometimes frustrating, this is a 120%-pure fluffy story about two people falling in love for the first time.",
-     "releaseInfo": "Fall 2026",
-     "genres": [
-      "Comedy",
-      "Romance"
-     ]
-    },
-    {
-     "id": "anilist:120377",
-     "type": "anime",
-     "name": "Cyberpunk: Edgerunners",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/120377-c15oLS8CA31s.jpg",
-     "description": "ONA · 10 eps · ★ 8.5\n\nCyberpunk: Edgerunners tells a standalone, 10-episode story about a street kid trying to survive in a technology and body modification-obsessed city of the future. Having everything to lose, he chooses to stay alive by becoming an edgerunner—a mercenary outlaw also known as a cyberpunk. (Source: CD PROJEKT RED) Note: The first episode received a pre-screening at Anime Expo on July 2, 2022. The first 3 dubbed episodes were streamed on Twitch as part of a co-stream promotion on September 12, a day before the show’s premiere.",
-     "releaseInfo": "Summer 2022",
-     "genres": [
-      "Action",
-      "Drama",
-      "Psychological",
-      "Sci-Fi"
      ]
     },
     {
@@ -616,64 +531,89 @@
      ]
     },
     {
-     "id": "anilist:1535",
+     "id": "anilist:135865",
      "type": "anime",
-     "name": "Death Note",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
+     "name": "Saga of Tanya the Evil Season 2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx135865-T7XIPMAbqcxN.png",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535.jpg",
-     "description": "TV · 37 eps · ★ 8.4\n\nLight Yagami is a genius high school student who is about to learn about life through a book of death. When a bored shinigami, a God of Death, named Ryuk drops a black notepad called a Death Note, Light receives power over life and death with the stroke of a pen. Determined to use this dark gift for the best, Light sets out to rid the world of evil… namely, the people he believes to be evil. Should anyone hold such power? The consequences of Light’s actions will set the world ablaze. (Source: VIZ Media)",
-     "releaseInfo": "Fall 2006",
-     "genres": [
-      "Mystery",
-      "Psychological",
-      "Supernatural",
-      "Thriller"
-     ]
-    },
-    {
-     "id": "anilist:14719",
-     "type": "anime",
-     "name": "JoJo's Bizarre Adventure (TV)",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg",
-     "description": "TV · 26 eps · ★ 7.7\n\nBeginning its tale in 19th century England, young aristocrat Jonathan Joestar finds himself locked in bitter rivalry with Dio Brando, a low-born boy who Jonathan's father took under his wing after the death of Dio's father. Discontent with his station in life, Dio's fathomless lust to reign over all eventually leads him to seek the supernatural powers of an ancient Aztec stone mask in the Joestar's possession—an artifact that will forever change the destiny of Dio and Jonathan for generations to come. Fifty years later, in 1938 New York City, Jonathan's grandson Joseph Joe",
-     "releaseInfo": "Fall 2012",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/135865-Ws3e7BhBkFxd.jpg",
+     "description": "TV · 12 eps · ★ 8.0\n\nThe second season of Youjo Senki.",
+     "releaseInfo": "Summer 2026",
      "genres": [
       "Action",
-      "Adventure",
-      "Supernatural"
+      "Fantasy"
      ]
     },
     {
-     "id": "anilist:206814",
+     "id": "anilist:176301",
      "type": "anime",
-     "name": "Dragon Ball Super: Beerus",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206814-PVVzRbf1IQpe.jpg",
+     "name": "The Apothecary Diaries Season 2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176301-TIGmldLffQGX.jpg",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206814-ARuwrZJAGONN.jpg",
-     "description": "TV · ★ 8.0\n\nSeveral years have passed since the fierce battle against Majin Buu, and Earth has finally regained a brief moment of peace. At the same time, Beerus, the God of Destruction, awakens from his long, deep sleep. Even Kai and Supreme Kai, aware of Beerus's overwhelming power to destroy entire planets, watch his awakening with great fear… Meanwhile, Beerus hears rumors of a Saiyan who defeated Frieza—and suddenly appears before Goku. Targeted by Beerus, the strongest being in the universe, Earth is in grave danger. Thus begins an earth-shattering cosmic battle between the God of Destru",
-     "releaseInfo": "Fall 2026",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/176301-GkuTF1YTT6b2.jpg",
+     "description": "TV · 24 eps · ★ 8.8\n\nUsing her wit and vast knowledge of medicines and poisons alike, Maomao played a pivotal role in solving a series of mysteries and conspiracies that plagued the imperial court. Having recently come to terms with the secrets of her parents, she returns to fulfill her normal duties on behalf of the emperor's highest-ranking consorts. Maomao also works alongside the eunuch Jinshi to better the consorts' many ladies-in-waiting, including helping them learn to read. However, with the arrival of a merchant caravan comes a new wave of intrigue. A pattern of strange coincidences i",
+     "releaseInfo": "Winter 2025",
      "genres": [
-      "Action",
-      "Adventure",
-      "Sci-Fi"
+      "Drama",
+      "Mystery"
      ]
     },
     {
-     "id": "anilist:113415",
+     "id": "anilist:178789",
      "type": "anime",
-     "name": "JUJUTSU KAISEN",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+     "name": "Mushoku Tensei: Jobless Reincarnation Season 3",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178789-hNXjKFzUq7mk.jpg",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg",
-     "description": "TV · 24 eps · ★ 8.4\n\nA boy fights... for \"the right death.\" Hardship, regret, shame: the negative feelings that humans feel become Curses that lurk in our everyday lives. The Curses run rampant throughout the world, capable of leading people to terrible misfortune and even death. What's more, the Curses can only be exorcised by another Curse. Itadori Yuji is a boy with tremendous physical strength, though he lives a completely ordinary high school life. One day, to save a friend who has been attacked by Curses, he eats the finger of the Double-Faced Specter, taking the Curse into his own soul.",
-     "releaseInfo": "Fall 2020",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178789-9nHWmoRLlcLu.jpg",
+     "description": "TV · 14 eps · ★ 8.6\n\nThe third season of Mushoku Tensei: Isekai Ittara Honki Dasu.",
+     "releaseInfo": "Summer 2026",
+     "genres": [
+      "Adventure",
+      "Drama",
+      "Ecchi",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:178025",
+     "type": "anime",
+     "name": "Gachiakuta",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178025-cWJKEsZynkil.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178025-WvcXi1J2SGRa.jpg",
+     "description": "TV · 24 eps · ★ 8.2\n\nA boy lives in a floating town, where the poor scrape by and the rich live a sumptuous life, simply casting their garbage off the side, into the abyss. When he’s falsely accused of murder, though, his wrongful conviction leads to an unimaginable punishment—exile off the edge, with the rest of the trash. Down on the surface, the cast-off waste of humanity has bred vicious monsters, and to travel the path to vengeance against those who cast him into Hell, a boy will have to become a warrior… (Source: Kodansha USA)",
+     "releaseInfo": "Summer 2025",
      "genres": [
       "Action",
       "Drama",
-      "Supernatural"
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:205896",
+     "type": "anime",
+     "name": "Full Clearing Another World under a Goddess with Zero Believers",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
+     "posterShape": "poster",
+     "description": "TV · ★ 6.5\n\nRPG player Makoto Takatsuki is hurled into another world with awful skills and stats. But he soon meets a goddess named Noah, who asks him to become her 1st believer in return for blessings. (Source: J-Novel Club)",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Adventure",
+      "Fantasy"
+     ]
+    },
+    {
+     "id": "anilist:206401",
+     "type": "anime",
+     "name": "FX Fighter Kurumi-chan",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206401-8cAebkI0i8BA.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206401-sKPZQks8FxNL.jpg",
+     "description": "TV · 12 eps · ★ 6.7\n\nUniversity student Kurumi Fukuga has finally fulfilled her long-held desire of starting foreign exchange (FX) trading, motivated by recouping the 20 million yen her late mother lost in trading. \"I'll easily make it back,\" she thought, but the world she enters can become heaven or hell in an instant. Unrealized losses, loss-cutting, unstoppable fluctuations… but she still wants to buy, sell and make money! With fellow FX addicts Mochiko, Mebuki and Yasuko along for the ride, the market heats up! Joy, despair, joy, despair — this is an endearing, yet slightly risky money gam",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Drama",
+      "Slice of Life"
      ]
     },
     {
@@ -690,6 +630,23 @@
       "Drama",
       "Fantasy",
       "Mystery"
+     ]
+    },
+    {
+     "id": "anilist:2904",
+     "type": "anime",
+     "name": "Code Geass: Lelouch of the Rebellion R2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2904-Fet9Q33suC7G.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/2904-X71fcvE83n3s.jpg",
+     "description": "TV · 25 eps · ★ 8.7\n\nA year has passed since \"The Black Rebellion\" and the remaining Black Knights have vanished into the shadows, their leader and figurehead, Zero, executed by the Britannian Empire. Area 11 is once more squirming under the Emperor's oppressive heel as the Britannian armies concentrate their attacks on the European front. But for the Britannians living in Area 11, life is back to normal. On one such normal day, a Britannian student, skipping his classes in the Ashford Academy, sneaks out to gamble on his chess play. But unknown to this young man, several forces are eying him ",
+     "releaseInfo": "Spring 2008",
+     "genres": [
+      "Action",
+      "Drama",
+      "Mecha",
+      "Sci-Fi",
+      "Thriller"
      ]
     },
     {
@@ -710,66 +667,115 @@
      ]
     },
     {
-     "id": "anilist:195600",
+     "id": "anilist:207191",
      "type": "anime",
-     "name": "Daemons of the Shadow Realm",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195600-moI0UFArtOme.jpg",
+     "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207191-VgkIzfH92WoZ.jpg",
      "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195600-UxHvDXwzJxlP.jpg",
-     "description": "TV · 24 eps · ★ 7.8\n\nIn a remote mountain village under the watchful eyes of two stone guardians, the young Yuru contentedly lives off the land while staying close to the only family he has left—Asa, his precious twin sister. Asa, meanwhile, carries out a mysterious “duty” on behalf of the village while locked in a cage. Why is Asa a prisoner? And what other secrets does Yuru’s otherwise idyllic home hide? (Source: Square Enix)",
-     "releaseInfo": "Spring 2026",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207191-xYgpkCDnXc5m.jpg",
+     "description": "TV · 12 eps · ★ 7.5\n\n“Make me a love potion.” And with that single sentence, the Good Witch of the Lake’s secret crush on the dashing Sir Harij ends in heartbreak. Still, when he promises to help her gather the ingredients, Rose is thrilled at the chance to gaze upon a man she’d normally never get to interact with. She learns to brace her pounding heart for their usual stilted conversations…but what is she to do when he inexplicably shows up at her doorstep with bread and a jar of apple butter? (Source: Yen Press)",
+     "releaseInfo": "Fall 2026",
+     "genres": [
+      "Fantasy",
+      "Romance"
+     ]
+    },
+    {
+     "id": "anilist:206814",
+     "type": "anime",
+     "name": "Dragon Ball Super: Beerus",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206814-PVVzRbf1IQpe.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206814-ARuwrZJAGONN.jpg",
+     "description": "TV · ★ 8.0\n\nSeveral years have passed since the fierce battle against Majin Buu, and Earth has finally regained a brief moment of peace. At the same time, Beerus, the God of Destruction, awakens from his long, deep sleep. Even Kai and Supreme Kai, aware of Beerus's overwhelming power to destroy entire planets, watch his awakening with great fear… Meanwhile, Beerus hears rumors of a Saiyan who defeated Frieza—and suddenly appears before Goku. Targeted by Beerus, the strongest being in the universe, Earth is in grave danger. Thus begins an earth-shattering cosmic battle between the God of Destru",
+     "releaseInfo": "Fall 2026",
      "genres": [
       "Action",
       "Adventure",
-      "Comedy",
+      "Sci-Fi"
+     ]
+    },
+    {
+     "id": "anilist:136430",
+     "type": "anime",
+     "name": "Vinland Saga Season 2",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136430-gsBsJjA7hGh9.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/136430-ktoFZnyubhHg.jpg",
+     "description": "TV · 24 eps · ★ 8.8\n\nAfter his father's death and the destruction of his village at the hands of English raiders, Einar wishes for a peaceful life with his family on their newly rebuilt farms. However, fate has other plans: his village is invaded once again. Einar watches helplessly as the marauding Danes burn his lands and slaughter his family. The invaders capture Einar and take him back to Denmark as a slave. Einar clings to his mother's final words to survive. He is purchased by Ketil, a kind slave owner and landlord who promises that Einar can regain his freedom in return for working in t",
+     "releaseInfo": "Winter 2023",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+     ]
+    },
+    {
+     "id": "anilist:127230",
+     "type": "anime",
+     "name": "Chainsaw Man",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/127230-o8IRwCGVr9KW.jpg",
+     "description": "TV · 12 eps · ★ 8.3\n\nDenji is a teenage boy living with a Chainsaw Devil named Pochita. Due to the debt his father left behind, he has been living a rock-bottom life while repaying his debt by harvesting devil corpses with Pochita. One day, Denji is betrayed and killed. As his consciousness fades, he makes a contract with Pochita and gets revived as \"Chainsaw Man\" — a man with a devil's heart. (Source: Crunchyroll)",
+     "releaseInfo": "Fall 2022",
+     "genres": [
+      "Action",
+      "Drama",
+      "Horror",
+      "Supernatural"
+     ]
+    },
+    {
+     "id": "anilist:21355",
+     "type": "anime",
+     "name": "Re:ZERO -Starting Life in Another World-",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-wRVUrGxpvIQQ.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21355-f9SjOfEJMk5P.jpg",
+     "description": "TV · 25 eps · ★ 8.1\n\nIn the story, Subaru Natsuki is an ordinary high school student who is lost in an alternate world, where he is rescued by a beautiful, silver-haired girl. He stays near her to return the favor, but the destiny she is burdened with is more than Subaru can imagine. Enemies attack one by one, and both of them are killed. He then finds out he has the power to rewind death, back to the time he first came to this world. But only he remembers what has happened since. (Source: Anime News Network) Notes: - The first episode aired with a runtime of ~50 minutes as opposed to the stan",
+     "releaseInfo": "Spring 2016",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
       "Fantasy",
-      "Supernatural"
-     ]
-    },
-    {
-     "id": "anilist:172463",
-     "type": "anime",
-     "name": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172463-LnXqHzt74SJL.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/172463-3J2o3qQZadFJ.jpg",
-     "description": "TV · 12 eps · ★ 8.6\n\nAfter the Shibuya Incident, a deadly jujutsu battle known as the Culling Game orchestrated by Noritoshi Kamo erupts across ten colonies in Japan. Haunted by guilt over the mass killings in Shibuya and wary of Sukuna’s interest in Fushiguro, Itadori chooses not to return to Jujutsu High. Instead, he teams up with Choso to exorcise the countless cursed spirits unleashed by Noritoshi Kamo. Amid this chaos, the Jujutsu Headquarters revokes Yuji Itadori’s suspended death sentence and appoints special-grade sorcerer Yuta Okkotsu as his executioner. Newly awakened modern sorcerer",
-     "releaseInfo": "Winter 2026",
-     "genres": [
-      "Action",
-      "Drama",
-      "Supernatural"
-     ]
-    },
-    {
-     "id": "anilist:178025",
-     "type": "anime",
-     "name": "Gachiakuta",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178025-cWJKEsZynkil.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178025-WvcXi1J2SGRa.jpg",
-     "description": "TV · 24 eps · ★ 8.2\n\nA boy lives in a floating town, where the poor scrape by and the rich live a sumptuous life, simply casting their garbage off the side, into the abyss. When he’s falsely accused of murder, though, his wrongful conviction leads to an unimaginable punishment—exile off the edge, with the rest of the trash. Down on the surface, the cast-off waste of humanity has bred vicious monsters, and to travel the path to vengeance against those who cast him into Hell, a boy will have to become a warrior… (Source: Kodansha USA)",
-     "releaseInfo": "Summer 2025",
-     "genres": [
-      "Action",
-      "Drama",
-      "Fantasy"
-     ]
-    },
-    {
-     "id": "anilist:210031",
-     "type": "anime",
-     "name": "You and I Are Polar Opposites Season 2",
-     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx210031-TppgcHZh46LY.jpg",
-     "posterShape": "poster",
-     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/210031-M4bt0rAmWk5Q.jpg",
-     "description": "TV · 13 eps · ★ 8.4\n\nSix months have passed since the polar opposite classmates Miyu Suzuki and Yuusuke Tani started dating. Through spending time together along with their friends from school, the two have been happier than ever. As the year nears its end, the new couple plans to celebrate Christmas and the New Year together, making memories for years to come. Meanwhile, Miyu and Yuusuke's friends Shuuji Taira and Kentarou Yamada are puzzled by their own situations. Due to his bad experiences in middle school, Taira still overthinks everything around him, especially after his classmate Shino ",
-     "releaseInfo": "Summer 2026",
-     "genres": [
-      "Comedy",
-      "Drama",
+      "Psychological",
       "Romance",
-      "Slice of Life"
+      "Thriller"
+     ]
+    },
+    {
+     "id": "anilist:1575",
+     "type": "anime",
+     "name": "Code Geass: Lelouch of the Rebellion",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1575-hsmWM2ydNm1m.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1575.jpg",
+     "description": "TV · 25 eps · ★ 8.5\n\nOn August 10th of the year 2010 the Holy Empire of Britannia began a campaign of conquest, its sights set on Japan. Operations were completed in one month thanks to Britannia's deployment of new mobile humanoid armor vehicles dubbed Knightmare Frames. Japan's rights and identity were stripped away, the once proud nation now referred to as Area 11. Its citizens, Elevens, are forced to scratch out a living while the Britannian aristocracy lives comfortably within their settlements. Pockets of resistance appear throughout Area 11, working towards independence for Japan. Lelou",
+     "releaseInfo": "Fall 2006",
+     "genres": [
+      "Action",
+      "Drama",
+      "Mecha",
+      "Sci-Fi",
+      "Thriller"
+     ]
+    },
+    {
+     "id": "anilist:120377",
+     "type": "anime",
+     "name": "Cyberpunk: Edgerunners",
+     "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg",
+     "posterShape": "poster",
+     "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/120377-c15oLS8CA31s.jpg",
+     "description": "ONA · 10 eps · ★ 8.5\n\nCyberpunk: Edgerunners tells a standalone, 10-episode story about a street kid trying to survive in a technology and body modification-obsessed city of the future. Having everything to lose, he chooses to stay alive by becoming an edgerunner—a mercenary outlaw also known as a cyberpunk. (Source: CD PROJEKT RED) Note: The first episode received a pre-screening at Anime Expo on July 2, 2022. The first 3 dubbed episodes were streamed on Twitch as part of a co-stream promotion on September 12, a day before the show’s premiere.",
+     "releaseInfo": "Summer 2022",
+     "genres": [
+      "Action",
+      "Drama",
+      "Psychological",
+      "Sci-Fi"
      ]
     }
    ]
