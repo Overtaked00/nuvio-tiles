@@ -3,7 +3,7 @@
 iGuani shows the hero across the whole screen (no zoom on these videos), so each video is a 1920x1080
 slideshow of the service's 5 most popular current shows, made from full-size TMDB backgrounds without
 title text (at least 1920 px wide), each filling the whole frame. 6 s per show, 1 s crossfade, seamless
-30 s loop, no sound. Output: images/hero_<service>_hd.mp4
+30 s loop, no sound. Output: images/hero_<service>_wide.mp4 (+ _wide.jpg still = first frame)
 
 Run from the nuvio folder:  TMDB_API_KEY=... python3 make_hero_videos_hd.py [netflix ...]
 """
@@ -18,9 +18,9 @@ from PIL import Image
 from update_hero import SERVICES, get   # same "what counts as this service's show" rules as the tile hero
 
 ORIGINAL = "https://image.tmdb.org/t/p/original"
-VW, VH = 1920, 1080
+VW, VH = 1920, 620          # the hero area on the TV is ~3.1:1 (full width, top part of the screen)
 SHOWS, EACH, FADE, FPS = 5, 6, 1, 25
-TOP_BIAS = .3   # when cropping height, keep more of the top (faces)
+TOP_BIAS = 0    # (unused now) crops keep the top; see full_frame
 
 
 def shows_for(rule, n):
@@ -47,14 +47,39 @@ def shows_for(rule, n):
     return out
 
 
+def faces_in(im):
+    """Face boxes (x, y, w, h) in a PIL image; empty when OpenCV isn't available or none are found."""
+    try:
+        import cv2, numpy as np
+    except ImportError:
+        return []
+    g = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2GRAY)
+    found = []
+    for name in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml"):
+        det = cv2.CascadeClassifier(cv2.data.haarcascades + name)
+        found += [tuple(map(int, f)) for f in det.detectMultiScale(g, 1.1, 6, minSize=(im.width // 30, im.width // 30))]
+    return found
+
+
 def full_frame(src, dst):
-    """Fill the whole 1920x1080 frame (crop the overflow, keeping more of the top)."""
+    """Fill the wide hero frame. Best practice: a crop made for this shape, placed around the faces
+    (with room above the head) so nobody's head is cut; with no faces found, keep mostly the top."""
     im = Image.open(src).convert("RGB")
     r = max(VW / im.width, VH / im.height)
     im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
     x = (im.width - VW) // 2
-    y = round((im.height - VH) * TOP_BIAS)
+    extra = im.height - VH
+    # Keep the very top by default (heads sit near the top of almost all show art, and drawn or
+    # back-row faces aren't always detected). Only slide the crop down when the detected faces sit
+    # low in the picture, and never so far that the highest head gets cut.
+    y = 0
+    faces = faces_in(im)
+    if faces and extra > 0:
+        top = min(fy - fh * 0.45 for _, fy, _, fh in faces)
+        bottom = max(fy + fh * 1.3 for _, fy, _, fh in faces)
+        y = max(0, min(extra, round(bottom - VH), round(top)))
     im.crop((x, y, x + VW, y + VH)).save(dst, quality=95)
+    return len(faces)
 
 
 def make(slug):
@@ -82,8 +107,10 @@ def make(slug):
     loop_len = (len(seq) - 1) * EACH
     parts.append(f"[{last}]trim=start={FADE}:duration={loop_len},setpts=PTS-STARTPTS[out]")
     args += ["-filter_complex", ";".join(parts), "-map", "[out]", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
-             "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", f"images/hero_{slug}_hd.mp4"]
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", f"images/hero_{slug}_wide.mp4"]
     subprocess.run(args, check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", f"images/hero_{slug}_wide.mp4", "-frames:v", "1",
+                    "-q:v", "2", f"images/hero_{slug}_wide.jpg"], check=True)
     print(slug, f"{loop_len}s:", ", ".join(n for n, _ in picks))
 
 
