@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T02:24:56.230Z",
+ "updated": "2026-11-28T04:18:32.708Z",
  "lists": [
   {
    "id": "top10-netflix-shows",
@@ -62,6 +62,30 @@
      "poster": "https://image.tmdb.org/t/p/w342/srlsyEfIBz2MNWBndVc3opOaNGS.jpg",
      "posterShape": "poster",
      "rank": 7
+    },
+    {
+     "id": "tt47596905",
+     "type": "series",
+     "name": "Doozie's Doghouse",
+     "poster": "https://image.tmdb.org/t/p/w342/bhFbiSXg7KrwfXkpZfiLDq4QFCt.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt3281796",
+     "type": "series",
+     "name": "Power",
+     "poster": "https://image.tmdb.org/t/p/w342/ctftzvyj8b0odco7EoS9VfJhf7K.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt26933824",
+     "type": "series",
+     "name": "Nobody Wants This",
+     "poster": "https://image.tmdb.org/t/p/w342/1RNtqMeSNNBkXqK8WPUMf72vGrt.jpg",
+     "posterShape": "poster",
+     "rank": 10
     }
    ]
   },
@@ -376,26 +400,26 @@
      "rank": 5
     },
     {
-     "id": "tt14948432",
-     "type": "movie",
-     "name": "Red One",
-     "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
-     "posterShape": "poster",
-     "rank": 6
-    },
-    {
      "id": "tt24818230",
      "type": "movie",
      "name": "Madden",
      "poster": "https://image.tmdb.org/t/p/w342/bRa83oPFFPqaAF3wrpVWPqqfFel.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 6
     },
     {
      "id": "tt11743610",
      "type": "series",
      "name": "The Terminal List",
      "poster": "https://image.tmdb.org/t/p/w342/xyFAzP7RKK8cARCSalIZ9A9T0jV.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt14948432",
+     "type": "movie",
+     "name": "Red One",
+     "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
      "posterShape": "poster",
      "rank": 8
     },
@@ -488,10 +512,10 @@
      "rank": 8
     },
     {
-     "id": "tt19231492",
+     "id": "tt33332385",
      "type": "series",
-     "name": "Dark Matter",
-     "poster": "https://image.tmdb.org/t/p/w342/2DPmTlv8F0V1TQBPmlsGOVOhtWk.jpg",
+     "name": "Widow's Bay",
+     "poster": "https://image.tmdb.org/t/p/w342/5lcxWLVAEICkFpuAiV1aMy7ZZj3.jpg",
      "posterShape": "poster",
      "rank": 9
     }
@@ -584,20 +608,12 @@
    "source": "JustWatch daily US chart for HBO Max",
    "metas": [
     {
-     "id": "tt37972251",
-     "type": "series",
-     "name": "War",
-     "poster": "https://image.tmdb.org/t/p/w342/AtCR5LMuvwepTi1kipKq878Rbuq.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
      "id": "tt4406178",
      "type": "series",
      "name": "The Gilded Age",
      "poster": "https://image.tmdb.org/t/p/w342/tdsuFe0JVLqjxfptElRA9YFJcUE.jpg",
      "posterShape": "poster",
-     "rank": 2
+     "rank": 1
     },
     {
      "id": "tt0108778",
@@ -605,15 +621,15 @@
      "name": "Friends",
      "poster": "https://image.tmdb.org/t/p/w342/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
      "posterShape": "poster",
-     "rank": 3
+     "rank": 2
     },
     {
-     "id": "tt31589662",
+     "id": "tt37972251",
      "type": "series",
-     "name": "Georgie & Mandy's First Marriage",
-     "poster": "https://image.tmdb.org/t/p/w342/3z2mYFxUkzanb2eeIcVyfJq0G3q.jpg",
+     "name": "War",
+     "poster": "https://image.tmdb.org/t/p/w342/AtCR5LMuvwepTi1kipKq878Rbuq.jpg",
      "posterShape": "poster",
-     "rank": 4
+     "rank": 3
     },
     {
      "id": "tt31938062",
@@ -621,7 +637,7 @@
      "name": "The Pitt",
      "poster": "https://image.tmdb.org/t/p/w342/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
      "posterShape": "poster",
-     "rank": 5
+     "rank": 4
     },
     {
      "id": "tt2297757",
@@ -629,23 +645,7 @@
      "name": "Nathan for You",
      "poster": "https://image.tmdb.org/t/p/w342/nuyeyn2ZY5UOvklQinHsQnhs1QN.jpg",
      "posterShape": "poster",
-     "rank": 6
-    },
-    {
-     "id": "tt0804503",
-     "type": "series",
-     "name": "Mad Men",
-     "poster": "https://image.tmdb.org/t/p/w342/5jOedTeytYzlJZwU66MFjmLHhHX.jpg",
-     "posterShape": "poster",
-     "rank": 7
-    },
-    {
-     "id": "tt50688819",
-     "type": "series",
-     "name": "Oobah: Scams for a Better Tomorrow",
-     "poster": "https://image.tmdb.org/t/p/w342/nvGXjSSyrYEdJqIwt7Kn7bjKCUz.jpg",
-     "posterShape": "poster",
-     "rank": 8
+     "rank": 5
     },
     {
      "id": "tt3526078",
@@ -653,13 +653,37 @@
      "name": "Schitt's Creek",
      "poster": "https://image.tmdb.org/t/p/w342/iRfSzrPS5VYWQv7KVSEg2BZZL6C.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 6
     },
     {
      "id": "tt0200276",
      "type": "series",
      "name": "The West Wing",
      "poster": "https://image.tmdb.org/t/p/w342/yz1qWFZ8kjgQjqB9NX5kWMetX4w.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt4270492",
+     "type": "series",
+     "name": "Billions",
+     "poster": "https://image.tmdb.org/t/p/w342/edwYPQdZE998d748AdwWLsfy0rl.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt50688819",
+     "type": "series",
+     "name": "Oobah: Scams for a Better Tomorrow",
+     "poster": "https://image.tmdb.org/t/p/w342/nvGXjSSyrYEdJqIwt7Kn7bjKCUz.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt0804503",
+     "type": "series",
+     "name": "Mad Men",
+     "poster": "https://image.tmdb.org/t/p/w342/5jOedTeytYzlJZwU66MFjmLHhHX.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -696,18 +720,18 @@
      "rank": 3
     },
     {
-     "id": "tt14173636",
-     "type": "movie",
-     "name": "The Invite",
-     "poster": "https://image.tmdb.org/t/p/w342/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
-     "posterShape": "poster",
-     "rank": 4
-    },
-    {
      "id": "tt1448754",
      "type": "movie",
      "name": "Thanksgiving",
      "poster": "https://image.tmdb.org/t/p/w342/f5f3TEVst1nHHyqgn7Z3tlwnBIH.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
+     "id": "tt14173636",
+     "type": "movie",
+     "name": "The Invite",
+     "poster": "https://image.tmdb.org/t/p/w342/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
      "posterShape": "poster",
      "rank": 5
     },
@@ -720,12 +744,20 @@
      "rank": 6
     },
     {
+     "id": "tt0970866",
+     "type": "movie",
+     "name": "Little Fockers",
+     "poster": "https://image.tmdb.org/t/p/w342/90mwPRNMmX9RUGVgKMJMJNQnYX8.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
      "id": "tt1160419",
      "type": "movie",
      "name": "Dune",
      "poster": "https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 8
     },
     {
      "id": "tt26657236",
@@ -733,21 +765,13 @@
      "name": "Backrooms",
      "poster": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
      "posterShape": "poster",
-     "rank": 8
-    },
-    {
-     "id": "tt31728330",
-     "type": "movie",
-     "name": "They Will Kill You",
-     "poster": "https://image.tmdb.org/t/p/w342/6oI4oQKTWMVUlr8Ivqydp28Ruu6.jpg",
-     "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt0970866",
+     "id": "tt0085334",
      "type": "movie",
-     "name": "Little Fockers",
-     "poster": "https://image.tmdb.org/t/p/w342/90mwPRNMmX9RUGVgKMJMJNQnYX8.jpg",
+     "name": "A Christmas Story",
+     "poster": "https://image.tmdb.org/t/p/w342/34nSHYqmb7222tiqiuKqKJmZiQa.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -784,26 +808,26 @@
      "rank": 3
     },
     {
+     "id": "tt0121955",
+     "type": "series",
+     "name": "South Park",
+     "poster": "https://image.tmdb.org/t/p/w342/k7n2EVge7G77eMr3brztRGG1fFU.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
      "id": "tt36849871",
      "type": "series",
      "name": "Marshals",
      "poster": "https://image.tmdb.org/t/p/w342/zV1MRb6eqx6Uj3NSXquZFfz75pa.jpg",
      "posterShape": "poster",
-     "rank": 4
+     "rank": 5
     },
     {
      "id": "tt33270224",
      "type": "series",
      "name": "Cupertino",
      "poster": "https://image.tmdb.org/t/p/w342/70AhJpOqU2oKyQF2paJA764CSje.jpg",
-     "posterShape": "poster",
-     "rank": 5
-    },
-    {
-     "id": "tt0121955",
-     "type": "series",
-     "name": "South Park",
-     "poster": "https://image.tmdb.org/t/p/w342/k7n2EVge7G77eMr3brztRGG1fFU.jpg",
      "posterShape": "poster",
      "rank": 6
     },
@@ -816,18 +840,18 @@
      "rank": 7
     },
     {
-     "id": "tt31589662",
+     "id": "tt2297757",
      "type": "series",
-     "name": "Georgie & Mandy's First Marriage",
-     "poster": "https://image.tmdb.org/t/p/w342/3z2mYFxUkzanb2eeIcVyfJq0G3q.jpg",
+     "name": "Nathan for You",
+     "poster": "https://image.tmdb.org/t/p/w342/nuyeyn2ZY5UOvklQinHsQnhs1QN.jpg",
      "posterShape": "poster",
      "rank": 8
     },
     {
-     "id": "tt26591110",
+     "id": "tt13111078",
      "type": "series",
-     "name": "Elsbeth",
-     "poster": "https://image.tmdb.org/t/p/w342/7lnNSbT90qwtrn1h9TvEkVFMz2P.jpg",
+     "name": "Lioness",
+     "poster": "https://image.tmdb.org/t/p/w342/rzpHPSEgPTpRs8EHbygwsOw7jC0.jpg",
      "posterShape": "poster",
      "rank": 9
     },
@@ -880,28 +904,20 @@
      "rank": 4
     },
     {
-     "id": "tt33296751",
-     "type": "movie",
-     "name": "Tuner",
-     "poster": "https://image.tmdb.org/t/p/w342/5OvA3i9wZs5jHu0DCrfmXlzAM67.jpg",
-     "posterShape": "poster",
-     "rank": 5
-    },
-    {
      "id": "tt0106220",
      "type": "movie",
      "name": "Addams Family Values",
      "poster": "https://image.tmdb.org/t/p/w342/sdxT2VjVSx9DRicwnuECUdBHeE7.jpg",
      "posterShape": "poster",
-     "rank": 6
+     "rank": 5
     },
     {
-     "id": "tt0038650",
+     "id": "tt33296751",
      "type": "movie",
-     "name": "It's a Wonderful Life",
-     "poster": "https://image.tmdb.org/t/p/w342/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
+     "name": "Tuner",
+     "poster": "https://image.tmdb.org/t/p/w342/5OvA3i9wZs5jHu0DCrfmXlzAM67.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 6
     },
     {
      "id": "tt0218839",
@@ -909,21 +925,29 @@
      "name": "Best in Show",
      "poster": "https://image.tmdb.org/t/p/w342/qkYBCMN26SxkQww4gLxUXQm5vr4.jpg",
      "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt0038650",
+     "type": "movie",
+     "name": "It's a Wonderful Life",
+     "poster": "https://image.tmdb.org/t/p/w342/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
+     "posterShape": "poster",
      "rank": 8
+    },
+    {
+     "id": "tt0047673",
+     "type": "movie",
+     "name": "White Christmas",
+     "poster": "https://image.tmdb.org/t/p/w342/A5kBQsHKbIptxJyELEpHQJROCRj.jpg",
+     "posterShape": "poster",
+     "rank": 9
     },
     {
      "id": "tt0172495",
      "type": "movie",
      "name": "Gladiator",
      "poster": "https://image.tmdb.org/t/p/w342/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
-     "posterShape": "poster",
-     "rank": 9
-    },
-    {
-     "id": "tt0816692",
-     "type": "movie",
-     "name": "Interstellar",
-     "poster": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -960,18 +984,18 @@
      "rank": 3
     },
     {
-     "id": "tmdb:279246",
-     "type": "series",
-     "name": "The Remarried Empress",
-     "poster": "https://image.tmdb.org/t/p/w342/zn3IXZzGavH3qle3o3g1r32eXDy.jpg",
-     "posterShape": "poster",
-     "rank": 4
-    },
-    {
      "id": "tt0387764",
      "type": "series",
      "name": "Peep Show",
      "poster": "https://image.tmdb.org/t/p/w342/6rdoQ0cTjsEQLIwEjhBV8U98oUm.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
+     "id": "tmdb:279246",
+     "type": "series",
+     "name": "The Remarried Empress",
+     "poster": "https://image.tmdb.org/t/p/w342/zn3IXZzGavH3qle3o3g1r32eXDy.jpg",
      "posterShape": "poster",
      "rank": 5
     },
@@ -992,26 +1016,26 @@
      "rank": 7
     },
     {
-     "id": "tt2149175",
-     "type": "series",
-     "name": "The Americans",
-     "poster": "https://image.tmdb.org/t/p/w342/w1UBlxEXhbKe8sp0fxFZh7MqTce.jpg",
-     "posterShape": "poster",
-     "rank": 8
-    },
-    {
      "id": "tt38448408",
      "type": "series",
      "name": "The Killings at Parrish Station",
      "poster": "https://image.tmdb.org/t/p/w342/9XfUjpDmFKLG9EYLzSTX2jj5JR8.jpg",
      "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt2149175",
+     "type": "series",
+     "name": "The Americans",
+     "poster": "https://image.tmdb.org/t/p/w342/w1UBlxEXhbKe8sp0fxFZh7MqTce.jpg",
+     "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt0239195",
+     "id": "tt3526078",
      "type": "series",
-     "name": "Survivor",
-     "poster": "https://image.tmdb.org/t/p/w342/Ap0qf8VxF9DW4NXLYvMmpg3WkdF.jpg",
+     "name": "Schitt's Creek",
+     "poster": "https://image.tmdb.org/t/p/w342/iRfSzrPS5VYWQv7KVSEg2BZZL6C.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1048,18 +1072,18 @@
      "rank": 3
     },
     {
-     "id": "tt1951264",
-     "type": "movie",
-     "name": "The Hunger Games: Catching Fire",
-     "poster": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg",
-     "posterShape": "poster",
-     "rank": 4
-    },
-    {
      "id": "tt1448754",
      "type": "movie",
      "name": "Thanksgiving",
      "poster": "https://image.tmdb.org/t/p/w342/f5f3TEVst1nHHyqgn7Z3tlwnBIH.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
+     "id": "tt1951264",
+     "type": "movie",
+     "name": "The Hunger Games: Catching Fire",
+     "poster": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg",
      "posterShape": "poster",
      "rank": 5
     },
@@ -1088,10 +1112,10 @@
      "rank": 8
     },
     {
-     "id": "tt1951265",
+     "id": "tt0085334",
      "type": "movie",
-     "name": "The Hunger Games: Mockingjay - Part 1",
-     "poster": "https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg",
+     "name": "A Christmas Story",
+     "poster": "https://image.tmdb.org/t/p/w342/34nSHYqmb7222tiqiuKqKJmZiQa.jpg",
      "posterShape": "poster",
      "rank": 9
     },
@@ -1120,18 +1144,18 @@
      "rank": 1
     },
     {
-     "id": "tt15557874",
-     "type": "series",
-     "name": "The Traitors",
-     "poster": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-     "posterShape": "poster",
-     "rank": 2
-    },
-    {
      "id": "tt6151526",
      "type": "series",
      "name": "The Rainmaker",
      "poster": "https://image.tmdb.org/t/p/w342/q8l0lj20amBFi0SBs8NI9yJpaHq.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt15557874",
+     "type": "series",
+     "name": "The Traitors",
+     "poster": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
      "posterShape": "poster",
      "rank": 3
     },
@@ -1144,36 +1168,20 @@
      "rank": 4
     },
     {
-     "id": "tt39365612",
-     "type": "series",
-     "name": "Line of Fire",
-     "poster": "https://image.tmdb.org/t/p/w342/cXG4WDOPNog1kt6pkDqEDQCkJyz.jpg",
-     "posterShape": "poster",
-     "rank": 5
-    },
-    {
-     "id": "tt36153709",
-     "type": "series",
-     "name": "The Fall and Rise of Reggie Dinkins",
-     "poster": "https://image.tmdb.org/t/p/w342/tqWQdIdzDj9gBgVg5Sd50mpcx65.jpg",
-     "posterShape": "poster",
-     "rank": 6
-    },
-    {
      "id": "tt0386676",
      "type": "series",
      "name": "The Office",
      "poster": "https://image.tmdb.org/t/p/w342/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 5
     },
     {
-     "id": "tt1266020",
+     "id": "tt39365612",
      "type": "series",
-     "name": "Parks and Recreation",
-     "poster": "https://image.tmdb.org/t/p/w342/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg",
+     "name": "Line of Fire",
+     "poster": "https://image.tmdb.org/t/p/w342/cXG4WDOPNog1kt6pkDqEDQCkJyz.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 6
     },
     {
      "id": "tt4236770",
@@ -1181,13 +1189,29 @@
      "name": "Yellowstone",
      "poster": "https://image.tmdb.org/t/p/w342/peNC0eyc3TQJa6x4TdKcBPNP4t0.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 7
+    },
+    {
+     "id": "tt36153709",
+     "type": "series",
+     "name": "The Fall and Rise of Reggie Dinkins",
+     "poster": "https://image.tmdb.org/t/p/w342/tqWQdIdzDj9gBgVg5Sd50mpcx65.jpg",
+     "posterShape": "poster",
+     "rank": 8
     },
     {
      "id": "tt0460681",
      "type": "series",
      "name": "Supernatural",
      "poster": "https://image.tmdb.org/t/p/w342/8iixmfGx5EIFPdpNvB2JvI3VIqX.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt1266020",
+     "type": "series",
+     "name": "Parks and Recreation",
+     "poster": "https://image.tmdb.org/t/p/w342/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1264,18 +1288,18 @@
      "rank": 8
     },
     {
-     "id": "tt15047880",
-     "type": "movie",
-     "name": "Disclosure Day",
-     "poster": "https://image.tmdb.org/t/p/w342/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
-     "posterShape": "poster",
-     "rank": 9
-    },
-    {
      "id": "tt0290002",
      "type": "movie",
      "name": "Meet the Fockers",
      "poster": "https://image.tmdb.org/t/p/w342/59fXm6N2x7QSbvt6BaBxTNBXGL8.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt0060345",
+     "type": "movie",
+     "name": "How the Grinch Stole Christmas!",
+     "poster": "https://image.tmdb.org/t/p/w342/7ir0iRuPK9OEuH569cp0nF5CJce.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1304,35 +1328,19 @@
      "rank": 2
     },
     {
-     "id": "tt7441658",
-     "type": "series",
-     "name": "Black Clover",
-     "posterShape": "poster",
-     "rank": 3
-    },
-    {
      "id": "tt22248376",
      "type": "series",
      "name": "Frieren: Beyond Journey's End",
      "poster": "https://image.tmdb.org/t/p/w342/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
      "posterShape": "poster",
+     "rank": 3
+    },
+    {
+     "id": "tt7441658",
+     "type": "series",
+     "name": "Black Clover",
+     "posterShape": "poster",
      "rank": 4
-    },
-    {
-     "id": "tmdb:324502",
-     "type": "series",
-     "name": "Overgeared",
-     "poster": "https://image.tmdb.org/t/p/w342/94GLmulA9qVGsuo9kLpVKi01E2Z.jpg",
-     "posterShape": "poster",
-     "rank": 5
-    },
-    {
-     "id": "tt5626028",
-     "type": "series",
-     "name": "My Hero Academia",
-     "poster": "https://image.tmdb.org/t/p/w342/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg",
-     "posterShape": "poster",
-     "rank": 6
     },
     {
      "id": "tt0213338",
@@ -1340,15 +1348,7 @@
      "name": "Cowboy Bebop",
      "poster": "https://image.tmdb.org/t/p/w342/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
      "posterShape": "poster",
-     "rank": 7
-    },
-    {
-     "id": "tt2560140",
-     "type": "series",
-     "name": "Shingeki no Kyojin",
-     "poster": "https://image.tmdb.org/t/p/w342/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
-     "posterShape": "poster",
-     "rank": 8
+     "rank": 5
     },
     {
      "id": "tt21209876",
@@ -1356,13 +1356,37 @@
      "name": "Solo Leveling",
      "poster": "https://image.tmdb.org/t/p/w342/geCRueV3ElhRTr0xtJuEWJt6dJ1.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 6
     },
     {
      "id": "tt26743760",
      "type": "series",
      "name": "Kusuriya no hitorigoto",
      "poster": "https://image.tmdb.org/t/p/w342/sJZcy8QsOPuRPiCfoCWVB3r9Ohg.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tmdb:324502",
+     "type": "series",
+     "name": "Overgeared",
+     "poster": "https://image.tmdb.org/t/p/w342/94GLmulA9qVGsuo9kLpVKi01E2Z.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt5626028",
+     "type": "series",
+     "name": "My Hero Academia",
+     "poster": "https://image.tmdb.org/t/p/w342/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt2560140",
+     "type": "series",
+     "name": "Shingeki no Kyojin",
+     "poster": "https://image.tmdb.org/t/p/w342/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1375,28 +1399,20 @@
    "source": "JustWatch daily US chart for Crunchyroll",
    "metas": [
     {
-     "id": "tt0094625",
-     "type": "movie",
-     "name": "Akira",
-     "poster": "https://image.tmdb.org/t/p/w342/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
      "id": "tt0087298",
      "type": "movie",
      "name": "Friday the 13th: The Final Chapter",
      "poster": "https://image.tmdb.org/t/p/w342/1J7zudfR3VLPwAf9lK5YPfSu0n6.jpg",
      "posterShape": "poster",
-     "rank": 2
+     "rank": 1
     },
     {
-     "id": "tt32820897",
+     "id": "tt0094625",
      "type": "movie",
-     "name": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
-     "poster": "https://image.tmdb.org/t/p/w342/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+     "name": "Akira",
+     "poster": "https://image.tmdb.org/t/p/w342/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg",
      "posterShape": "poster",
-     "rank": 3
+     "rank": 2
     },
     {
      "id": "tt0114563",
@@ -1404,7 +1420,7 @@
      "name": "Street Fighter II: The Animated Movie",
      "poster": "https://image.tmdb.org/t/p/w342/dZ1rqmE4eIhPbUCr7sn2Pw2wwGW.jpg",
      "posterShape": "poster",
-     "rank": 4
+     "rank": 3
     },
     {
      "id": "tt5323662",
@@ -1412,7 +1428,7 @@
      "name": "A Silent Voice: The Movie",
      "poster": "https://image.tmdb.org/t/p/w342/tuFaWiqX0TXoWu7DGNcmX3UW7sT.jpg",
      "posterShape": "poster",
-     "rank": 5
+     "rank": 4
     },
     {
      "id": "tt38650409",
@@ -1420,7 +1436,7 @@
      "name": "Gekijou-ban tensei shitara slime datta ken: Soukai no namida-hen",
      "poster": "https://image.tmdb.org/t/p/w342/oblkRIWuKTF46CsnLhBiE7Otn3z.jpg",
      "posterShape": "poster",
-     "rank": 6
+     "rank": 5
     },
     {
      "id": "tt10734928",
@@ -1428,7 +1444,7 @@
      "name": "The Legend of Hei",
      "poster": "https://image.tmdb.org/t/p/w342/nWdES36hGwADWWBGzvgT1Z3Xn86.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 6
     },
     {
      "id": "tt13544716",
@@ -1436,13 +1452,21 @@
      "name": "My Hero Academia: World Heroes' Mission",
      "poster": "https://image.tmdb.org/t/p/w342/jzP5rPwwNqUGERlrUzKKljfyulf.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 7
     },
     {
      "id": "tt3163844",
      "type": "movie",
      "name": "A Certain Magical Index: The Miracle of Endymion",
      "poster": "https://image.tmdb.org/t/p/w342/vYfuVYLjVCgf09QdJIognRmGH6Z.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt32820897",
+     "type": "movie",
+     "name": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+     "poster": "https://image.tmdb.org/t/p/w342/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
      "posterShape": "poster",
      "rank": 9
     },

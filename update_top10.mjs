@@ -84,7 +84,14 @@ async function netflix() {
   const week = rows.reduce((a, c) => (c[col("week")] > a ? c[col("week")] : a), "");
   const pick = (cat) => rows.filter((c) => c[col("week")] === week && c[col("category")] === cat)
     .sort((a, b) => +a[col("weekly_rank")] - +b[col("weekly_rank")]).map((c) => c[col("show_title")]);
-  return { week, shows: pick("TV"), movies: pick("Films") };
+  // Netflix ranks seasons separately (FROM S1/S2/S3), so the US list can have fewer than 10 different
+  // titles. Fill the rest from Netflix's official worldwide English list for the same week.
+  const g = await fetch("https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv", { headers: { "User-Agent": UA } });
+  const gl = (await g.text()).split("\n"), gh = gl[0].split("\t"), gc = (n) => gh.indexOf(n);
+  const grows = gl.slice(1).map((l) => l.split("\t")).filter((c) => c[gc("week")] === week);
+  const gpick = (cat) => grows.filter((c) => c[gc("category")] === cat)
+    .sort((a, b) => +a[gc("weekly_rank")] - +b[gc("weekly_rank")]).map((c) => c[gc("show_title")]);
+  return { week, shows: [...pick("TV"), ...gpick("TV (English)")], movies: [...pick("Films"), ...gpick("Films (English)")] };
 }
 
 async function withPage(browser, url, fn) {
