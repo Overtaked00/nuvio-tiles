@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T02:20:35.062Z",
+ "updated": "2026-11-28T02:24:56.230Z",
  "lists": [
   {
    "id": "top10-netflix-shows",
@@ -1100,6 +1100,182 @@
      "type": "movie",
      "name": "The Polar Express",
      "poster": "https://image.tmdb.org/t/p/w342/eOoCzH0MqeGr2taUZO4SwG416PF.jpg",
+     "posterShape": "poster",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "top10-peacock-shows",
+   "service": "peacock",
+   "name": "Top 10 Shows Today",
+   "source": "JustWatch daily US chart for Peacock",
+   "metas": [
+    {
+     "id": "tt36843594",
+     "type": "series",
+     "name": "Dig",
+     "poster": "https://image.tmdb.org/t/p/w342/eyW6V0R0SzG3BqtYKhlZKGBaUCn.jpg",
+     "posterShape": "poster",
+     "rank": 1
+    },
+    {
+     "id": "tt15557874",
+     "type": "series",
+     "name": "The Traitors",
+     "poster": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt6151526",
+     "type": "series",
+     "name": "The Rainmaker",
+     "poster": "https://image.tmdb.org/t/p/w342/q8l0lj20amBFi0SBs8NI9yJpaHq.jpg",
+     "posterShape": "poster",
+     "rank": 3
+    },
+    {
+     "id": "tt24053860",
+     "type": "series",
+     "name": "The Day of the Jackal",
+     "poster": "https://image.tmdb.org/t/p/w342/tYLecM3WSEjlkKhkGiH5G68Dprm.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
+     "id": "tt39365612",
+     "type": "series",
+     "name": "Line of Fire",
+     "poster": "https://image.tmdb.org/t/p/w342/cXG4WDOPNog1kt6pkDqEDQCkJyz.jpg",
+     "posterShape": "poster",
+     "rank": 5
+    },
+    {
+     "id": "tt36153709",
+     "type": "series",
+     "name": "The Fall and Rise of Reggie Dinkins",
+     "poster": "https://image.tmdb.org/t/p/w342/tqWQdIdzDj9gBgVg5Sd50mpcx65.jpg",
+     "posterShape": "poster",
+     "rank": 6
+    },
+    {
+     "id": "tt0386676",
+     "type": "series",
+     "name": "The Office",
+     "poster": "https://image.tmdb.org/t/p/w342/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt1266020",
+     "type": "series",
+     "name": "Parks and Recreation",
+     "poster": "https://image.tmdb.org/t/p/w342/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt4236770",
+     "type": "series",
+     "name": "Yellowstone",
+     "poster": "https://image.tmdb.org/t/p/w342/peNC0eyc3TQJa6x4TdKcBPNP4t0.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt0460681",
+     "type": "series",
+     "name": "Supernatural",
+     "poster": "https://image.tmdb.org/t/p/w342/8iixmfGx5EIFPdpNvB2JvI3VIqX.jpg",
+     "posterShape": "poster",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "top10-peacock-movies",
+   "service": "peacock",
+   "name": "Top 10 Movies Today",
+   "source": "JustWatch daily US chart for Peacock",
+   "metas": [
+    {
+     "id": "tt0093748",
+     "type": "movie",
+     "name": "Planes, Trains and Automobiles",
+     "poster": "https://image.tmdb.org/t/p/w342/fwi2cET87xArJCb8MdbWq2BZO3n.jpg",
+     "posterShape": "poster",
+     "rank": 1
+    },
+    {
+     "id": "tt1392170",
+     "type": "movie",
+     "name": "The Hunger Games",
+     "poster": "https://image.tmdb.org/t/p/w342/apa5G43Hha7kH7wJG0gkkHT7FA9.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt10545296",
+     "type": "movie",
+     "name": "The Hunger Games: The Ballad of Songbirds & Snakes",
+     "poster": "https://image.tmdb.org/t/p/w342/mBaXZ95R2OxueZhvQbcEWy2DqyO.jpg",
+     "posterShape": "poster",
+     "rank": 3
+    },
+    {
+     "id": "tt0212338",
+     "type": "movie",
+     "name": "Meet the Parents",
+     "poster": "https://image.tmdb.org/t/p/w342/5tXJ9ctuyEOMUFLaeqRisbXowWs.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
+     "id": "tt2709692",
+     "type": "movie",
+     "name": "The Grinch",
+     "poster": "https://image.tmdb.org/t/p/w342/Al7DMUp8bqUN4JwXVNxfJYyv5cH.jpg",
+     "posterShape": "poster",
+     "rank": 5
+    },
+    {
+     "id": "tt0170016",
+     "type": "movie",
+     "name": "How the Grinch Stole Christmas",
+     "poster": "https://image.tmdb.org/t/p/w342/1WZbbPApEivA421gCOluuzMMKCk.jpg",
+     "posterShape": "poster",
+     "rank": 6
+    },
+    {
+     "id": "tt1951264",
+     "type": "movie",
+     "name": "The Hunger Games: Catching Fire",
+     "poster": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt0063350",
+     "type": "movie",
+     "name": "Night of the Living Dead",
+     "poster": "https://image.tmdb.org/t/p/w342/cnVAhFo8S8tVQL91RKmK53ZoXUD.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt15047880",
+     "type": "movie",
+     "name": "Disclosure Day",
+     "poster": "https://image.tmdb.org/t/p/w342/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt0290002",
+     "type": "movie",
+     "name": "Meet the Fockers",
+     "poster": "https://image.tmdb.org/t/p/w342/59fXm6N2x7QSbvt6BaBxTNBXGL8.jpg",
      "posterShape": "poster",
      "rank": 10
     }

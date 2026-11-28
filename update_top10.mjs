@@ -6,7 +6,7 @@
 //   Prime Video - "Top 10 in the US" on amazon.com/gp/video/storefront (logged out)
 //   Apple TV    - "Top 10 TV Shows/Movies" on tv.apple.com (logged out)
 // Services that only show their Top 10 after login get JustWatch's daily US chart instead:
-//   HBO Max, Paramount+, Hulu, Crunchyroll
+//   HBO Max, Paramount+, Hulu, Peacock, Crunchyroll
 //
 // Every title is matched to TMDB/IMDb so it opens and plays in iGuani.
 // Usage: TMDB_API_KEY=... node update_top10.mjs    (runs daily in .github/workflows/update-top10.yml)
@@ -218,7 +218,7 @@ add("apple", "top10-apple-shows", "Top 10 TV Shows", "Apple TV official", await 
 add("apple", "top10-apple-movies", "Top 10 Movies", "Apple TV official", await toMetas(ap.movies, "movie", [350, 2]));
 await browser.close();
 
-for (const [service, pkg, label] of [["max", "mxx", "HBO Max"], ["paramount", "pmp", "Paramount+"], ["hulu", "hlu", "Hulu"], ["crunchyroll", "cru", "Crunchyroll"]]) {
+for (const [service, pkg, label] of [["max", "mxx", "HBO Max"], ["paramount", "pmp", "Paramount+"], ["hulu", "hlu", "Hulu"], ["peacock", "pct", "Peacock"], ["crunchyroll", "cru", "Crunchyroll"]]) {
   add(service, `top10-${service}-shows`, "Top 10 Shows Today", `JustWatch daily US chart for ${label}`, await safely(service, () => justwatch(pkg, "SHOW"), []));
   add(service, `top10-${service}-movies`, "Top 10 Movies Today", `JustWatch daily US chart for ${label}`, await safely(service, () => justwatch(pkg, "MOVIE"), []));
 }

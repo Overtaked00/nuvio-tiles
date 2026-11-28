@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>iGuani preview</title>
+<!--
+  iGuani preview = the design mock (designs.html: home, hero, themes, animations) exactly as it is,
+  with the streaming-service pages replaced by iGuani's own (pills on top, Browse = rows, a pill = grid,
+  big-number Top 10s, each service's colours). designs.html is loaded live, so changes to it show here.
+  Service data: iguani_data.json (made by ~/ideas/nuvio-tv-preview/build_data.py).
+  Open: http://localhost:8765/iguani.html  (needs mock_server.py running on 8765)
+-->
+<script>
+const IG_SCRIPT = String.raw`
+<style>
+#ig{position:fixed;inset:0;z-index:9000;overflow-y:auto;display:none;color:#fff;font-family:-apple-system,system-ui,sans-serif;background:#20222A}
+#ig.open{display:block}
+#ig .ig-hdr{display:flex;align-items:center;gap:24px;padding:40px 64px 8px}
+#ig .ig-back{font-size:38px;cursor:pointer;background:none;border:0;color:#fff}
+#ig .ig-title{font-size:56px;font-weight:800}
+#ig .ig-tabs{padding:10px 64px 14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+#ig .ig-tab{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:210px;height:54px;padding:0 18px;font-size:19px;font-weight:600;color:#c9ccd4;margin-right:12px;border-radius:999px;border:2px solid #3a3d47;cursor:pointer;transition:all .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;font-family:inherit}
+#ig .ig-tab:hover{border-color:#fff;color:#fff;transform:scale(1.05)}
+#ig .ig-tab.sel{background:var(--brand);border-color:var(--brand);color:var(--brandText,#fff)}
+#ig .ig-top{display:flex;gap:6px;padding:12px 64px 14px;overflow-x:auto;scrollbar-width:none}
+#ig .ig-tc{display:flex;align-items:flex-end;flex:0 0 auto;cursor:pointer}
+#ig .ig-num{font-size:250px;font-weight:900;line-height:.78;color:transparent;-webkit-text-stroke:4px var(--brand);letter-spacing:-18px;margin-right:-26px;font-family:'Arial Black',-apple-system,sans-serif;opacity:.95}
+#ig .ig-tc img{width:170px;height:255px;border-radius:12px;object-fit:cover;position:relative;z-index:1;box-shadow:-10px 0 24px #000a;transition:transform .15s}
+#ig .ig-tc:hover img{transform:scale(1.02);box-shadow:0 0 0 2px #ffffffd9}
+#ig .ig-badge{display:inline-block;margin-left:12px;font-size:13px;font-weight:800;background:var(--brand);color:var(--brandText,#fff);padding:3px 9px;border-radius:6px;vertical-align:middle;letter-spacing:.06em}
+#ig .ig-src{font-size:13px;color:#8b93a1;font-weight:500;margin-left:12px}
+#ig .ig-rt{font-size:28px;font-weight:700;padding:20px 64px 12px}
+#ig .ig-row{display:flex;gap:20px;padding:12px 64px 14px;overflow-x:auto;scrollbar-width:none}
+#ig .ig-card{flex:0 0 170px;cursor:pointer}
+#ig .ig-card img{width:170px;height:255px;border-radius:12px;object-fit:cover;display:block;transition:transform .15s}
+#ig .ig-card:hover img{transform:scale(1.02);box-shadow:0 0 0 2px #ffffffd9}
+#ig .ig-cap{font-size:17px;color:#d0d3da;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:170px}
+#ig .ig-grid{display:grid;grid-template-columns:repeat(auto-fill,170px);gap:24px 20px;padding:20px 64px 60px}
+#ig .ig-empty{margin:0 64px;padding:18px;border:2px dashed #ffffff22;border-radius:12px;color:#8b93a1;font-size:16px}
+</style>
+<div id="ig"></div>
+<script>
+(() => {
+  let IG = null, igSvc = null, igTab = "Browse";
+  fetch("iguani_data.json?" + Date.now()).then(r => r.json()).then(d => IG = d);
+  const el = () => document.getElementById("ig");
+  const img = p => p.startsWith("http") ? p : "https://image.tmdb.org/t/p/w342" + p;
+  const q = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const card = x => '<div class="ig-card"><img loading="lazy" src="' + img(x.p) + '"><div class="ig-cap">' + q(x.t) + '</div></div>';
+  const short = t => t.replace(/ in the U\.S\. This Week| This Week/, "").replace("Currently Trending Anime", "Trending")
+    .replace(/^Current Season · /, "").replace(/^Upcoming Season · /, "");
+  const top10 = items => '<div class="ig-top">' + items.slice(0, 10).map(x =>
+    '<div class="ig-tc"><span class="ig-num">' + x.rank + '</span><img src="' + img(x.p) + '" title="' + q(x.t) + '"></div>').join("") + "</div>";
+
+  function render() {
+    const S = IG[igSvc], root = el();
+    root.style.background = S.bg;
+    root.style.setProperty("--brand", S.color);
+    root.style.setProperty("--brandText", /^#(F5F5F7|1CE783|FFFFFF)$/i.test(S.color) ? "#000" : "#fff");
+    const names = S.rows.map(r => r[0]).filter(n => !/^Top 10/.test(n) && !/^Continue Watching/.test(n));
+    const tabs = ["Browse"].concat(names);
+    let h = '<div class="ig-hdr"><button class="ig-back" data-ig-home>←</button><span class="ig-title">' + q(S.name) + "</span></div>" +
+      '<div class="ig-tabs">' + tabs.map((t, i) => '<button class="ig-tab' + (t === igTab ? " sel" : "") + '" data-ig-tab="' + i + '">' + q(short(t)) + "</button>").join("") + "</div>";
+    if (igTab === "Browse") {
+      for (const [n, items, source] of S.rows) {
+        const isTop = /^Top 10/.test(n);
+        h += '<div class="ig-rt">' + q(n) + (isTop && source && /official/i.test(source) ? '<span class="ig-badge">OFFICIAL</span>' : "") +
+          (isTop && source ? '<span class="ig-src">' + q(source) + "</span>" : "") + "</div>";
+        h += !items.length ? '<div class="ig-empty">Fills in as you watch ' + q(S.name) + " shows</div>"
+          : isTop ? top10(items) : '<div class="ig-row">' + items.slice(0, 20).map(card).join("") + "</div>";
+      }
+    } else {
+      const items = (S.rows.find(r => r[0] === igTab) || [0, []])[1];
+      h += items.length ? '<div class="ig-grid">' + items.map(card).join("") + "</div>" : '<div class="ig-empty" style="margin-top:20px">Nothing here yet</div>';
+    }
+    root.innerHTML = h;
+    root._tabs = tabs;
+  }
+  function open(slug) { if (!IG || !IG[slug]) return; igSvc = slug; igTab = "Browse"; render(); el().classList.add("open"); el().scrollTop = 0; document.body.style.overflow = "hidden"; }
+  function close() { el().classList.remove("open"); document.body.style.overflow = ""; }
+  // the mock's service tiles call openFolder(i) -> open iGuani's page instead
+  window.openFolder = i => open(services[i][1]);
+  el().addEventListener("click", e => {
+    if (e.target.closest("[data-ig-home]")) return close();
+    const t = e.target.closest("[data-ig-tab]");
+    if (t) { const name = el()._tabs[+t.dataset.igTab]; if (name === "Browse" && igTab === "Browse") return close(); igTab = name; render(); el().scrollTop = 0; }
+  });
+  document.addEventListener("keydown", e => {
+    if (!el().classList.contains("open") || (e.key !== "Escape" && e.key !== "Backspace")) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (igTab !== "Browse") { igTab = "Browse"; render(); } else close();
+  }, true);
+})();
+<\/script>`;
+fetch("designs.html?" + Date.now()).then(r => r.text()).then(html => {
+  html = html.replace(/<\/body>\s*<\/html>\s*$/i, "") + IG_SCRIPT.replace("<\\/script>", "</" + "script>") + "</body></html>";
+  document.open(); document.write(html); document.close();
+});
+</script>
