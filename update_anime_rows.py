@@ -8,6 +8,8 @@ and the addon reads the saved file.
 Usage: python3 update_anime_rows.py
 """
 import datetime
+import os
+import urllib.parse
 import json
 import re
 import urllib.request
@@ -88,6 +90,57 @@ def full_show_id(m):
     return None
 
 
+TMDB_KEY = os.environ.get("TMDB_API_KEY", "")
+_tmdb_cache = {}
+
+
+def tmdb(path, **params):
+    if not TMDB_KEY:
+        return {}
+    url = f"https://api.themoviedb.org/3{path}?" + urllib.parse.urlencode(dict(api_key=TMDB_KEY, language="en-US", **params))
+    if url not in _tmdb_cache:
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                _tmdb_cache[url] = json.load(r)
+        except Exception:
+            _tmdb_cache[url] = {}
+    return _tmdb_cache[url]
+
+
+def season_suffix(romaji):
+    m = re.search(r"(\d+)(?:st|nd|rd|th) Season|Season (\d+)|Part (\d+)", romaji or "")
+    if not m:
+        return ""
+    n = next(g for g in m.groups() if g)
+    return f" Part {n}" if "Part" in m.group(0) else f" Season {n}"
+
+
+def english_name(m, show):
+    """AniList's English title; when it has none yet (often new/upcoming shows), TMDB's English name."""
+    if m["title"].get("english"):
+        return m["title"]["english"]
+    romaji = m["title"]["romaji"]
+    name = None
+    if show and show.startswith("tt"):
+        f = tmdb(f"/find/{show}", external_source="imdb_id")
+        hit = (f.get("tv_results") or f.get("movie_results") or [None])[0]
+        if hit:
+            name = hit.get("name") or hit.get("title")
+            if name and hit.get("name"):
+                name += season_suffix(romaji)
+    if not name:
+        base = re.split(r"\s+(?:\d+(?:st|nd|rd|th) Season|Season \d+|Part \d+)", romaji)[0]
+        kind = "/search/movie" if m.get("format") == "MOVIE" else "/search/tv"
+        res = tmdb(kind, query=base).get("results") or []
+        res = [r for r in res if 16 in (r.get("genre_ids") or [])]   # animation only
+        if res:
+            name = (res[0].get("name") or res[0].get("title"))
+            if name and kind == "/search/tv":
+                name += season_suffix(romaji)
+    # TMDB sometimes only has the romaji too; still better than nothing
+    return name or romaji
+
+
 def item(m):
     desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.get("description") or "")).strip()
     bits = [m["format"].replace("_", " ") if m.get("format") else None,
@@ -101,7 +154,7 @@ def item(m):
     return {
         # the full show (every season) when we can find it; AniList's own entry otherwise
         "id": show or f"anilist:{m['id']}", "type": ("movie" if m.get("format") == "MOVIE" else "series") if show else "anime",
-        "name": m["title"]["english"] or m["title"]["romaji"],
+        "name": english_name(m, show),
         "poster": m["coverImage"]["extraLarge"] or m["coverImage"]["large"], "posterShape": "poster",
         **({"background": m["bannerImage"]} if m.get("bannerImage") else {}),
         "description": "\n\n".join(x for x in [" · ".join(b for b in bits if b), desc] if x)[:600],

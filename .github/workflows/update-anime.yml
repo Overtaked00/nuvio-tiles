@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch trending, this season and next season (AniList)
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python update_anime_rows.py
       - name: Save the rows
         run: |
