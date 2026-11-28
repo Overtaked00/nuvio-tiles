@@ -87,8 +87,27 @@ body.th-nye #ig.open{background:radial-gradient(1200px 600px at 50% 0,#1b1536 0,
   }
   // re-draw when the theme changes while a service page is open
   new MutationObserver(() => { if (el().classList.contains("open")) decoTheme(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  function open(slug) { if (!IG || !IG[slug]) return; igSvc = slug; igTab = "Browse"; render(); el().classList.add("open"); el().scrollTop = 0; document.body.style.overflow = "hidden"; }
+  function open(slug) { if (!IG || !IG[slug]) return; recordOpen(slug); igSvc = slug; igTab = "Browse"; render(); el().classList.add("open"); el().scrollTop = 0; document.body.style.overflow = "hidden"; }
   function close() { el().classList.remove("open"); document.body.style.overflow = ""; }
+  // Streaming Services order: the ones you open most come first (clicks fade by half every 14 days);
+  // until there's history, the default order below decides. Reordered only when the page loads.
+  const FIRST = ["netflix", "crunchyroll", "peacock", "paramount", "apple"];
+  const HALF_LIFE = 14 * 864e5;
+  const usage = () => { try { return JSON.parse(localStorage.getItem("igUsage") || "{}"); } catch (e) { return {}; } };
+  const score = (u, slug, now) => (u[slug] || []).reduce((a, t) => a + Math.pow(0.5, (now - t) / HALF_LIFE), 0);
+  function recordOpen(slug) {
+    const u = usage(), now = Date.now();
+    u[slug] = (u[slug] || []).filter(t => now - t < 8 * HALF_LIFE).concat(now).slice(-200);
+    try { localStorage.setItem("igUsage", JSON.stringify(u)); } catch (e) {}
+  }
+  {
+    const u = usage(), now = Date.now();
+    const base = x => { const i = FIRST.indexOf(x[1]); return i < 0 ? 99 : i; };
+    const ordered = services.map((x, i) => [x, i, score(u, x[1], now)])
+      .sort((a, b) => (b[2] - a[2]) || (base(a[0]) - base(b[0])) || (a[1] - b[1])).map(([x]) => x);
+    services.splice(0, services.length, ...ordered);
+    show(1);
+  }
   // the mock's service tiles call openFolder(i) -> open iGuani's page instead
   window.openFolder = i => open(services[i][1]);
   el().addEventListener("click", e => {
