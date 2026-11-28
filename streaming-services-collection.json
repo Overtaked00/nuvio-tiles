@@ -33,7 +33,7 @@
             "filters": {
               "withNetworks": "213",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -58,7 +58,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "8",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -160,7 +160,7 @@
             "filters": {
               "withNetworks": "453",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -185,7 +185,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "15",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -287,7 +287,7 @@
             "filters": {
               "withNetworks": "2739",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -312,7 +312,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "337",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -414,7 +414,7 @@
             "filters": {
               "withNetworks": "3186|49",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -439,7 +439,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "1899",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -541,7 +541,7 @@
             "filters": {
               "withNetworks": "1024",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -566,7 +566,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "9",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -668,7 +668,7 @@
             "filters": {
               "withNetworks": "2552",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -693,7 +693,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "350",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -795,7 +795,7 @@
             "filters": {
               "withNetworks": "4330",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -820,7 +820,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "2303|2616",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {
@@ -922,7 +922,7 @@
             "filters": {
               "withNetworks": "3353",
               "withOriginalLanguage": "en",
-              "withoutGenres": "10762,10763,10764,10767",
+              "withoutGenres": "10762,10763,10764,10766,10767",
               "releaseDateGte": "2018-01-01"
             }
           },
@@ -947,7 +947,7 @@
             "filters": {
               "watchRegion": "US",
               "withWatchProviders": "386|387",
-              "withoutGenres": "10762,10763,10764,10767"
+              "withoutGenres": "10762,10763,10764,10766,10767"
             }
           },
           {

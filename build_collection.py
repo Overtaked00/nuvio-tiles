@@ -27,7 +27,7 @@ SERVICES = [
 # TMDB network ids = each service's own shows ("Originals")
 NETWORKS = {"netflix": "213", "hulu": "453", "disney": "2739", "max": "3186|49",
             "prime": "1024", "apple": "2552", "paramount": "4330", "peacock": "3353"}
-NOT_SHOWS = "10762,10763,10764,10767"  # kids, news, reality, talk — kept out of Originals
+NOT_SHOWS = "10762,10763,10764,10766,10767"  # kids, news, reality, soaps, talk — kept out of Originals
 
 # Add-on ids the rows point at (both must be installed in Nuvio)
 CW_ADDON = "community.cw.perservice"     # your Continue Watching by Service add-on (Cloudflare)

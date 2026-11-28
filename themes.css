@@ -1,0 +1,332 @@
+/* Theme styles for the Nuvio home mockup. Each theme is a body class: th-<id> (Hawaiian keeps body.hawaii). */
+
+/* effects canvas: in front for falling/flying things, behind content for skies & code */
+#fx { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:35; display:none; }
+#fx.on { display:block; }
+#fx.fx-stars { z-index:0; }
+#fx.fx-matrix { z-index:36; opacity:.32; mix-blend-mode:screen; }
+#fx.fx-grain { z-index:36; mix-blend-mode:screen; }
+#app { position:relative; z-index:1; }
+.folder { z-index:30; }
+
+/* ---------- theme picker ---------- */
+.tpick { position:relative; flex:0 0 auto; margin-left:10px; }
+.switch .tnow { padding:7px 14px; }
+.tmenu { position:absolute; right:0; top:calc(100% + 8px); width:280px; max-height:70vh; overflow:auto; background:#15151b; border:1px solid #2e2e38;
+  border-radius:14px; padding:8px; box-shadow:0 20px 50px rgba(0,0,0,.6); z-index:40; }
+.tmenu[hidden] { display:none; }
+.tgrp { font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:#8d8d99; padding:8px 8px 4px; }
+.switch .tmenu .themebtn { display:flex; gap:10px; align-items:center; width:100%; text-align:left; background:transparent; border:0; border-radius:9px; padding:8px 10px; color:#eee; font-size:14px; }
+.switch .tmenu .themebtn span { width:22px; text-align:center; }
+.switch .tmenu .themebtn em { color:#8d8d99; font-style:normal; font-size:12px; }
+.switch .tmenu .themebtn:hover { background:#24242c; }
+.switch .tmenu .themebtn.on { background:#fff; color:#000; }
+.switch .tmenu .themebtn.on em { color:#555; }
+
+/* ---------- shared pieces every theme uses ---------- */
+body[class*="th-"] .switch { background:rgba(0,0,0,.45); border-bottom-color:rgba(255,255,255,.12); }
+body[class*="th-"] .note { color:rgba(255,255,255,.75); }
+body[class*="th-"] #app .row h2 { font-family:var(--tfont, inherit); color:var(--ttitle, #fff); font-size:var(--tsize, 16px); font-weight:var(--tweight, 600); letter-spacing:var(--tspace, 0); text-shadow:var(--tshadow, none); }
+body[class*="th-"] #app .t { border-radius:var(--trad, 10px); }
+body[class*="th-"] #app .t:hover, body[class*="th-"] #app .t:focus-visible { outline-color:var(--acc); box-shadow:var(--tglow, none); }
+body[class*="th-"] .hero::after { background:var(--htint), linear-gradient(to top, var(--hfade, rgba(0,0,0,.6)), transparent 45%); }
+.deco { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.deco .hi { position:absolute; left:5%; top:22px; font:var(--hifont, 700 44px/1 system-ui); color:var(--hicolor, #fff); text-shadow:var(--hishadow, 0 4px 18px rgba(0,0,0,.5)); }
+.deco .hi small { display:block; font:600 13px/1.4 system-ui, sans-serif; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.9); margin-top:10px; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+
+/* ================= SEASONAL ================= */
+
+/* ❄️ Winter Wonderland */
+body.th-winter { --acc:#e8f4ff; --trad:14px; --tfont:"Mountains of Christmas",cursive; --tsize:28px; --tweight:700; --ttitle:#fff; --tshadow:0 2px 0 #b3001b,0 4px 14px rgba(0,0,0,.4);
+  --tglow:0 0 0 3px #d4af37,0 0 26px rgba(212,175,55,.7); --htint:linear-gradient(to right,rgba(10,40,30,.75),transparent 60%); --hfade:#0e3b2e;
+  --hifont:700 64px/1 "Mountains of Christmas",cursive; --hicolor:#fff; --hishadow:0 3px 0 #b3001b,0 8px 22px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,#0e3b2e 0,#0b2e25 500px,#3a0d12 1400px,#1a0508 100%) fixed; }
+.d-lights { position:absolute; top:0; left:0; right:0; height:40px; display:flex; justify-content:space-around;
+  background:radial-gradient(ellipse at 50% -40px,transparent 60%,transparent) ; border-top:2px solid #2a3b2a; }
+.d-lights i { width:12px; height:18px; border-radius:50% 50% 45% 45%; margin-top:8px; background:hsl(calc(var(--i) * 77), 90%, 60%);
+  box-shadow:0 0 14px hsl(calc(var(--i) * 77), 90%, 60%); animation:blink 1.6s calc(var(--i) * -.37s) infinite alternate; }
+@keyframes blink { to { opacity:.25; box-shadow:none; } }
+
+/* 🎆 New Year's Eve */
+body.th-nye { --acc:#f5d27a; --trad:6px; --tfont:"Limelight",serif; --tsize:24px; --tweight:400; --ttitle:#f5d27a; --tspace:1px; --tshadow:0 0 16px rgba(245,210,122,.45);
+  --tglow:0 0 0 2px #f5d27a,0 0 30px rgba(245,210,122,.6); --htint:linear-gradient(to right,rgba(0,0,0,.8),transparent 60%); --hfade:#06060b;
+  --hifont:400 58px/1 "Limelight",serif; --hicolor:#f5d27a; --hishadow:0 0 24px rgba(245,210,122,.6);
+  background:radial-gradient(1200px 600px at 50% 0,#1b1536 0,#06060b 60%) fixed, #06060b; }
+.d-ball { position:absolute; right:9%; top:-10px; width:90px; height:90px; border-radius:50%;
+  background:repeating-conic-gradient(#fff6 0 10deg,#f5d27a55 10deg 20deg),radial-gradient(circle at 35% 30%,#fff,#c9a43c 60%,#5a4510);
+  box-shadow:0 0 40px rgba(245,210,122,.7); animation:spin 9s linear infinite; }
+.d-ball::before { content:""; position:absolute; left:44px; top:-400px; width:2px; height:400px; background:#c9a43c; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* 🏮 Lunar New Year */
+body.th-lunar { --acc:#ffcc33; --trad:12px; --tfont:"Cinzel Decorative",serif; --tsize:22px; --tweight:700; --ttitle:#ffd76a; --tshadow:0 2px 0 #7a0a0a;
+  --tglow:0 0 0 3px #ffcc33,0 0 26px rgba(255,204,51,.6); --htint:linear-gradient(to right,rgba(110,0,0,.8),transparent 60%); --hfade:#5c0606;
+  --hifont:700 46px/1.05 "Cinzel Decorative",serif; --hicolor:#ffd76a; --hishadow:0 3px 0 #7a0a0a,0 10px 24px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,#8f0d0d 0,#5c0606 600px,#2a0303 100%) fixed; }
+.d-lanterns { position:absolute; top:0; right:6%; display:flex; gap:28px; }
+.d-lanterns span { display:block; width:2px; height:calc(30px + var(--i) * 18px); background:#ffcc33; position:relative; transform-origin:top; animation:swing 3s calc(var(--i) * -.7s) ease-in-out infinite; }
+.d-lanterns b { position:absolute; left:-24px; bottom:-56px; width:50px; height:58px; border-radius:45%; background:radial-gradient(circle at 50% 40%,#ff5a3c,#c40f0f 70%);
+  box-shadow:0 0 30px rgba(255,90,60,.7); border-top:6px solid #ffcc33; border-bottom:6px solid #ffcc33; }
+@keyframes swing { 0%,100% { transform:rotate(6deg); } 50% { transform:rotate(-6deg); } }
+
+/* 💘 Valentine's */
+body.th-valentine { --acc:#ff4d8d; --trad:18px; --tfont:"Great Vibes",cursive; --tsize:34px; --tweight:400; --ttitle:#ffe3ee; --tshadow:0 2px 12px rgba(255,77,141,.6);
+  --tglow:0 0 0 3px #ffb3cf,0 0 30px rgba(255,77,141,.8); --htint:linear-gradient(to right,rgba(90,0,40,.75),transparent 60%); --hfade:#4a0a26;
+  --hifont:400 68px/1 "Great Vibes",cursive; --hicolor:#ffe3ee; --hishadow:0 4px 20px rgba(255,77,141,.8);
+  background:linear-gradient(180deg,#6b0f3a 0,#4a0a26 500px,#2a0516 100%) fixed; }
+
+/* ☘️ St. Patrick's */
+body.th-stpatrick { --acc:#3ddc84; --trad:14px; --tfont:"Fredoka",sans-serif; --tsize:22px; --tweight:700; --ttitle:#e9ffe9; --tshadow:0 2px 0 #0b5d2c;
+  --tglow:0 0 0 3px #ffd43b,0 0 26px rgba(61,220,132,.7); --htint:linear-gradient(to right,rgba(0,60,25,.8),transparent 60%); --hfade:#0b3d20;
+  --hifont:700 52px/1 "Fredoka",sans-serif; --hicolor:#ffd43b; --hishadow:0 3px 0 #0b5d2c,0 8px 20px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,#0f6b35 0,#0b3d20 520px,#06210f 100%) fixed; }
+.d-rainbow { position:absolute; right:-80px; bottom:-200px; width:520px; height:520px; border-radius:50%; opacity:.55;
+  background:radial-gradient(circle,transparent 52%,#8b5cf6 52% 56%,#3b82f6 56% 60%,#22c55e 60% 64%,#facc15 64% 68%,#f97316 68% 72%,#ef4444 72% 76%,transparent 76%); }
+
+/* 🌸 Spring Bloom */
+body.th-spring { --acc:#ff8fb8; --trad:20px; --tfont:"Dancing Script",cursive; --tsize:30px; --tweight:700; --ttitle:#5a2a4a; --tshadow:0 1px 0 #fff;
+  --tglow:0 0 0 3px #fff,0 0 26px rgba(255,143,184,.8); --htint:linear-gradient(to right,rgba(255,240,245,.55),transparent 60%); --hfade:#fde4ec;
+  --hifont:700 60px/1 "Dancing Script",cursive; --hicolor:#7a2e5c; --hishadow:0 2px 0 #fff,0 6px 18px rgba(255,255,255,.6);
+  background:linear-gradient(180deg,#fde4ec 0,#f9d6e6 400px,#e3f2e1 1100px,#d4ecd9 100%) fixed; }
+body.th-spring .switch { background:rgba(255,255,255,.55); } body.th-spring .switch button { color:#5a2a4a; background:#fff8; border-color:#e7b6cb; }
+body.th-spring .switch button.on, body.th-spring .switch .tnow { background:#5a2a4a; color:#fff; }
+body.th-spring .note { color:#5a2a4a; } body.th-spring .deco .hi small { color:#5a2a4a; text-shadow:none; }
+
+/* 🎇 Fourth of July */
+body.th-july4 { --acc:#ff3b3b; --trad:8px; --tfont:"Alfa Slab One",serif; --tsize:22px; --tweight:400; --ttitle:#fff; --tspace:.5px; --tshadow:2px 2px 0 #b3001b;
+  --tglow:0 0 0 3px #fff,0 0 0 6px #ff3b3b,0 0 26px rgba(59,130,255,.7); --htint:linear-gradient(to right,rgba(10,25,80,.8),transparent 60%); --hfade:#0a1a4f;
+  --hifont:400 56px/1 "Alfa Slab One",serif; --hicolor:#fff; --hishadow:3px 3px 0 #ff3b3b,6px 6px 0 #3b82ff;
+  background:linear-gradient(180deg,#0a1a4f 0,#081236 600px,#050a1f 100%) fixed; }
+.d-flagstars { position:absolute; right:5%; top:20px; color:#fff; font-size:30px; letter-spacing:12px; text-shadow:0 0 14px #3b82ff; }
+
+/* 🍂 Cozy Autumn / Thanksgiving */
+body.th-autumn { --acc:#ff9f43; --trad:14px; --tfont:"Amatic SC",cursive; --tsize:34px; --tweight:700; --ttitle:#ffe2b8; --tspace:1px; --tshadow:0 2px 0 #6b2f0a;
+  --tglow:0 0 0 3px #ffcf8a,0 0 26px rgba(255,159,67,.7); --htint:linear-gradient(to right,rgba(60,22,5,.8),transparent 60%); --hfade:#3b1a08;
+  --hifont:700 66px/1 "Amatic SC",cursive; --hicolor:#ffcf8a; --hishadow:0 3px 0 #6b2f0a,0 8px 20px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,#6b2f0a 0,#4a2009 500px,#2b1306 1200px,#1a0b03 100%) fixed; }
+
+/* 🎃 Halloween */
+body.th-halloween { --acc:#ff7a00; --trad:6px; --tfont:"Creepster",cursive; --tsize:30px; --tweight:400; --ttitle:#ff9a2e; --tspace:1.5px; --tshadow:0 0 14px rgba(255,122,0,.6);
+  --tglow:0 0 0 3px #7c3aed,0 0 30px rgba(255,122,0,.8); --htint:linear-gradient(to right,rgba(20,0,30,.85),transparent 60%); --hfade:#12001c;
+  --hifont:400 62px/1 "Creepster",cursive; --hicolor:#ff7a00; --hishadow:0 0 24px rgba(255,122,0,.8);
+  background:linear-gradient(180deg,#2a0a3d 0,#12001c 600px,#080010 100%) fixed; }
+.d-moon { position:absolute; right:8%; top:18px; width:96px; height:96px; border-radius:50%; background:radial-gradient(circle at 40% 40%,#fff7d6,#ffd27a 70%);
+  box-shadow:0 0 60px rgba(255,210,122,.75); }
+.d-fog { position:absolute; left:-10%; right:-10%; bottom:0; height:120px; background:radial-gradient(ellipse at 30% 100%,rgba(200,190,255,.25),transparent 60%),
+  radial-gradient(ellipse at 80% 100%,rgba(200,190,255,.2),transparent 60%); animation:fog 12s ease-in-out infinite alternate; }
+@keyframes fog { to { transform:translateX(6%); } }
+.d-pumpkins { position:absolute; right:5%; bottom:16px; font-size:34px; letter-spacing:8px; filter:drop-shadow(0 0 12px rgba(255,122,0,.8)); }
+
+/* ================= JUST COOL ================= */
+
+/* 🌆 Synthwave */
+body.th-synthwave { --acc:#ff2fd0; --trad:4px; --tfont:"Monoton",cursive; --tsize:24px; --tweight:400; --ttitle:#7af6ff; --tspace:2px; --tshadow:0 0 12px #00e5ff,0 0 24px #ff2fd0;
+  --tglow:0 0 0 2px #00e5ff,0 0 30px #ff2fd0; --htint:linear-gradient(to right,rgba(25,0,45,.85),transparent 60%); --hfade:#1a0033;
+  --hifont:400 54px/1 "Monoton",cursive; --hicolor:#ff8cf0; --hishadow:0 0 18px #ff2fd0,0 0 40px #ff2fd0;
+  background:linear-gradient(180deg,#1a0033 0,#2b0a52 300px,#12002a 900px,#07000f 100%) fixed; }
+.d-sun { position:absolute; right:10%; bottom:60px; width:200px; height:200px; border-radius:50%;
+  background:linear-gradient(180deg,#ffe44d 0,#ff7a3d 45%,#ff2fd0 100%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px); mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px);
+  box-shadow:0 0 60px #ff2fd0; opacity:.9; }
+.d-grid { position:absolute; left:-20%; right:-20%; bottom:-10px; height:110px; transform:perspective(220px) rotateX(55deg);
+  background-image:linear-gradient(#ff2fd0 2px,transparent 2px),linear-gradient(90deg,#ff2fd0 2px,transparent 2px); background-size:46px 26px;
+  animation:gridmove 1.6s linear infinite; opacity:.8; -webkit-mask:linear-gradient(to top,#000,transparent); mask:linear-gradient(to top,#000,transparent); }
+@keyframes gridmove { to { background-position:0 26px; } }
+
+/* 🟩 The Code */
+body.th-matrix { --acc:#22e06a; --trad:2px; --tfont:"Share Tech Mono",monospace; --tsize:20px; --tweight:400; --ttitle:#22e06a; --tspace:2px; --tshadow:0 0 10px #22e06a;
+  --tglow:0 0 0 2px #22e06a,0 0 24px #22e06a; --htint:linear-gradient(to right,rgba(0,10,3,.85),transparent 60%); --hfade:#000a03;
+  --hifont:400 48px/1 "Share Tech Mono",monospace; --hicolor:#7dffa8; --hishadow:0 0 16px #22e06a;
+  background:#000a03; }
+body.th-matrix #app .row h2::before { content:"> "; } body.th-matrix #app .row h2::after { content:"_"; animation:caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity:0; } }
+
+/* 🪐 Deep Space */
+body.th-space { --acc:#8ab4ff; --trad:12px; --tfont:"Orbitron",sans-serif; --tsize:18px; --tweight:700; --ttitle:#cfe0ff; --tspace:3px; --tshadow:0 0 12px rgba(138,180,255,.6);
+  --tglow:0 0 0 2px #8ab4ff,0 0 30px rgba(138,180,255,.8); --htint:linear-gradient(to right,rgba(2,4,20,.85),transparent 60%); --hfade:#02040f;
+  --hifont:700 40px/1.1 "Orbitron",sans-serif; --hicolor:#cfe0ff; --hishadow:0 0 18px rgba(138,180,255,.8);
+  background:radial-gradient(900px 500px at 80% 20%,rgba(120,60,200,.35),transparent 70%),radial-gradient(800px 500px at 10% 70%,rgba(30,120,200,.25),transparent 70%),#02040f; background-attachment:fixed; }
+body.th-space #app .row h2 { text-transform:uppercase; }
+.d-planet { position:absolute; right:7%; top:24px; width:110px; height:110px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffd9a0,#e07b39 55%,#5a2410);
+  box-shadow:inset -18px -14px 30px rgba(0,0,0,.6),0 0 40px rgba(224,123,57,.4); animation:float 6s ease-in-out infinite; }
+.d-planet i { position:absolute; left:-40px; top:44px; width:190px; height:26px; border-radius:50%; border:4px solid rgba(255,220,170,.7); transform:rotate(-18deg); }
+@keyframes float { 50% { transform:translateY(-10px); } }
+
+/* 🌌 Northern Lights */
+body.th-aurora { --acc:#5cffc8; --trad:16px; --tfont:"Comfortaa",sans-serif; --tsize:20px; --tweight:700; --ttitle:#dffcf3; --tshadow:0 0 14px rgba(92,255,200,.5);
+  --tglow:0 0 0 2px #5cffc8,0 0 30px rgba(140,100,255,.7); --htint:linear-gradient(to right,rgba(3,15,30,.85),transparent 60%); --hfade:#04101f;
+  --hifont:700 44px/1 "Comfortaa",sans-serif; --hicolor:#dffcf3; --hishadow:0 0 22px rgba(92,255,200,.8);
+  background:linear-gradient(180deg,#04101f 0,#071a2e 600px,#020812 100%) fixed; }
+.d-aurora { position:absolute; inset:-20% -10% 30% -10%; filter:blur(28px); opacity:.85; mix-blend-mode:screen; }
+.d-aurora i { position:absolute; left:0; right:0; height:120px; border-radius:50%; animation:aur 9s ease-in-out infinite alternate; }
+.d-aurora i:nth-child(1) { top:20%; background:linear-gradient(90deg,transparent,#2affb0,#00c3ff,transparent); }
+.d-aurora i:nth-child(2) { top:35%; background:linear-gradient(90deg,transparent,#8a5cff,#2affb0,transparent); animation-delay:-3s; }
+.d-aurora i:nth-child(3) { top:50%; background:linear-gradient(90deg,transparent,#00c3ff,#ff5cd6,transparent); animation-delay:-6s; opacity:.6; }
+@keyframes aur { from { transform:translateX(-8%) skewX(-12deg) scaleY(.8); } to { transform:translateX(8%) skewX(12deg) scaleY(1.3); } }
+
+/* 🐠 Deep Sea */
+body.th-underwater { --acc:#4fe3ff; --trad:18px; --tfont:"Righteous",sans-serif; --tsize:22px; --tweight:400; --ttitle:#c9f6ff; --tshadow:0 2px 10px rgba(0,0,0,.5);
+  --tglow:0 0 0 2px #4fe3ff,0 0 30px rgba(79,227,255,.7); --htint:linear-gradient(to right,rgba(0,30,50,.8),transparent 60%),linear-gradient(to bottom,rgba(0,90,130,.35),transparent); --hfade:#023047;
+  --hifont:400 50px/1 "Righteous",sans-serif; --hicolor:#c9f6ff; --hishadow:0 4px 20px rgba(0,0,0,.6);
+  background:linear-gradient(180deg,#046a8a 0,#023047 500px,#011a2b 1200px,#000c16 100%) fixed; }
+.d-rays { position:absolute; inset:0; background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 30px,transparent 30px 90px); animation:rays 8s ease-in-out infinite alternate; }
+@keyframes rays { to { transform:translateX(40px); opacity:.6; } }
+.d-fish { position:absolute; right:-10%; top:40%; font-size:32px; letter-spacing:24px; animation:swim 22s linear infinite; }
+@keyframes swim { from { transform:translateX(0) scaleX(-1); } to { transform:translateX(-140vw) scaleX(-1); } }
+
+/* 🎞️ Film Noir */
+body.th-noir { --acc:#fff; --trad:2px; --tfont:"Limelight",serif; --tsize:22px; --tweight:400; --ttitle:#f2f2f2; --tspace:2px; --tshadow:0 2px 10px #000;
+  --tglow:0 0 0 2px #fff,0 0 26px rgba(255,255,255,.4); --htint:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.85)); --hfade:#0b0b0b;
+  --hifont:400 50px/1 "Limelight",serif; --hicolor:#f2f2f2; --hishadow:0 4px 18px #000;
+  background:radial-gradient(1200px 700px at 50% 0,#2a2a2a,#0b0b0b 70%) fixed, #0b0b0b; }
+body.th-noir #app img { filter:grayscale(1) contrast(1.15) brightness(.95); }
+body.th-noir #app .row h2::before { content:"— "; } body.th-noir #app .row h2::after { content:" —"; }
+
+/* 🏈 Game Day */
+body.th-gameday { --acc:#ffd400; --trad:8px; --tfont:"Bungee",sans-serif; --tsize:20px; --tweight:400; --ttitle:#fff; --tspace:1px; --tshadow:0 3px 0 #0a3d1f;
+  --tglow:0 0 0 3px #ffd400,0 0 24px rgba(255,212,0,.7); --htint:linear-gradient(to right,rgba(0,30,10,.8),transparent 60%); --hfade:#0e4d24;
+  --hifont:400 54px/1 "Bungee",sans-serif; --hicolor:#ffd400; --hishadow:0 4px 0 #0a3d1f,0 10px 24px rgba(0,0,0,.5);
+  background:repeating-linear-gradient(180deg,#147a36 0 90px,#11692f 90px 180px) fixed; }
+body.th-gameday #app .row h2 { display:inline-block; background:#0a3d1f; padding:6px 14px; border-radius:6px; border-left:6px solid #ffd400; }
+.d-score { position:absolute; right:5%; top:20px; display:flex; gap:4px; font:400 34px/1 "Bungee",sans-serif; color:#ffd400; }
+.d-score > div { background:#111; padding:10px 16px; border-radius:8px; text-align:center; box-shadow:inset 0 0 0 2px #333; }
+.d-score small { display:block; font-size:11px; color:#aaa; letter-spacing:2px; margin-bottom:4px; }
+.d-score .q { font-size:13px; color:#fff; line-height:1.5; } .d-score .q b { color:#ff4d4d; font-size:20px; }
+
+/* service pages (.folder) sit outside #app, so none of the rules above touch them */
+
+/* ---------- 3D artwork decorations (Fluent Emoji 3D, MIT) ---------- */
+.deco .art { position:absolute; filter:drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
+.a-m { width:clamp(46px,6vw,78px); } .a-l { width:clamp(64px,8.5vw,112px); } .a-xl { width:clamp(84px,11vw,150px); }
+.a-br { right:4%; bottom:18px; } .a-br2 { right:calc(4% + clamp(80px,11vw,150px)); bottom:14px; }
+.a-tilt { transform:rotate(-12deg); } .a-float { animation:float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform:translateY(-10px); } }
+.a-moon { right:8%; top:16px; width:clamp(80px,10vw,130px); filter:drop-shadow(0 0 40px rgba(255,220,140,.7)); }
+.a-web { left:0; top:0; width:clamp(80px,10vw,130px); opacity:.5; transform:scaleX(-1); filter:none; }
+.a-planet { right:7%; top:14px; width:clamp(90px,12vw,160px); }
+.a-rocket { right:26%; top:30%; width:clamp(40px,5vw,64px); animation:fly 7s ease-in-out infinite; }
+@keyframes fly { 0%,100% { transform:translate(0,0) rotate(0); } 50% { transform:translate(-18px,-14px) rotate(-6deg); } }
+.a-fish { top:38%; right:-120px; width:clamp(50px,6vw,80px); animation:swimart 20s linear infinite; }
+@keyframes swimart { from { transform:translateX(0); } to { transform:translateX(-120vw); } }
+.d-string { position:absolute; right:calc(9% + 44px); top:0; width:2px; height:28px; background:#c9a43c; }
+.a-ball { right:9%; top:22px; width:clamp(70px,9vw,110px); animation:spin2 6s linear infinite; filter:drop-shadow(0 0 30px rgba(245,210,122,.8)); }
+@keyframes spin2 { 50% { transform:rotate(8deg) scale(1.03); } }
+.d-hang { position:absolute; top:0; right:calc(5% + var(--i) * 80px); transform-origin:top center; animation:swing 3s calc(var(--i) * -.8s) ease-in-out infinite; }
+.d-hang span { display:block; width:2px; height:calc(18px + var(--i) * 22px); margin:0 auto; background:#ffcc33; }
+.d-hang .art { position:static; display:block; width:clamp(44px,5.5vw,70px); filter:drop-shadow(0 0 22px rgba(255,90,60,.7)); }
+/* old CSS-drawn pieces no longer used */
+.d-pumpkins, .d-fish, .d-flagstars { display:none; }
+
+/* top bar wraps instead of hiding the theme button off-screen on narrow windows */
+.switch { flex-wrap:wrap; overflow:visible !important; row-gap:8px; }
+.switch .bgsw { margin-left:0; }
+.tpick { margin-left:auto; }
+.tmenu { max-height:min(70vh,560px); }
+@media (max-width:760px) { .tpick { margin-left:0; } .tmenu { left:0; right:auto; } }
+
+/* ---------- theme inside service pages (brand colors stay, theme adds the vibe) ---------- */
+.folder .top .deco-folder { z-index:1; }
+.folder .top .back { z-index:3; }
+.folder .head { z-index:2; }
+.tbadge { position:absolute; right:16px; top:14px; display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.18); color:#fff;
+  font:var(--badgefont, 600 14px/1.2 system-ui, sans-serif); text-shadow:none; }
+/* service pages keep their own normal title text (no theme fonts) */
+/* each theme's badge font (smaller version of its greeting font) */
+body.th-winter { --badgefont:700 20px/1 "Mountains of Christmas",cursive; } body.th-nye { --badgefont:400 16px/1 "Limelight",serif; }
+body.th-lunar { --badgefont:700 15px/1 "Cinzel Decorative",serif; } body.th-valentine { --badgefont:400 22px/1 "Great Vibes",cursive; }
+body.th-stpatrick { --badgefont:700 16px/1 "Fredoka",sans-serif; } body.th-spring { --badgefont:700 19px/1 "Dancing Script",cursive; }
+body.th-july4 { --badgefont:400 15px/1 "Alfa Slab One",serif; } body.th-hawaii, body.hawaii { --badgefont:400 18px/1 "Pacifico",cursive; --tfont:"Pacifico",cursive; }
+body.th-autumn { --badgefont:700 22px/1 "Amatic SC",cursive; } body.th-halloween { --badgefont:400 18px/1 "Creepster",cursive; }
+body.th-synthwave { --badgefont:400 14px/1 "Monoton",cursive; } body.th-matrix { --badgefont:400 15px/1 "Share Tech Mono",monospace; }
+body.th-space { --badgefont:700 13px/1 "Orbitron",sans-serif; } body.th-aurora { --badgefont:700 14px/1 "Comfortaa",sans-serif; }
+body.th-underwater { --badgefont:400 16px/1 "Righteous",sans-serif; } body.th-noir { --badgefont:400 15px/1 "Limelight",serif; }
+body.th-gameday { --badgefont:400 14px/1 "Bungee",sans-serif; }
+/* decorations scaled for the shorter service-page header */
+.deco-folder .d-score { transform:scale(.75); transform-origin:top right; top:56px; }
+.deco-folder .d-sun { width:140px; height:140px; bottom:20px; }
+.deco-folder .d-planet, .deco-folder .d-moon { top:56px; transform:scale(.8); }
+.deco-folder .d-lanterns { right:auto; left:40%; }
+
+/* ---------- AI-painted theme backgrounds (Gemini) — behind the rows, darkened so posters stay readable ---------- */
+body.th-winter { background:linear-gradient(180deg,rgba(6,20,26,.35) 0,rgba(6,20,26,.55) 50%,rgba(4,12,16,.85) 100%),url("art/winter_bg.jpg") center 30%/cover fixed, #0b2028; }
+body.th-halloween { background:linear-gradient(180deg,rgba(14,6,24,.3) 0,rgba(14,6,24,.55) 50%,rgba(8,3,14,.85) 100%),url("art/halloween_bg.jpg") center 35%/cover fixed, #12001c; }
+/* the painting already has a moon — skip the drawn one */
+body.th-halloween #app .deco .d-moon { display:none; }
+
+/* ---------- cleaner hero top (all themes) ---------- */
+body[class*="th-"] .note { display:none; }                       /* mockup help text off when a theme is on */
+/* the big picture fades straight into the theme background — no colored tint, no hard edge */
+/* big picture: mostly solid, a little see-through at the bottom */
+body[class*="th-"] #app .hero img.bg { -webkit-mask-image:none; mask-image:none; }  /* picture stays solid */
+body[class*="th-"] #app .hero::after { background:linear-gradient(to top,var(--blend,#0d0d0f) 0,var(--blend,#0d0d0f) 6%,color-mix(in srgb,var(--blend,#0d0d0f) 55%,transparent) 22%,transparent 48%),linear-gradient(to right,rgba(0,0,0,.62),rgba(0,0,0,.18) 55%,transparent 75%); -webkit-mask-image:none; }
+/* the left shade fades out toward the bottom so nothing darker sits on the seam */
+body[class*="th-"] #app .hero::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top,var(--blend,#0d0d0f) 0,transparent 8%); }
+/* greeting = small heading above the logo, in the theme font */
+.deco-eyebrow { font:var(--hifont); font-size:clamp(24px,2.6vw,34px) !important; line-height:1.05; color:var(--hicolor,#fff);
+  text-shadow:0 2px 12px rgba(0,0,0,.55); margin-bottom:14px; }
+.deco-eyebrow small { display:block; margin-top:6px; font:600 11px/1.3 system-ui,sans-serif; letter-spacing:2.2px; text-transform:uppercase; color:rgba(255,255,255,.82); }
+body[class*="th-"] #app .hero .info .meta { display:none; }       /* the small service name under the logo */
+body[class*="th-"] #app .hero .info { bottom:20%; }
+/* string lights hanging from a drooping wire */
+.d-lights2 { position:absolute; left:0; right:0; top:0; height:56px; }
+.d-lights2 svg { position:absolute; inset:0 0 auto 0; width:100%; height:40px; overflow:visible; }
+.d-lights2 path { fill:none; stroke:#1d2a20; stroke-width:3; vector-effect:non-scaling-stroke; }
+.d-lights2 i { position:absolute; top:27px; width:11px; height:17px; margin-left:-5.5px; border-radius:45% 45% 50% 50% / 40% 40% 60% 60%;
+  background:hsl(calc(var(--i) * 67 + 10), 85%, 62%); box-shadow:0 0 12px 2px hsl(calc(var(--i) * 67 + 10), 90%, 60%);
+  animation:blink2 2.4s calc(var(--i) * -.53s) ease-in-out infinite alternate; }
+.d-lights2 i::before { content:""; position:absolute; left:2px; top:-5px; width:7px; height:6px; border-radius:2px; background:#3a4a3c; }
+@keyframes blink2 { 0% { opacity:1; } 70% { opacity:.95; } 100% { opacity:.45; box-shadow:0 0 4px 0 hsl(calc(var(--i) * 67 + 10), 90%, 60%); } }
+.d-lights { display:none; }
+
+/* ---------- blend: the big picture's bottom fades into the background's own color, which then flows into the painting ---------- */
+body[class*="th-"] #app .rows { position:relative; }
+body[class*="th-"] #app .rows::before { content:""; position:absolute; left:0; right:0; top:0; height:150px; z-index:-1; pointer-events:none;
+  background:linear-gradient(to bottom,var(--blend,#0d0d0f) 0,var(--blend,#0d0d0f) 30px,transparent 100%); }
+body.th-winter { --blend:#10222b; } body.th-halloween { --blend:#18141a; } body.th-nye { --blend:#0a0912; } body.th-lunar { --blend:#5e0707; }
+body.th-valentine { --blend:#4c0b28; } body.th-stpatrick { --blend:#0c4022; } body.th-spring { --blend:#f9d6e6; } body.th-july4 { --blend:#081338; }
+body.th-autumn { --blend:#4a2009; } body.th-synthwave { --blend:#170538; } body.th-matrix { --blend:#000a03; } body.th-space { --blend:#05061a; }
+body.th-aurora { --blend:#071a2e; } body.th-underwater { --blend:#03334c; } body.th-noir { --blend:#111111; } body.th-gameday { --blend:#0f4f25; }
+body.th-hawaii { --blend:#e8735a; }
+
+/* ---------- CLEAN HERO EDGE (final): picture fades into a plain solid color, the painting appears lower down ---------- */
+/* 1) picture itself is never see-through */
+body[class*="th-"] #app .hero img.bg { -webkit-mask-image:none !important; mask-image:none !important; }
+/* 2) one smooth, eased fade from the picture into the theme's solid color (opaque at the bottom) + soft left shade for the logo */
+body[class*="th-"] #app .hero::after { -webkit-mask-image:none !important; mask-image:none !important; background:
+  linear-gradient(to top, var(--blend,#0d0d0f) 0%, var(--blend,#0d0d0f) 3%,
+    color-mix(in srgb,var(--blend,#0d0d0f) 92%,transparent) 9%, color-mix(in srgb,var(--blend,#0d0d0f) 78%,transparent) 16%,
+    color-mix(in srgb,var(--blend,#0d0d0f) 58%,transparent) 24%, color-mix(in srgb,var(--blend,#0d0d0f) 36%,transparent) 32%,
+    color-mix(in srgb,var(--blend,#0d0d0f) 17%,transparent) 40%, color-mix(in srgb,var(--blend,#0d0d0f) 5%,transparent) 47%, transparent 52%),
+  linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,.15) 50%, transparent 70%) !important; }
+body[class*="th-"] #app .hero::before { content:none !important; }
+/* 3) below the picture: start with the same solid color, then let the painting come in slowly */
+body[class*="th-"] #app .rows::before { content:"" !important; position:absolute; left:0; right:0; top:0; height:340px; z-index:-1; pointer-events:none;
+  background:linear-gradient(to bottom, var(--blend,#0d0d0f) 0, var(--blend,#0d0d0f) 40px,
+    color-mix(in srgb,var(--blend,#0d0d0f) 85%,transparent) 90px, color-mix(in srgb,var(--blend,#0d0d0f) 60%,transparent) 160px,
+    color-mix(in srgb,var(--blend,#0d0d0f) 30%,transparent) 240px, transparent 340px) !important; }
+/* 4) nothing in the decoration layer may cross the bottom edge */
+.d-fog { display:none !important; }
+body[class*="th-"] #app .hero .deco { -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 85%); mask-image:linear-gradient(to bottom,#000 55%,transparent 85%); }
+
+/* ---------- plain text everywhere: themes change colors/effects/backgrounds only, never the fonts ---------- */
+body[class*="th-"] #app .row h2 { font-family:inherit !important; font-size:16px !important; font-weight:600 !important; color:#fff !important;
+  text-shadow:none !important; letter-spacing:normal !important; text-transform:none !important; }
+body[class*="th-"] #app .row h2::before, body[class*="th-"] #app .row h2::after { content:none !important; }
+.tbadge { font:600 13px/1.2 system-ui,-apple-system,sans-serif !important; }
+
+/* ---------- service pages (Netflix…) get the theme's painted background too ---------- */
+body.th-winter .folder.open { background:linear-gradient(180deg,rgba(6,20,26,.35) 0,rgba(6,20,26,.6) 50%,rgba(4,12,16,.88) 100%),url("art/winter_bg.jpg") center 30%/cover fixed, #0b2028 !important; }
+body.th-halloween .folder.open { background:linear-gradient(180deg,rgba(14,6,24,.3) 0,rgba(14,6,24,.6) 50%,rgba(8,3,14,.88) 100%),url("art/halloween_bg.jpg") center 35%/cover fixed, #12001c !important; }
+body.th-nye .folder.open { background:radial-gradient(1200px 600px at 50% 0,#1b1536 0,#06060b 60%) fixed, #06060b !important; }
+/* same clean fade as home: the show picture fades into the theme's solid color, then the painting eases in below */
+body[class*="th-"] .folder .top::after { background:
+  linear-gradient(to top, var(--blend,#0d0d0f) 0%, var(--blend,#0d0d0f) 3%,
+    color-mix(in srgb,var(--blend,#0d0d0f) 90%,transparent) 10%, color-mix(in srgb,var(--blend,#0d0d0f) 70%,transparent) 20%,
+    color-mix(in srgb,var(--blend,#0d0d0f) 42%,transparent) 32%, color-mix(in srgb,var(--blend,#0d0d0f) 16%,transparent) 44%, transparent 55%),
+  linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,.12) 50%, transparent 70%) !important; }
+body[class*="th-"] .folder .tabs { position:relative; }
+body[class*="th-"] .folder .tabs::before { content:""; position:absolute; left:0; right:0; top:0; height:340px; z-index:-1; pointer-events:none;
+  background:linear-gradient(to bottom, var(--blend,#0d0d0f) 0, var(--blend,#0d0d0f) 30px,
+    color-mix(in srgb,var(--blend,#0d0d0f) 82%,transparent) 90px, color-mix(in srgb,var(--blend,#0d0d0f) 55%,transparent) 170px,
+    color-mix(in srgb,var(--blend,#0d0d0f) 25%,transparent) 250px, transparent 340px); }
