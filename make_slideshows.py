@@ -7,7 +7,7 @@ writes images/slideshow_<service>.webp.
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageStat
 
 W, H = 640, 360
-SERVICES = ["netflix", "hulu", "disney", "max", "prime", "apple", "paramount", "crunchyroll"]
+SERVICES = ["netflix", "hulu", "disney", "max", "prime", "apple", "paramount", "peacock", "crunchyroll"]
 WHITE = {"apple", "max", "disney", "paramount", "prime"}  # dark logos made white
 
 

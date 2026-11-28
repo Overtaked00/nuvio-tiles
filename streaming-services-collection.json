@@ -897,6 +897,133 @@
         ]
       },
       {
+        "id": "svc-peacock",
+        "title": "Peacock",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_peacock.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/slideshow_peacock.webp",
+        "focusGifEnabled": true,
+        "heroBackdropUrl": "https://raw.githubusercontent.com/Overtaked00/nuvio-tiles/main/images/hero_peacock.jpg",
+        "titleLogoUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/logo_peacock.png",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "community.cw.perservice",
+            "type": "series",
+            "catalogId": "cw-peacock"
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Originals",
+            "mediaType": "TV",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "withNetworks": "3353",
+              "withOriginalLanguage": "en",
+              "withoutGenres": "10762,10763,10764,10767",
+              "releaseDateGte": "2018-01-01"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "New Movies",
+            "mediaType": "MOVIE",
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "voteCountGte": 40
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Series",
+            "mediaType": "TV",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "withoutGenres": "10762,10763,10764,10767"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Popular Movies",
+            "mediaType": "MOVIE",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Action",
+            "mediaType": "MOVIE",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "withGenres": "28"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Comedy",
+            "mediaType": "MOVIE",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "withGenres": "35"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Sci-Fi",
+            "mediaType": "MOVIE",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "withGenres": "878"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Horror",
+            "mediaType": "MOVIE",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "withGenres": "27"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "title": "Documentaries",
+            "mediaType": "MOVIE",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "US",
+              "withWatchProviders": "386|387",
+              "withGenres": "99"
+            }
+          }
+        ]
+      },
+      {
         "id": "svc-crunchyroll",
         "title": "Crunchyroll",
         "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/tile_crunchyroll.jpg",

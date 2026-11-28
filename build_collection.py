@@ -19,13 +19,14 @@ SERVICES = [
     ("Prime Video", "prime", "9", "bq28ajZaoMyzEIm6REelqyqtEDZ", "w7HfLNm9CWwRmAMU58udl2L7We7"),
     ("Apple TV", "apple", "350", "ixgFmf1X59PUZam2qbAfskx2gQr", "bngHRFi794mnMq34gfVcm9nDxN1"),
     ("Paramount+", "paramount", "2303|2616", "mh2UczqEXJJVgqohbyZbHTuxwhL", "fi83B1oztoS47xxcemFdPMhIzK"),
+    ("Peacock", "peacock", "386|387", "ccOzCmrglAjRGtqv5ClTaBEsWt8", "gIAcGTjKKr0KOHL5s4O36roJ8p7"),
     ("Crunchyroll", "crunchyroll", "283", "xMNH87maNLt9n2bMDYeI6db5VFm", "qqyXcZlJQKlRmAD1TCKV7mGLQlt"),
 ]
 
 
 # TMDB network ids = each service's own shows ("Originals")
 NETWORKS = {"netflix": "213", "hulu": "453", "disney": "2739", "max": "3186|49",
-            "prime": "1024", "apple": "2552", "paramount": "4330"}
+            "prime": "1024", "apple": "2552", "paramount": "4330", "peacock": "3353"}
 NOT_SHOWS = "10762,10763,10764,10767"  # kids, news, reality, talk — kept out of Originals
 
 # Add-on ids the rows point at (both must be installed in Nuvio)

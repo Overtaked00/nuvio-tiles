@@ -32,6 +32,7 @@ SERVICES = {
     "prime": {"networks": "1024"},
     "apple": {"networks": "2552"},
     "paramount": {"networks": "4330"},
+    "peacock": {"networks": "3353"},
     "crunchyroll": {"providers": "283"},
 }
 
