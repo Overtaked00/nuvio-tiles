@@ -16,9 +16,9 @@ ANILIST = "https://graphql.anilist.co"
 SEASONS = ["WINTER", "SPRING", "SUMMER", "FALL"]
 PER_ROW = 50
 
-QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus) {
+QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus, $format: MediaFormat, $statusNot: MediaStatus) {
   Page(page: 1, perPage: %d) {
-    media(type: ANIME, isAdult: false, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status) {
+    media(type: ANIME, isAdult: false, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, format: $format, status_not: $statusNot) {
       id title { english romaji } coverImage { extraLarge large } bannerImage description(asHtml: false)
       season seasonYear format episodes genres averageScore
     }
@@ -65,6 +65,9 @@ def main():
          "metas": anilist({"sort": ["POPULARITY_DESC"], "season": cur[0], "seasonYear": cur[1]})},
         {"id": "anime-upcoming", "name": f"Upcoming Season · {nxt[0].title()} {nxt[1]}",
          "metas": anilist({"sort": ["POPULARITY_DESC"], "season": nxt[0], "seasonYear": nxt[1]})},
+        # trending anime movies, released only (iGuani shows the first 10 as "Top 10 Trending Anime Movies")
+        {"id": "anime-movies", "name": "Trending Anime Movies",
+         "metas": anilist({"sort": ["TRENDING_DESC", "POPULARITY_DESC"], "format": "MOVIE", "statusNot": "NOT_YET_RELEASED"})},
     ]
     for r in rows:
         r["metas"] = [item(m) for m in r["metas"]]
