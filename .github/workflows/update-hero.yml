@@ -28,4 +28,5 @@ jobs:
           git add images/hero_*.jpg images/hero_shows.json
           git diff --cached --quiet && echo "No changes this week" && exit 0
           git commit -m "Weekly hero picture update"
-          git push
+          # other changes may have landed while this ran: replay ours on top, retry a few times
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
