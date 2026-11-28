@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T05:42:56.594Z",
+ "updated": "2026-11-28T19:02:26.541Z",
  "lists": [
   {
    "id": "top10-netflix-shows",
@@ -11,7 +11,7 @@
      "id": "tt8014982",
      "type": "series",
      "name": "The Body",
-     "poster": "https://image.tmdb.org/t/p/w342/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg",
+     "poster": "https://image.tmdb.org/t/p/w342/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
      "posterShape": "poster",
      "rank": 1
     },
@@ -200,28 +200,20 @@
      "rank": 2
     },
     {
-     "id": "tt39325975",
-     "type": "series",
-     "name": "The Remarried Empress",
-     "poster": "https://image.tmdb.org/t/p/w342/zn3IXZzGavH3qle3o3g1r32eXDy.jpg",
-     "posterShape": "poster",
-     "rank": 3
-    },
-    {
      "id": "tt23112594",
      "type": "series",
      "name": "VisionQuest",
      "poster": "https://image.tmdb.org/t/p/w342/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg",
      "posterShape": "poster",
-     "rank": 4
+     "rank": 3
     },
     {
-     "id": "tt7165904",
+     "id": "tt39325975",
      "type": "series",
-     "name": "Big City Greens",
-     "poster": "https://image.tmdb.org/t/p/w342/buRk2Vrz8UhF5nZUOADSRZLEU1f.jpg",
+     "name": "The Remarried Empress",
+     "poster": "https://image.tmdb.org/t/p/w342/zn3IXZzGavH3qle3o3g1r32eXDy.jpg",
      "posterShape": "poster",
-     "rank": 5
+     "rank": 4
     },
     {
      "id": "tt17047510",
@@ -229,13 +221,21 @@
      "name": "The Santa Clauses",
      "poster": "https://image.tmdb.org/t/p/w342/fWTQBoKfGdn6n2UaD7TQp9WxeHO.jpg",
      "posterShape": "poster",
+     "rank": 5
+    },
+    {
+     "id": "tt29768327",
+     "type": "series",
+     "name": "Mickey's Christmas Tales",
+     "poster": "https://image.tmdb.org/t/p/w342/fxcSNNEqKnxHeN6CMz7hBcbOeKz.jpg",
+     "posterShape": "poster",
      "rank": 6
     },
     {
-     "id": "tt9140554",
+     "id": "tt7165904",
      "type": "series",
-     "name": "Loki",
-     "poster": "https://image.tmdb.org/t/p/w342/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg",
+     "name": "Big City Greens",
+     "poster": "https://image.tmdb.org/t/p/w342/buRk2Vrz8UhF5nZUOADSRZLEU1f.jpg",
      "posterShape": "poster",
      "rank": 7
     },
@@ -248,18 +248,18 @@
      "rank": 8
     },
     {
-     "id": "tt30291387",
-     "type": "series",
-     "name": "All's Fair",
-     "poster": "https://image.tmdb.org/t/p/w342/igHpitLtbzBG7EyNZhF9vPYm6PK.jpg",
-     "posterShape": "poster",
-     "rank": 9
-    },
-    {
      "id": "tt36064406",
      "type": "series",
      "name": "Coven Academy",
      "poster": "https://image.tmdb.org/t/p/w342/f4R4YGeMQrXEu6jm3oAbSPeGC3M.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt9140554",
+     "type": "series",
+     "name": "Loki",
+     "poster": "https://image.tmdb.org/t/p/w342/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -272,12 +272,20 @@
    "source": "Disney+ official",
    "metas": [
     {
+     "id": "tt43589736",
+     "type": "movie",
+     "name": "Mickey's Home Alone",
+     "poster": "https://image.tmdb.org/t/p/w342/tqep7mO0VRatflWDmYLTh8iYawy.jpg",
+     "posterShape": "poster",
+     "rank": 1
+    },
+    {
      "id": "tt0099785",
      "type": "movie",
      "name": "Home Alone",
      "poster": "https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
      "posterShape": "poster",
-     "rank": 1
+     "rank": 2
     },
     {
      "id": "tt0104431",
@@ -285,7 +293,23 @@
      "name": "Home Alone 2: Lost in New York",
      "poster": "https://image.tmdb.org/t/p/w342/uuitWHpJwxD1wruFl2nZHIb4UGN.jpg",
      "posterShape": "poster",
-     "rank": 2
+     "rank": 3
+    },
+    {
+     "id": "tt22899102",
+     "type": "movie",
+     "name": "Mickey Saves Christmas",
+     "poster": "https://image.tmdb.org/t/p/w342/yroznFQnEjgzgHj0vBDm4Hnppv6.jpg",
+     "posterShape": "poster",
+     "rank": 4
+    },
+    {
+     "id": "tt15708426",
+     "type": "movie",
+     "name": "Mickey and Minnie Wish Upon a Christmas",
+     "poster": "https://image.tmdb.org/t/p/w342/viZ3SvvQi7CRHJxnSKAG2lHU4AK.jpg",
+     "posterShape": "poster",
+     "rank": 5
     },
     {
      "id": "tt0111070",
@@ -293,7 +317,15 @@
      "name": "The Santa Clause",
      "poster": "https://image.tmdb.org/t/p/w342/hvV2rI60qOYELT7tHHLpxtafnBZ.jpg",
      "posterShape": "poster",
-     "rank": 3
+     "rank": 6
+    },
+    {
+     "id": "tt34614991",
+     "type": "movie",
+     "name": "Mickey and the Very Many Christmases",
+     "poster": "https://image.tmdb.org/t/p/w342/j8HNzRSIsiiCfSzsU1FU8U60VAd.jpg",
+     "posterShape": "poster",
+     "rank": 7
     },
     {
      "id": "tt4154796",
@@ -301,15 +333,7 @@
      "name": "Avengers: Endgame",
      "poster": "https://image.tmdb.org/t/p/w342/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg",
      "posterShape": "poster",
-     "rank": 4
-    },
-    {
-     "id": "tt29355505",
-     "type": "movie",
-     "name": "Toy Story 5",
-     "poster": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
-     "posterShape": "poster",
-     "rank": 5
+     "rank": 8
     },
     {
      "id": "tt0119303",
@@ -317,37 +341,13 @@
      "name": "Home Alone 3",
      "poster": "https://image.tmdb.org/t/p/w342/6uOadrCfle0n2LOOxHbgWEdnrm2.jpg",
      "posterShape": "poster",
-     "rank": 6
-    },
-    {
-     "id": "tt2294629",
-     "type": "movie",
-     "name": "Frozen",
-     "poster": "https://image.tmdb.org/t/p/w342/itAKcobTYGpYT8Phwjd8c9hleTo.jpg",
-     "posterShape": "poster",
-     "rank": 7
-    },
-    {
-     "id": "tt0304669",
-     "type": "movie",
-     "name": "The Santa Clause 2",
-     "poster": "https://image.tmdb.org/t/p/w342/2EAMkz0z1pbr9weOY1Y7buy2AxV.jpg",
-     "posterShape": "poster",
-     "rank": 8
-    },
-    {
-     "id": "tt27419466",
-     "type": "movie",
-     "name": "Moana",
-     "poster": "https://image.tmdb.org/t/p/w342/gaet1xQ2nxrG0V1Ep9T20ZMNEIC.jpg",
-     "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt0238414",
+     "id": "tt29355505",
      "type": "movie",
-     "name": "Mickey's Once Upon a Christmas",
-     "poster": "https://image.tmdb.org/t/p/w342/jHl15NgLPBdUsXgIZzrgBB1QJcc.jpg",
+     "name": "Toy Story 5",
+     "poster": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -360,18 +360,18 @@
    "source": "Prime Video official",
    "metas": [
     {
-     "id": "tt7631058",
-     "type": "series",
-     "name": "The Lord of the Rings: The Rings of Power",
-     "poster": "https://image.tmdb.org/t/p/w342/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
      "id": "tt18224594",
      "type": "series",
      "name": "Blade Runner 2099",
      "poster": "https://image.tmdb.org/t/p/w342/d8IKBDXQvj3d6clsjqydT4xcw14.jpg",
+     "posterShape": "poster",
+     "rank": 1
+    },
+    {
+     "id": "tt7631058",
+     "type": "series",
+     "name": "The Lord of the Rings: The Rings of Power",
+     "poster": "https://image.tmdb.org/t/p/w342/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
      "posterShape": "poster",
      "rank": 2
     },
@@ -392,28 +392,20 @@
      "rank": 4
     },
     {
-     "id": "tt5622316",
-     "type": "series",
-     "name": "The Chosen",
-     "poster": "https://image.tmdb.org/t/p/w342/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg",
-     "posterShape": "poster",
-     "rank": 5
-    },
-    {
      "id": "tt24818230",
      "type": "movie",
      "name": "Madden",
      "poster": "https://image.tmdb.org/t/p/w342/bRa83oPFFPqaAF3wrpVWPqqfFel.jpg",
      "posterShape": "poster",
-     "rank": 6
+     "rank": 5
     },
     {
-     "id": "tt11743610",
+     "id": "tt5622316",
      "type": "series",
-     "name": "The Terminal List",
-     "poster": "https://image.tmdb.org/t/p/w342/xyFAzP7RKK8cARCSalIZ9A9T0jV.jpg",
+     "name": "The Chosen",
+     "poster": "https://image.tmdb.org/t/p/w342/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 6
     },
     {
      "id": "tt14948432",
@@ -421,21 +413,29 @@
      "name": "Red One",
      "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 7
     },
     {
-     "id": "tt1386703",
-     "type": "movie",
-     "name": "Total Recall",
-     "poster": "https://image.tmdb.org/t/p/w342/hVUxVVzZ0WvvPIpKwsMPMDOQyqi.jpg",
+     "id": "tt11743610",
+     "type": "series",
+     "name": "The Terminal List",
+     "poster": "https://image.tmdb.org/t/p/w342/xyFAzP7RKK8cARCSalIZ9A9T0jV.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 8
     },
     {
      "id": "tt32537226",
      "type": "movie",
      "name": "Hunting Season",
      "poster": "https://image.tmdb.org/t/p/w342/cbryTyaWdqrKpQCw6K7zm2jrB5v.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt1386703",
+     "type": "movie",
+     "name": "Total Recall",
+     "poster": "https://image.tmdb.org/t/p/w342/hVUxVVzZ0WvvPIpKwsMPMDOQyqi.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -544,18 +544,18 @@
      "rank": 1
     },
     {
-     "id": "tt0068359",
-     "type": "movie",
-     "name": "A Charlie Brown Thanksgiving",
-     "poster": "https://image.tmdb.org/t/p/w342/xmtGJz3uMqYmA6pEpZgDWMzbX2E.jpg",
-     "posterShape": "poster",
-     "rank": 2
-    },
-    {
      "id": "tt47791876",
      "type": "movie",
      "name": "Snoopy Presents: 12 Days of Snoopy",
      "poster": "https://image.tmdb.org/t/p/w342/9wZAvvAZgwp2Lxbhjkp9N6HHJBm.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt0068359",
+     "type": "movie",
+     "name": "A Charlie Brown Thanksgiving",
+     "poster": "https://image.tmdb.org/t/p/w342/xmtGJz3uMqYmA6pEpZgDWMzbX2E.jpg",
      "posterShape": "poster",
      "rank": 3
     },
@@ -656,12 +656,20 @@
      "rank": 4
     },
     {
+     "id": "tt50688819",
+     "type": "series",
+     "name": "Oobah: Scams for a Better Tomorrow",
+     "poster": "https://image.tmdb.org/t/p/w342/nvGXjSSyrYEdJqIwt7Kn7bjKCUz.jpg",
+     "posterShape": "poster",
+     "rank": 5
+    },
+    {
      "id": "tt2297757",
      "type": "series",
      "name": "Nathan for You",
      "poster": "https://image.tmdb.org/t/p/w342/nuyeyn2ZY5UOvklQinHsQnhs1QN.jpg",
      "posterShape": "poster",
-     "rank": 5
+     "rank": 6
     },
     {
      "id": "tt3526078",
@@ -669,7 +677,7 @@
      "name": "Schitt's Creek",
      "poster": "https://image.tmdb.org/t/p/w342/iRfSzrPS5VYWQv7KVSEg2BZZL6C.jpg",
      "posterShape": "poster",
-     "rank": 6
+     "rank": 7
     },
     {
      "id": "tt0200276",
@@ -677,21 +685,13 @@
      "name": "The West Wing",
      "poster": "https://image.tmdb.org/t/p/w342/yz1qWFZ8kjgQjqB9NX5kWMetX4w.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 8
     },
     {
      "id": "tt4270492",
      "type": "series",
      "name": "Billions",
      "poster": "https://image.tmdb.org/t/p/w342/edwYPQdZE998d748AdwWLsfy0rl.jpg",
-     "posterShape": "poster",
-     "rank": 8
-    },
-    {
-     "id": "tt50688819",
-     "type": "series",
-     "name": "Oobah: Scams for a Better Tomorrow",
-     "poster": "https://image.tmdb.org/t/p/w342/nvGXjSSyrYEdJqIwt7Kn7bjKCUz.jpg",
      "posterShape": "poster",
      "rank": 9
     },
@@ -1032,26 +1032,26 @@
      "rank": 7
     },
     {
-     "id": "tt38448408",
-     "type": "series",
-     "name": "The Killings at Parrish Station",
-     "poster": "https://image.tmdb.org/t/p/w342/9XfUjpDmFKLG9EYLzSTX2jj5JR8.jpg",
-     "posterShape": "poster",
-     "rank": 8
-    },
-    {
      "id": "tt2149175",
      "type": "series",
      "name": "The Americans",
      "poster": "https://image.tmdb.org/t/p/w342/w1UBlxEXhbKe8sp0fxFZh7MqTce.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 8
     },
     {
      "id": "tt3526078",
      "type": "series",
      "name": "Schitt's Creek",
      "poster": "https://image.tmdb.org/t/p/w342/iRfSzrPS5VYWQv7KVSEg2BZZL6C.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt10166622",
+     "type": "series",
+     "name": "The Dropout",
+     "poster": "https://image.tmdb.org/t/p/w342/9SkOJF92FE0H1UXeOgLz7lAnoMb.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1515,8 +1515,8 @@
    "youtube": "https://www.youtube.com/watch?v=wKj1cMz3yfI"
   },
   "prime": {
-   "show": "The Lord of the Rings: The Rings of Power",
-   "youtube": "https://www.youtube.com/watch?v=x8UAUAuKNcU"
+   "show": "Blade Runner 2099",
+   "youtube": "https://www.youtube.com/watch?v=1d4x_eSdqNc"
   },
   "apple": {
    "show": "Stick",
