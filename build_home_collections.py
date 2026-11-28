@@ -138,9 +138,10 @@ def collection(cid, title, folders):
 
 
 streaming = json.load(open("streaming-services-collection.json"))[0]
-# Service pages open with bubbles on top (one per row + "All"), like the mockup.
-streaming["viewMode"] = "TABBED_GRID"
-streaming["showAllTab"] = True
+# Service pages show stacked rows (Originals, New Movies, ...). Regular Nuvio can't add a few
+# pills above rows (Tabs mode = one pill per row and no rows); that needs the custom build.
+streaming["viewMode"] = "FOLLOW_LAYOUT"
+streaming["showAllTab"] = False
 # Crunchyroll: MyAnimeList-style rows from the Anime Seasons addon (../nuvio-anime) right after
 # Continue Watching; Kitsu's own "trending" is years out of date, so it goes.
 ANIME = "community.anime.seasons"
