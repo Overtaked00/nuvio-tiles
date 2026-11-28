@@ -1440,9 +1440,9 @@
     "showAllTab": false,
     "folders": [
       {
-        "id": "live-sports",
-        "title": "Sports Live",
-        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_sportslive.jpg",
+        "id": "live-now",
+        "title": "Live Now",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_live.jpg",
         "tileShape": "LANDSCAPE",
         "hideTitle": true,
         "focusGifEnabled": false,
@@ -1458,7 +1458,17 @@
             "addonId": "community.sportslive.merged",
             "type": "tv",
             "catalogId": "sports-channels"
-          },
+          }
+        ]
+      },
+      {
+        "id": "live-nfl",
+        "title": "NFL",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_nfl.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
           {
             "provider": "addon",
             "addonId": "community.sportslive.merged",
@@ -1470,7 +1480,17 @@
             "addonId": "community.sportslive.merged",
             "type": "tv",
             "catalogId": "sports-ncaaf"
-          },
+          }
+        ]
+      },
+      {
+        "id": "live-nba",
+        "title": "NBA",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_nba.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
           {
             "provider": "addon",
             "addonId": "community.sportslive.merged",
@@ -1482,25 +1502,17 @@
             "addonId": "community.sportslive.merged",
             "type": "tv",
             "catalogId": "sports-ncaab"
-          },
-          {
-            "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-nhl"
-          },
-          {
-            "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-mlb"
-          },
-          {
-            "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-soccer"
-          },
+          }
+        ]
+      },
+      {
+        "id": "live-fight",
+        "title": "UFC · Boxing · PPV",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_fight.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
           {
             "provider": "addon",
             "addonId": "community.sportslive.merged",
@@ -1509,94 +1521,26 @@
           },
           {
             "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-wrestling"
-          },
-          {
-            "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-motorsport"
-          },
-          {
-            "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-cricket"
-          },
-          {
-            "provider": "addon",
-            "addonId": "community.sportslive.merged",
-            "type": "tv",
-            "catalogId": "sports-more"
-          }
-        ]
-      },
-      {
-        "id": "live-us",
-        "title": "US Channels",
-        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_uschannels.jpg",
-        "tileShape": "LANDSCAPE",
-        "hideTitle": true,
-        "focusGifEnabled": false,
-        "sources": [
-          {
-            "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
-            "type": "tv",
-            "catalogId": "cnce3b0.cnc_USALIVE_SKTechProvider_2_tv",
-            "genre": "TV"
-          },
-          {
-            "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
-            "type": "tv",
-            "catalogId": "cnce3b0.cnc_UNITEDSTATES_tv"
-          },
-          {
-            "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
-            "type": "tv",
-            "catalogId": "cnce3b0.cnc_PLUTOTV_LivXowProvider_tv",
-            "genre": "United States"
-          },
-          {
-            "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
-            "type": "tv",
-            "catalogId": "cnce3b0.cnc_PLEX_tv",
-            "genre": "United States"
-          },
-          {
-            "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
-            "type": "tv",
-            "catalogId": "cnce3b0.cnc_TUBITV_SKTechProvider_tv"
-          },
-          {
-            "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
-            "type": "tv",
-            "catalogId": "cnce3b0.cnc_ClownIPTV_tv",
-            "genre": "United States"
-          }
-        ]
-      },
-      {
-        "id": "live-ppv",
-        "title": "PPV & Events",
-        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_ppvevents.jpg",
-        "tileShape": "LANDSCAPE",
-        "hideTitle": true,
-        "focusGifEnabled": false,
-        "sources": [
-          {
-            "provider": "addon",
             "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
             "type": "tv",
             "catalogId": "cnce3b0.cnc_ClownIPTV_tv",
             "genre": "PPV & Events"
+          }
+        ]
+      },
+      {
+        "id": "live-wwe",
+        "title": "WWE",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_wwe.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-wrestling"
           },
           {
             "provider": "addon",
@@ -1609,6 +1553,70 @@
             "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
             "type": "tv",
             "catalogId": "cnce3b0.cnc_SmackDown_tv"
+          }
+        ]
+      },
+      {
+        "id": "live-f1",
+        "title": "F1 & Motorsport",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_f1.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-motorsport"
+          }
+        ]
+      },
+      {
+        "id": "live-soccer",
+        "title": "Soccer",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_soccer.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-soccer"
+          }
+        ]
+      },
+      {
+        "id": "live-nhl",
+        "title": "NHL",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_nhl.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-nhl"
+          }
+        ]
+      },
+      {
+        "id": "live-cricket",
+        "title": "Cricket",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_cricket.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-cricket"
           }
         ]
       },
@@ -1651,6 +1659,50 @@
         ]
       },
       {
+        "id": "live-free",
+        "title": "Free TV Channels",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_free.jpg",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "type": "tv",
+            "catalogId": "cnce3b0.cnc_PLUTOTV_LivXowProvider_tv",
+            "genre": "United States"
+          },
+          {
+            "provider": "addon",
+            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "type": "tv",
+            "catalogId": "cnce3b0.cnc_TUBITV_SKTechProvider_tv"
+          },
+          {
+            "provider": "addon",
+            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "type": "tv",
+            "catalogId": "cnce3b0.cnc_ROKU_LivXowProvider_tv",
+            "genre": "Entertainment"
+          },
+          {
+            "provider": "addon",
+            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "type": "tv",
+            "catalogId": "cnce3b0.cnc_PLEX_tv",
+            "genre": "United States"
+          },
+          {
+            "provider": "addon",
+            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "type": "tv",
+            "catalogId": "cnce3b0.cnc_USALIVE_SKTechProvider_2_tv",
+            "genre": "TV"
+          }
+        ]
+      },
+      {
         "id": "live-kids",
         "title": "Kids",
         "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_kids.jpg",
@@ -1684,7 +1736,7 @@
       {
         "id": "live-movies",
         "title": "Movies 24/7",
-        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_movies247.jpg",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_movies.jpg",
         "tileShape": "LANDSCAPE",
         "hideTitle": true,
         "focusGifEnabled": false,
@@ -1727,9 +1779,9 @@
         ]
       },
       {
-        "id": "live-jio",
-        "title": "Jio TV+",
-        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_jiotv.jpg",
+        "id": "live-india",
+        "title": "India · JioHotstar",
+        "coverImageUrl": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/images/live_india.jpg",
         "tileShape": "LANDSCAPE",
         "hideTitle": true,
         "focusGifEnabled": false,

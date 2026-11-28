@@ -1,0 +1,86 @@
+[
+ {
+  "key": "live",
+  "label": "Live Now",
+  "art": "SportsCenter",
+  "backdrop": "https://image.tmdb.org/t/p/w780/kF0fWPqBhbIODL9cAiWpOnAryP.jpg"
+ },
+ {
+  "key": "nfl",
+  "label": "NFL",
+  "art": "Quarterback",
+  "backdrop": "https://image.tmdb.org/t/p/w780/zwMnxIpQznQYi8gH2624hLJQeH.jpg"
+ },
+ {
+  "key": "nba",
+  "label": "NBA",
+  "art": "Starting 5",
+  "backdrop": "https://image.tmdb.org/t/p/w780/an3Lq5IkjHJxg7Q3ekz92wR8IcT.jpg"
+ },
+ {
+  "key": "fight",
+  "label": "UFC \u00b7 Boxing \u00b7 PPV",
+  "art": "Creed III",
+  "backdrop": "https://image.tmdb.org/t/p/w780/gOIztYywR291pC4k3IpDq7Vj3Kj.jpg"
+ },
+ {
+  "key": "wwe",
+  "label": "WWE",
+  "art": "WWE Raw Classics",
+  "backdrop": "https://image.tmdb.org/t/p/w780/90ceOXlFWCsqwk9W1dW0Ou4wPGn.jpg"
+ },
+ {
+  "key": "f1",
+  "label": "F1 & Motorsport",
+  "art": "F1",
+  "backdrop": "https://image.tmdb.org/t/p/w780/lkDYN0whyE82mcM20rwtwjbniKF.jpg"
+ },
+ {
+  "key": "soccer",
+  "label": "Soccer",
+  "art": "Messi Meets America",
+  "backdrop": "https://image.tmdb.org/t/p/w780/3plEDzSEp8OhqIYTCIFc3AdB1sh.jpg"
+ },
+ {
+  "key": "nhl",
+  "label": "NHL",
+  "art": "Miracle",
+  "backdrop": "https://image.tmdb.org/t/p/w780/wCcz89uLIjZ7PKwGvrsQTz0vqe2.jpg"
+ },
+ {
+  "key": "cricket",
+  "label": "Cricket",
+  "art": "83",
+  "backdrop": "https://image.tmdb.org/t/p/w780/h2mMP0V8HSbVKYgCWZlhGRtL3aP.jpg"
+ },
+ {
+  "key": "news",
+  "label": "News",
+  "art": "The Newsroom",
+  "backdrop": "https://image.tmdb.org/t/p/w780/oNNdRpSQSdRIaWnSFejhw1qk51K.jpg"
+ },
+ {
+  "key": "free",
+  "label": "Free TV Channels",
+  "art": "Seinfeld",
+  "backdrop": "https://image.tmdb.org/t/p/w780/tMRdEsMg9MyXAkcufK9YJEeIaNW.jpg"
+ },
+ {
+  "key": "kids",
+  "label": "Kids",
+  "art": "Bluey",
+  "backdrop": "https://image.tmdb.org/t/p/w780/tWdNZ3xuFBhJ2ZoQ9vShNGHTb85.jpg"
+ },
+ {
+  "key": "movies",
+  "label": "Movies 24/7",
+  "art": "Cinema Paradiso",
+  "backdrop": "https://image.tmdb.org/t/p/w780/zoVeIgKzGJzpdG6Gwnr7iOYfIMU.jpg"
+ },
+ {
+  "key": "india",
+  "label": "India \u00b7 Jio TV+",
+  "art": "Sacred Games",
+  "backdrop": "https://image.tmdb.org/t/p/w780/qtac9X9lSLqZFbxS71347N8MiID.jpg"
+ }
+]

@@ -77,34 +77,43 @@ genres.insert(6, folder("genre-anime", "Anime", "genre_anime.jpg", [
     tmdb("Top Rated Anime", "TV", "vote_average.desc", withGenres="16", withOriginalLanguage="ja", voteCountGte=300),
 ], "nTvM4mhqNlHIvUkI1gVnW6XP7GG"))
 
+def sports(*rows):
+    """Rows of the nuvio-sports addon (../nuvio-sports): one tile per game."""
+    return [{"provider": "addon", "addonId": SPORTS, "type": "tv", "catalogId": "sports-" + r} for r in rows]
+
+
+# Logo tiles from the mockup (make_live_tiles.py -> images/live_<key>.jpg), in mockup order.
 live = [
-    # One tile per game from the nuvio-sports addon (../nuvio-sports), one row per league.
-    folder("live-sports", "Sports Live", "live_sportslive.jpg", [
-        {"provider": "addon", "addonId": SPORTS, "type": "tv", "catalogId": "sports-" + row}
-        for row in SPORTS_ROWS
-    ]),
-    folder("live-us", "US Channels", "live_uschannels.jpg", [
-        cnc("USALIVE_SKTechProvider_2_tv", "TV"), cnc("UNITEDSTATES_tv"),
-        cnc("PLUTOTV_LivXowProvider_tv", "United States"), cnc("PLEX_tv", "United States"),
-        cnc("TUBITV_SKTechProvider_tv"), cnc("ClownIPTV_tv", "United States"),
-    ]),
-    folder("live-ppv", "PPV & Events", "live_ppvevents.jpg", [
-        cnc("ClownIPTV_tv", "PPV & Events"), cnc("Raw_tv"), cnc("SmackDown_tv"),
-    ]),
+    folder("live-now", "Live Now", "live_live.jpg", sports("live", "channels")),
+    folder("live-nfl", "NFL", "live_nfl.jpg", sports("nfl", "ncaaf")),
+    folder("live-nba", "NBA", "live_nba.jpg", sports("nba", "ncaab")),
+    folder("live-fight", "UFC · Boxing · PPV", "live_fight.jpg",
+           sports("fights") + [cnc("ClownIPTV_tv", "PPV & Events")]),
+    folder("live-wwe", "WWE", "live_wwe.jpg", sports("wrestling") + [cnc("Raw_tv"), cnc("SmackDown_tv")]),
+    folder("live-f1", "F1 & Motorsport", "live_f1.jpg", sports("motorsport")),
+    folder("live-soccer", "Soccer", "live_soccer.jpg", sports("soccer")),
+    folder("live-nhl", "NHL", "live_nhl.jpg", sports("nhl")),
+    folder("live-cricket", "Cricket", "live_cricket.jpg", sports("cricket")),
     folder("live-news", "News", "live_news.jpg", [
         cnc("UNITEDSTATES_tv", "News"), cnc("ROKU_LivXowProvider_tv", "News"),
         cnc("UNITEDSTATES_tv", "Business"), cnc("UNITEDSTATES_tv", "Weather"),
+    ]),
+    # Free channels, plus the US broadcast channels (CBS, NBC, FOX...) from USA LIVE.
+    folder("live-free", "Free TV Channels", "live_free.jpg", [
+        cnc("PLUTOTV_LivXowProvider_tv", "United States"), cnc("TUBITV_SKTechProvider_tv"),
+        cnc("ROKU_LivXowProvider_tv", "Entertainment"), cnc("PLEX_tv", "United States"),
+        cnc("USALIVE_SKTechProvider_2_tv", "TV"),
     ]),
     folder("live-kids", "Kids", "live_kids.jpg", [
         cnc("UNITEDSTATES_tv", "Kids"), cnc("UNITEDSTATES_tv", "Animation"),
         cnc("UNITEDSTATES_tv", "Family"),
     ]),
-    folder("live-movies", "Movies 24/7", "live_movies247.jpg", [
+    folder("live-movies", "Movies 24/7", "live_movies.jpg", [
         cnc("UNITEDSTATES_tv", "Movies"), cnc("ROKU_LivXowProvider_tv", "Action"),
         cnc("ROKU_LivXowProvider_tv", "Comedy"), cnc("ROKU_LivXowProvider_tv", "Horror"),
         cnc("ROKU_LivXowProvider_tv", "Western"),
     ]),
-    folder("live-jio", "Jio TV+", "live_jiotv.jpg", [cnc("JioTvPlus_tv")]),
+    folder("live-india", "India · JioHotstar", "live_india.jpg", [cnc("JioTvPlus_tv")]),
 ]
 
 franchises = [
