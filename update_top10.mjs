@@ -272,5 +272,31 @@ for (const svc of ["netflix", "hulu", "disney", "max", "prime", "apple", "paramo
   console.log(`trailer ${svc}: ${trailers[svc] ? trailers[svc].show + " " + trailers[svc].youtube : "none"}`);
 }
 
-fs.writeFileSync("top10.json", JSON.stringify({ updated: new Date().toISOString(), lists, trailers }, null, 1));
+// Trending Movies for the home page: TMDB's weekly trending, but only films already out digitally
+// (rent/buy/streaming = release type 4, or disc = 5) in the US, or anywhere if there's no US date.
+// Films that are still only in cinemas have nothing but camera recordings, so they're left out.
+async function trendingDigital() {
+  const out = [], now = Date.now();
+  for (let page = 1; page <= 5 && out.length < 40; page++) {
+    const t = await tmdb(`/trending/movie/week?page=${page}`);
+    for (const m of (t && t.results) || []) {
+      if (out.length >= 40) break;
+      const d = await tmdb(`/movie/${m.id}?append_to_response=release_dates,external_ids`);
+      const rel = ((d && d.release_dates && d.release_dates.results) || []);
+      const us = rel.find((r) => r.iso_3166_1 === "US");
+      const dates = (us ? [us] : rel).flatMap((r) => r.release_dates || []).filter((x) => x.type === 4 || x.type === 5);
+      const out_digitally = dates.some((x) => Date.parse(x.release_date) <= now);
+      const imdb = d && d.external_ids && d.external_ids.imdb_id;
+      if (!out_digitally || !imdb || !m.poster_path) continue;
+      out.push({ id: imdb, type: "movie", name: m.title, poster: `https://image.tmdb.org/t/p/w342${m.poster_path}`,
+        background: m.backdrop_path ? `https://image.tmdb.org/t/p/w1280${m.backdrop_path}` : undefined,
+        description: m.overview, releaseInfo: (m.release_date || "").slice(0, 4), posterShape: "poster" });
+    }
+  }
+  return out;
+}
+const trending = await safely("trending digital", trendingDigital, []);
+console.log(`trending digital: ${trending.length} | ${trending.slice(0, 6).map((m) => m.name).join(", ")}`);
+
+fs.writeFileSync("top10.json", JSON.stringify({ updated: new Date().toISOString(), lists, trailers, trending }, null, 1));
 console.log(`wrote top10.json with ${lists.length} lists`);
