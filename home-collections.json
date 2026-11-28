@@ -1457,6 +1457,12 @@
             "provider": "addon",
             "addonId": "community.sportslive.merged",
             "type": "tv",
+            "catalogId": "sports-channels"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
             "catalogId": "sports-nfl"
           },
           {

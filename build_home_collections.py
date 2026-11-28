@@ -16,7 +16,7 @@ CNC = "aiostreams-nightly.viren070.com.2bd60288-fbe"
 P = "cnce3b0.cnc_"
 # Sports Live addon (../nuvio-sports, https://nuvio-sports.nuvio-cw.workers.dev): merged games.
 SPORTS = "community.sportslive.merged"
-SPORTS_ROWS = ["live", "nfl", "ncaaf", "nba", "ncaab", "nhl", "mlb", "soccer", "fights",
+SPORTS_ROWS = ["live", "channels", "nfl", "ncaaf", "nba", "ncaab", "nhl", "mlb", "soccer", "fights",
                "wrestling", "motorsport", "cricket", "more"]
 
 
