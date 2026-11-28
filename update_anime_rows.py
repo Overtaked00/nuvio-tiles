@@ -16,9 +16,9 @@ ANILIST = "https://graphql.anilist.co"
 SEASONS = ["WINTER", "SPRING", "SUMMER", "FALL"]
 PER_ROW = 50
 
-QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus, $format: MediaFormat, $statusNot: MediaStatus) {
+QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus, $format: MediaFormat, $statusNot: MediaStatus, $genre: String) {
   Page(page: 1, perPage: %d) {
-    media(type: ANIME, isAdult: false, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, format: $format, status_not: $statusNot) {
+    media(type: ANIME, isAdult: false, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, format: $format, status_not: $statusNot, genre: $genre) {
       id title { english romaji } coverImage { extraLarge large } bannerImage description(asHtml: false)
       season seasonYear format episodes genres averageScore
       relations { edges { relationType node { id type } } }
@@ -122,11 +122,22 @@ def main():
         {"id": "anime-upcoming", "name": f"Upcoming Season · {nxt[0].title()} {nxt[1]}",
          "metas": anilist({"sort": ["POPULARITY_DESC"], "season": nxt[0], "seasonYear": nxt[1]})},
         # trending anime movies, released only (iGuani shows the first 10 as "Top 10 Trending Anime Movies")
+        # Crunchyroll's genre pills: the most popular anime in each genre (English titles, full shows)
+        *[{"id": f"anime-genre-{g.lower()}", "name": g,
+           "metas": anilist({"sort": ["POPULARITY_DESC"], "genre": g, "statusNot": "NOT_YET_RELEASED"})}
+          for g in ("Action", "Fantasy", "Romance", "Comedy")],
         {"id": "anime-movies", "name": "Trending Anime Movies",
          "metas": anilist({"sort": ["TRENDING_DESC", "POPULARITY_DESC"], "format": "MOVIE", "statusNot": "NOT_YET_RELEASED"})},
     ]
     for r in rows:
-        r["metas"] = [item(m) for m in r["metas"]]
+        seen, metas = set(), []
+        for m in r["metas"]:
+            it = item(m)
+            if it["id"] in seen:      # later seasons open the same full show: keep the first (most popular) once
+                continue
+            seen.add(it["id"])
+            metas.append(it)
+        r["metas"] = metas
     json.dump({"updated": today.isoformat(), "rows": rows}, open("anime_rows.json", "w"), ensure_ascii=False, indent=1)
     print("wrote anime_rows.json:", [(r["name"], len(r["metas"]), r["metas"][0]["name"]) for r in rows])
 
