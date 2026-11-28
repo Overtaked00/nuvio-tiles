@@ -4,8 +4,8 @@
     "title": "Streaming Services",
     "pinToTop": true,
     "focusGlowEnabled": true,
-    "viewMode": "FOLLOW_LAYOUT",
-    "showAllTab": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": true,
     "folders": [
       {
         "id": "svc-netflix",
