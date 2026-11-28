@@ -4,14 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuvio Home Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&family=Mountains+of+Christmas:wght@700&family=Limelight&family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Fredoka:wght@700&family=Dancing+Script:wght@700&family=Alfa+Slab+One&family=Amatic+SC:wght@700&family=Creepster&family=Monoton&family=Share+Tech+Mono&family=Orbitron:wght@700&family=Comfortaa:wght@700&family=Righteous&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="themes.css">
 <style>
-  :root { --bg:#08080b; --panel:#14141a; --text:#f2f2f5; --muted:#9c9ca8; --accent:#ffffff; }
+  :root { --bg:#0d0d0f; --panel:#14141a; --text:#f2f2f5; --muted:#9c9ca8; --accent:#ffffff; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui,-apple-system,sans-serif; overflow-x:hidden; }
   button { font:inherit; color:inherit; }
 
+  /* background switch (home screen only; service pages keep their own themes) */
+  .bgsw { display:flex; align-items:center; gap:6px; margin-left:auto; flex:0 0 auto; }
+  .bglabel { color:var(--muted); font-size:12px; margin-right:2px; }
+  .switch .bgsw button { padding:5px 11px; font-size:12px; }
+  body, .switch { transition:background-color .25s; }
+
+  /* ---------- 🌺 Hawaiian theme (home screen) ---------- */
+  body.hawaii { --acc:#ff6f61; --muted:#ffe3c4; --panel:#0f4c5c;
+    background:linear-gradient(180deg,#3a1c5c 0,#9b3f6b 260px,#e8735a 480px,#f6a55c 620px,#2a8fa0 860px,#0b5a6e 1200px,#06384a 1800px,#042a38 100%) fixed;
+    font-family:"Poppins",system-ui,sans-serif; }
+  body.hawaii .switch { background:rgba(58,28,92,.78); border-bottom-color:rgba(255,190,150,.25); }
+  body.hawaii .switch button { background:rgba(255,255,255,.1); border-color:rgba(255,220,190,.3); }
+  body.hawaii .switch button.on { background:#ffd6a5; color:#3a1c5c; border-color:#ffd6a5; }
+  body.hawaii .note { color:#ffe3c4; }
+  body.hawaii #app .row h2 { font-family:"Pacifico",cursive; font-weight:400; font-size:24px; color:#fff3e0;
+    text-shadow:0 2px 0 rgba(155,63,107,.55),0 3px 14px rgba(0,0,0,.35); letter-spacing:.3px; }
+  body.hawaii #app .row h2::after { content:" 🌺"; font-size:16px; }
+  body.hawaii #app .t { border-radius:16px; box-shadow:0 10px 24px rgba(0,0,0,.28); }
+  body.hawaii #app .t:hover, body.hawaii #app .t:focus-visible { outline-color:#ff6f61; box-shadow:0 0 0 3px #ffd6a5,0 0 28px rgba(255,111,97,.75); }
+  body.hawaii .hero::after { background:linear-gradient(to right,rgba(58,28,92,.75),rgba(58,28,92,.1) 60%,transparent),
+    linear-gradient(to top,rgba(232,115,90,.0) 0,transparent 40%); }
+  .aloha, .palm, .waves { display:none; }
+  body.hawaii .aloha { display:block; position:absolute; z-index:2; left:5%; top:22px; font:400 clamp(34px,5vw,58px)/1 "Pacifico",cursive;
+    color:#ffd6a5; text-shadow:0 3px 0 #9b3f6b,0 6px 22px rgba(0,0,0,.45); transform:rotate(-4deg); }
+  body.hawaii .aloha small { display:block; font:600 13px/1.4 "Poppins",sans-serif; color:#fff; letter-spacing:2px; text-transform:uppercase; margin:8px 0 0 6px; transform:rotate(4deg); text-shadow:none; }
+  body.hawaii .palm { display:block; position:absolute; z-index:1; right:-10px; bottom:30px; width:min(34vw,300px); opacity:.9; pointer-events:none;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); transform-origin:bottom center; animation:sway 6s ease-in-out infinite; }
+  @keyframes sway { 0%,100% { transform:rotate(-1.5deg); } 50% { transform:rotate(1.5deg); } }
+  body.hawaii .waves { display:block; position:absolute; z-index:2; left:0; right:0; bottom:-2px; height:70px; pointer-events:none; overflow:hidden; }
+  body.hawaii .waves svg { position:absolute; bottom:0; width:200%; height:100%; animation:surf 14s linear infinite; }
+  body.hawaii .waves svg + svg { animation-duration:9s; opacity:.7; }
+  @keyframes surf { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { body.hawaii .palm, body.hawaii .waves svg { animation:none; } }
   /* design switcher */
-  .switch { position:sticky; top:0; z-index:20; display:flex; gap:8px; padding:10px 16px; background:rgba(8,8,11,.92); backdrop-filter:blur(8px); border-bottom:1px solid #22222a; overflow-x:auto; }
+  .switch { position:sticky; top:0; z-index:20; display:flex; gap:8px; padding:10px 16px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid #22222a; overflow-x:auto; }
   .switch button { flex:0 0 auto; background:var(--panel); border:1px solid #2a2a33; border-radius:999px; padding:7px 14px; cursor:pointer; }
   .switch button.on { background:#fff; color:#000; border-color:#fff; }
   .note { padding:10px 5% 0; color:var(--muted); font-size:13px; }
@@ -19,7 +56,7 @@
   /* hero */
   .hero { position:relative; overflow:hidden; }
   .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; }
-  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to right,rgba(8,8,11,.88),rgba(8,8,11,.15) 60%,rgba(8,8,11,0)),linear-gradient(to top,var(--bg),rgba(8,8,11,0) 50%); }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to right,color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 15%,transparent) 60%,transparent),linear-gradient(to top,var(--bg),transparent 50%); }
   .hero .info { position:absolute; z-index:1; left:5%; bottom:16%; max-width:min(520px,80%); }
   .hero img.logo { max-width:100%; max-height:110px; display:block; filter:drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
   .hero h1 { margin:0 0 6px; font-size:clamp(26px,4vw,44px); line-height:1.05; }
@@ -86,6 +123,77 @@
   .hint { color:var(--muted); font-size:12px; padding:0 5%; }
   .cwnote { border:1px dashed #3a3a44; border-radius:10px; padding:14px 16px; color:var(--muted); font-size:13px; max-width:620px; }
   .folder .poster { width:118px; }
+
+  /* ---- per-service themes (custom Nuvio build) ---- */
+  .folder { --fbg:#08080b; --acc:#fff; --rad:8px; --title:#fff; --font:system-ui,-apple-system,sans-serif; background:var(--fbg); font-family:var(--font); }
+  .folder .top::after { background:var(--heroFade); }
+  .folder .t { border-radius:var(--rad); }
+  .folder .t:hover, .folder .t:focus-visible { outline-color:var(--acc); box-shadow:var(--glow,none); }
+  .folder .tabs { background:transparent; position:static; }
+  .folder .tabs button.on { background:var(--acc); border-color:var(--acc); color:var(--onAcc,#000); }
+  .folder .row h2 { color:var(--title); font-family:var(--font); }
+  .folder .cwnote { border-color:color-mix(in srgb,var(--acc) 45%,transparent); }
+  .folder .back { border-color:color-mix(in srgb,var(--acc) 50%,#333); }
+  .folder .themebar { height:3px; background:var(--acc); }
+  .sk { flex:0 0 auto; width:118px; aspect-ratio:2/3; border-radius:var(--rad); background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04)); background-size:200% 100%; animation:sk 1.2s infinite linear; }
+  @keyframes sk { to { background-position:-200% 0; } }
+  .count { color:var(--muted); font-size:11px; font-weight:400; margin-left:8px; }
+  .th-netflix { --fbg:#141414; --acc:#E50914; --onAcc:#fff; --rad:4px; --title:#e5e5e5; --font:"Helvetica Neue",Arial,sans-serif;
+    --heroFade:linear-gradient(to top,#141414 4%,rgba(20,20,20,.25) 60%,rgba(20,20,20,.6)),linear-gradient(to right,rgba(20,20,20,.85),transparent 60%); }
+  .th-netflix .row h2 { font-weight:700; }
+  .th-hulu { --fbg:linear-gradient(180deg,#183949 0,#040405 520px); --acc:#1CE783; --rad:10px; --title:#fff;
+    --heroFade:linear-gradient(to top,#183949 2%,rgba(24,57,73,.2) 65%,rgba(4,4,5,.55)); --glow:0 0 0 2px #1CE783; }
+  .th-hulu .row h2 { font-weight:600; letter-spacing:.2px; }
+  .th-disney { --fbg:radial-gradient(1200px 500px at 50% -10%,#2a3366 0,#1A1D29 45%,#040714 100%); --acc:#f9f9f9; --rad:10px; --title:#f9f9f9;
+    --heroFade:linear-gradient(to top,#1A1D29 3%,rgba(26,29,41,.15) 60%,rgba(4,7,20,.5)); --glow:0 0 24px rgba(0,99,229,.75); }
+  .th-disney .t { border:2px solid rgba(249,249,249,.1); }
+  .th-disney .row h2 { font-weight:500; letter-spacing:1.2px; text-transform:uppercase; font-size:13px; }
+  /* Max: picture stays natural; blue only as a short fade at the bottom into a deep (not bright) blue page */
+  .th-max { --fbg:linear-gradient(180deg,#00134f 0,#000a2e 300px,#000 720px); --acc:#2E6BFF; --onAcc:#fff; --rad:6px; --title:#fff;
+    --heroFade:linear-gradient(to top,#00134f 0%,rgba(0,19,79,.85) 10%,rgba(0,19,79,0) 42%),linear-gradient(to right,rgba(0,0,0,.6),transparent 55%),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 30%);
+    --glow:0 0 18px rgba(46,107,255,.8); }
+  .th-prime { --fbg:#0F171E; --acc:#00A8E1; --onAcc:#fff; --rad:8px; --title:#fff;
+    --heroFade:linear-gradient(to top,#0F171E 3%,rgba(15,23,30,.2) 60%,rgba(15,23,30,.6)),linear-gradient(to right,rgba(15,23,30,.9),transparent 55%); }
+  .th-prime .row h2::before { content:"prime "; color:#00A8E1; font-weight:800; }
+  .th-apple { --fbg:linear-gradient(180deg,#1C1C1E 0,#000 600px); --acc:#f5f5f7; --rad:14px; --title:#f5f5f7; --font:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;
+    --heroFade:linear-gradient(to top,#1C1C1E 3%,rgba(28,28,30,.1) 60%,rgba(0,0,0,.45)); --glow:0 12px 30px rgba(0,0,0,.6); }
+  .th-apple .row h2 { font-weight:600; font-size:18px; letter-spacing:-.2px; }
+  .th-paramount { --fbg:radial-gradient(1000px 420px at 70% -5%,#0b3fb8 0,#00092E 55%,#000 100%); --acc:#0064FF; --onAcc:#fff; --rad:8px; --title:#fff;
+    --heroFade:linear-gradient(to top,#00092E 3%,rgba(0,9,46,.2) 60%,rgba(0,9,46,.55)); --glow:0 0 20px rgba(0,100,255,.8); }
+  .th-crunchyroll { --fbg:#000; --acc:#F47521; --rad:4px; --title:#fff;
+    --heroFade:linear-gradient(to top,#000 3%,rgba(0,0,0,.2) 60%,rgba(0,0,0,.6)),linear-gradient(to right,rgba(0,0,0,.8),transparent 55%); }
+
+  /* Live TV & Sports picture tiles */
+  .lt { position:relative; }
+  .lt img { filter:saturate(1.05); }
+  .lt::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.88) 0,rgba(0,0,0,.35) 55%,rgba(0,0,0,.1)); }
+  .lt::before { content:""; position:absolute; z-index:2; left:0; right:0; bottom:0; height:4px; background:var(--lc); }
+  .ltx { position:absolute; z-index:1; left:12px; right:12px; bottom:12px; display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; }
+  .ltx b { font-size:20px; line-height:1.05; text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  .ltx small { font-size:11.5px; color:#d6d6de; text-shadow:0 1px 6px rgba(0,0,0,.9); }
+  .ltx .pill { position:static; margin-bottom:4px; }
+  .ltx .pill.ch { background:rgba(255,255,255,.18); backdrop-filter:blur(4px); }
+  .square.lt .ltx { bottom:auto; top:8px; left:8px; }
+  /* Top 10 rows: big rank number behind each poster */
+  /* number gets its own column; the poster only tucks over its right edge (Netflix-style) */
+  .rk { flex:0 0 auto; display:flex; align-items:flex-end; cursor:pointer; background:none; border:0; padding:0; position:relative; }
+  .rk .num { flex:0 0 auto; width:84px; text-align:right; font:900 168px/0.74 "Helvetica Neue",Arial,sans-serif; color:var(--fbgSolid,#08080b);
+             -webkit-text-stroke:3px var(--numStroke,#5a5a5a); letter-spacing:-6px; margin-right:-14px; padding-bottom:2px; z-index:0; user-select:none; }
+  .rk.ten .num { width:150px; letter-spacing:-14px; }
+  .rk .pic { flex:0 0 auto; width:112px; aspect-ratio:2/3; border-radius:var(--rad); overflow:hidden; position:relative; z-index:1; outline:3px solid transparent; outline-offset:2px; transition:transform .2s,outline-color .2s; background:#1a1a20; }
+  .rk:hover .pic { outline-color:var(--acc); transform:scale(1.05); box-shadow:var(--glow,none); }
+  .rk .pic img { width:100%; height:100%; object-fit:cover; display:block; }
+  [data-top] .strip { gap:6px; padding:14px 8px 16px; }   /* room so the selected poster's outline isn't cut off */
+  .badge { font-size:10px; font-weight:800; letter-spacing:.6px; padding:2px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; background:var(--acc); color:var(--onAcc,#000); }
+  .th-netflix { --fbgSolid:#141414; --numStroke:#595959; }
+  .th-hulu { --fbgSolid:#10202a; --numStroke:#1CE783; }
+  .th-disney { --fbgSolid:#1A1D29; --numStroke:#6d7bd6; }
+  .th-max { --fbgSolid:#000a3d; --numStroke:#2E6BFF; }
+  .th-prime { --fbgSolid:#0F171E; --numStroke:#00A8E1; }
+  .th-apple { --fbgSolid:#111; --numStroke:#8e8e93; }
+  .th-paramount { --fbgSolid:#00092E; --numStroke:#0064FF; }
+  .th-crunchyroll { --fbgSolid:#000; --numStroke:#F47521; }
+  .th-crunchyroll .row h2 { text-transform:uppercase; font-size:13px; letter-spacing:1px; border-left:3px solid #F47521; padding-left:8px; }
 </style>
 </head>
 <body>
@@ -93,6 +201,18 @@
     <button data-d="1" class="on">1 · Cinematic</button>
     <button data-d="2">2 · Clean Icons</button>
     <button data-d="3">3 · Poster Wall</button>
+    <span class="bgsw" role="group" aria-label="Background">
+      <span class="bglabel">Background</span>
+      <button data-bg="0d0d0f" class="on" title="What normal Nuvio uses">Nuvio</button>
+      <button data-bg="17181d" title="A touch lighter">Lighter</button>
+      <button data-bg="20222a" title="Soft charcoal">Lighter+</button>
+      <button data-bg="2a2d36" title="Slate">Slate</button>
+    </span>
+    <span class="bgsw" role="group" aria-label="Theme" style="margin-left:10px">
+      <span class="bglabel">Theme</span>
+      <button data-theme="default" class="on">Default</button>
+      <button data-theme="hawaii">🌺 Hawaiian</button>
+    </span>
   </nav>
   <div class="note" id="note"></div>
   <main id="app"></main>
@@ -125,6 +245,7 @@ const services = [
   ["Prime Video","prime","gMZdpavHmxFNnLpMHwVxfqeux2g","in1R2dDc421JxsoRWaIIAqVI2KE"],
   ["Apple TV","apple","v9SnyvYt0U3KGgBH3Sbh3z4yODe","pPHpeI2X1qEd1CS1SeyrdhZ4qnT"],
   ["Paramount+","paramount","4N4BMd0Mm0kHAmF7RZgL5lW3cwc","hYthRgS1nvQkGILn9YmqsF8kSk6"],
+  ["Peacock","peacock","a1UIdq5BrkcAxnxcUhFsNbXnxeu","8Xm5dyMQC9whMJKnGdFugUAW73C"],
   ["Crunchyroll","crunchyroll","uFL3c4Cq8M6WoLymlC5Y8bmGytV","geCRueV3ElhRTr0xtJuEWJt6dJ1"],
 ];
 const cont = [["The Last of Us","lY2DhbA7Hy44fAKddr06UrXWWaQ",62],["Severance","ixgFmf1X59PUZam2qbAfskx2gQr",35],["Fallout","coaPCIqQBPUZsOnJcWZxhaORcDT",80],["Wednesday","iHSwvRVsRyxpX7FE7GbviaDvgGZ",18],["Silo","lfxJ4XNXClsJTKhweJtV4644lya",50]];
@@ -144,7 +265,7 @@ const genres = [["Action","💥","raph7qjAGTMXaIjVxt6ZDSXRzUr","iADOJ8Zymht2JPMo
   ["Fantasy","🐉","577eXC8wFQT0eUrJcgznSiFPRmk","7V0Ebks0GgpKvQ7QbLAIdX5dos4","#7a3fbf,#1d0b33"],
   ["Anime","⚔️","nTvM4mhqNlHIvUkI1gVnW6XP7GG","xUfRZu2mi8jH6SzQEJGP6tjBuYj","#ff6a00,#4a1400"],
   ["Family","🎈","p5ozvmdgsmbWe0H8Xk7Rc8SCwAB","vpnVM9B6NMmQpWeZvzLvDESb2QY","#2bb673,#06301c"]];
-const live = [["Sports Live","🏟️","#1f8a4c,#062814",1],["PPV & Events","🥊","#c0392b,#2c0705",1],["News","📰","#2c5aa0,#081a33",0],["Kids","🧸","#e67e22,#3a1a02",0],["Movies 24/7","🎬","#8e44ad,#200a2a",0],["Jio TV+","📺","#1abc9c,#05302a",1]];
+const live = [["Live Now", "live"], ["NFL", "nfl"], ["NBA", "nba"], ["UFC · Boxing · PPV", "fight"], ["WWE", "wwe"], ["F1 & Motorsport", "f1"], ["Soccer", "soccer"], ["NHL", "nhl"], ["Cricket", "cricket"], ["News", "news"], ["Free TV Channels", "free"], ["Kids", "kids"], ["Movies 24/7", "movies"], ["India · JioHotstar", "india"]];
 const franchises = [["Marvel","q3jHCb4dMfYF6ojikKuHd6LscxC","kEl2t3OhXc3Zb9FBh1AuYzRTgZp"],["Star Wars","ajztm40qDPqMONaSJhQ2PaNe2Xd","khZqmwHQicTYoS7Flreb9EddFZC"],["Spider-Verse","kVd3a9YeLGkoeR50jGEXM6EqseS","8Vt6mWEReuy4Of61Lnj5Xj704m8"],["Dune","eZ239CUp1d6OryZEBPnO2n87gMG","6izwz7rsy95ARzTR3poZ8H6c5pp"],["Alien","iYqSQaWDttQIQzsxg9xHyg0bttG","2uSWRTtCG336nuBiG8jOTEUKSy8"]];
 
 const notes = {
@@ -157,7 +278,7 @@ const row = (title, items) => `<section class="row"><h2>${title}</h2><div class=
 const grad = g => `background:linear-gradient(135deg,${g})`;
 
 function heroServices(cls) {
-  return `<section class="hero" id="hero"><img class="bg" id="heroBg" alt=""><div class="info"><img class="logo" id="heroLogo" alt=""><div class="meta" id="heroMeta"></div></div></section>`;
+  return `<section class="hero" id="hero"><img class="bg" id="heroBg" alt=""><div class="aloha">Aloha!<small>What are we watching?</small></div><svg class="palm" viewBox="0 0 200 260" aria-hidden="true"><path d="M104 258c-6-60-2-118 12-170" stroke="#1d1030" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#1d1030"><path d="M116 88c-30-28-70-30-104-12 34-4 64 6 92 26z"/><path d="M116 88c-6-38-34-66-72-74 30 18 48 44 58 80z"/><path d="M116 88c18-36 52-56 84-52-30 8-54 28-70 58z"/><path d="M116 88c34-10 70 0 84 26-26-14-56-18-82-10z"/><path d="M116 88c-10 30-34 52-66 60 30-14 48-36 56-64z"/><circle cx="112" cy="94" r="7"/><circle cx="124" cy="92" r="6"/></g></svg><div class="waves" aria-hidden="true"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 40 Q 75 10 150 40 T 300 40 T 450 40 T 600 40 T 750 40 T 900 40 T 1050 40 T 1200 40 V70 H0Z" fill="#2a8fa0" opacity=".55"/></svg><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 48 Q 100 22 200 48 T 400 48 T 600 48 T 800 48 T 1000 48 T 1200 48 V70 H0Z" fill="#ffffff" opacity=".35"/></svg></div><div class="info"><img class="logo" id="heroLogo" alt=""><div class="meta" id="heroMeta"></div></div></section>`;
 }
 function bindServiceHero() {
   const set = i => { const [n, s] = services[i];
@@ -177,8 +298,8 @@ function design1() {
     row("Continue Watching", cont.map(([n,b,p]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label">${n}</div><div class="bar" style="width:${p}%"></div></button>`)) +
     row("Streaming Services", services.map(([n,s],i) => `<button class="t wide" data-svc="${i}" aria-label="${n}"><img class="anim" src="${H}tile_${s}.jpg" alt=""></button>`)) +
     row("Trending Movies", trending.map(([n,p]) => `<button class="t poster" aria-label="${n}"><img src="${po(p)}" alt=""></button>`)) +
+    row("Live TV & Sports", live.map(([n,k]) => `<button class="t wide" aria-label="${n}"><img src="images/live_${k}.jpg" alt=""></button>`)) +
     row("Genres", genres.map(([n,,b]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label big">${n}</div></button>`)) +
-    row("Live TV & Sports", live.map(([n,e,g,l]) => `<button class="t wide live" style="${grad(g)}">${l?'<div class="pill">LIVE</div>':''}<div><span>${e}</span>${n}</div></button>`)) +
     row("Franchises", franchises.map(([n,b]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label big">${n}</div></button>`)) +
     `</div>`;
 }
@@ -189,7 +310,7 @@ function design2() {
     row("Continue Watching", cont.map(([n,b,p]) => `<button class="t wide shade"><img src="${bd(b)}" alt=""><div class="label">${n}</div><div class="bar" style="width:${p}%"></div></button>`)) +
     row("Genres", genres.map(([n,e,,,g]) => `<div class="sq-wrap"><button class="t square icon" style="${grad(g)}" aria-label="${n}"><div class="emoji">${e}</div></button><div class="cap">${n}</div></div>`)) +
     row("Trending Movies", trending.map(([n,p]) => `<button class="t poster" aria-label="${n}"><img src="${po(p)}" alt=""></button>`)) +
-    row("Live TV & Sports", live.map(([n,e,g,l]) => `<div class="sq-wrap"><button class="t square icon live" style="${grad(g)}" aria-label="${n}">${l?'<div class="pill">LIVE</div>':''}<div><span>${e}</span></div></button><div class="cap">${n}</div></div>`)) +
+    row("Live TV & Sports", live.map(([n,k]) => `<div class="sq-wrap"><button class="t square icon" aria-label="${n}"><img src="images/live_${k}.jpg" alt="" style="object-position:center 35%"></button><div class="cap">${n}</div></div>`)) +
     `</div>`;
 }
 
@@ -200,7 +321,7 @@ function design3() {
     row("Trending Movies", trending.map(([n,p],i) => `<button class="t poster" data-mv="${i}" aria-label="${n}"><img src="${po(p)}" alt=""></button>`)) +
     row("Genres", genres.map(([n,,,p]) => `<button class="t poster shade"><img src="${po(p)}" alt=""><div class="label" style="font-size:18px">${n}</div></button>`)) +
     row("Franchises", franchises.map(([n,,p]) => `<button class="t poster shade"><img src="${po(p)}" alt=""><div class="label" style="font-size:18px">${n}</div></button>`)) +
-    row("Live TV & Sports", live.map(([n,e,g,l]) => `<button class="t wide live" style="${grad(g)}">${l?'<div class="pill">LIVE</div>':''}<div><span>${e}</span>${n}</div></button>`)) +
+    row("Live TV & Sports", live.map(([n,k]) => `<button class="t wide" aria-label="${n}"><img src="images/live_${k}.jpg" alt=""></button>`)) +
     `</div>`;
 }
 function bindMovieHero() {
@@ -218,15 +339,101 @@ fetch("services_catalog.json").then(r => r.json()).then(j => catalog = j).catch(
 fetch("service_rows.json").then(r => r.json()).then(j => svcRows = j).catch(() => {});
 let fSvc = 0;
 const cwNote = `<section class="row"><h2>Continue Watching</h2><div class="cwnote">Nuvio can't show a Continue Watching row for just one service — it doesn't record which app a show came from. Your normal Continue Watching stays on the home screen.</div></section>`;
+// Same rows as build_collection.py → endless: each row loads the next page as you scroll to its end.
+const PROV = { netflix:"8", hulu:"15", disney:"337", max:"1899", prime:"9", apple:"350", paramount:"2303|2616", peacock:"386|387", crunchyroll:"283" };
+const NET = { netflix:"213", hulu:"453", disney:"2739", max:"3186|49", prime:"1024", apple:"2552", paramount:"4330", peacock:"3353" };
+const NOT_SHOWS = "10762,10763,10764,10767";
+function rowDefs(slug) {
+  const p = { watch_region:"US", with_watch_providers:PROV[slug], with_watch_monetization_types:"flatrate|free|ads|rent|buy", sort_by:"popularity.desc" };
+  if (slug === "crunchyroll") {
+    const k = (id, g) => ({ kitsu:id, genre:g });
+    return [["Trending Now", k("kitsu-anime-trending")], ["Top Airing This Season", k("kitsu-anime-airing")], ["Most Popular", k("kitsu-anime-popular")],
+      ["Highest Rated", k("kitsu-anime-rating")], ...["Action","Romance","Comedy","Fantasy","Slice of Life","Sports","Horror"].map(g => [g, k("kitsu-anime-popular", g)]),
+      ["Anime Movies", { kind:"movie", ...p }]];
+  }
+  return [["Originals", { kind:"tv", with_networks:NET[slug], with_original_language:"en", without_genres:NOT_SHOWS, "first_air_date.gte":"2018-01-01", sort_by:"popularity.desc" }],
+    ["New Movies", { kind:"movie", ...p, sort_by:"primary_release_date.desc", "vote_count.gte":"40" }],
+    ["Popular Series", { kind:"tv", ...p, without_genres:NOT_SHOWS }], ["Popular Movies", { kind:"movie", ...p }],
+    ["Action", { kind:"movie", ...p, with_genres:"28" }], ["Comedy", { kind:"movie", ...p, with_genres:"35" }],
+    ["Sci-Fi", { kind:"movie", ...p, with_genres:"878" }], ["Horror", { kind:"movie", ...p, with_genres:"27" }],
+    ["Documentaries", { kind:"movie", ...p, with_genres:"99" }]];
+}
+async function fetchPage(def, page) {
+  if (def.kitsu) {  // Anime Kitsu addon pages by "skip"
+    const extra = [def.genre ? "genre=" + encodeURIComponent(def.genre) : "", page > 1 ? "skip=" + (page - 1) * 20 : ""].filter(Boolean).join("&");
+    const j = await (await fetch(`https://anime-kitsu.strem.fun/catalog/anime/${def.kitsu}${extra ? "/" + extra : ""}.json`)).json();
+    const items = (j.metas || []).filter(m => m.poster).map(m => [m.name, m.poster]);
+    return { items, more: items.length >= 10 };
+  }
+  return (await fetch("/api/tmdb?" + new URLSearchParams({ ...def, page }))).json();
+}
+const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+function attachEndless(sec, def) {
+  const strip = sec.querySelector(".strip"), cnt = sec.querySelector(".count");
+  const st = { page: 0, more: true, busy: false, seen: new Set(), n: 0 };
+  async function next() {
+    if (st.busy || !st.more) return; st.busy = true;
+    strip.insertAdjacentHTML("beforeend", '<div class="sk"></div><div class="sk"></div><div class="sk"></div>');
+    try {
+      const { items = [], more } = await fetchPage(def, st.page + 1);
+      st.page++; st.more = !!more && items.length > 0;
+      strip.querySelectorAll(".sk").forEach(s => s.remove());
+      const fresh = items.filter(([n, img]) => !st.seen.has(img) && st.seen.add(img));
+      if (!fresh.length) st.more = false;                   // list has no more pages (e.g. Kitsu Trending = fixed 50)
+      st.n += fresh.length;
+      strip.insertAdjacentHTML("beforeend", fresh.map(([n, img]) => `<button class="t poster" title="${esc(n)}" aria-label="${esc(n)}"><img loading="lazy" src="${img}" alt=""></button>`).join(""));
+      cnt.textContent = `${st.n} loaded${st.more ? " · keeps going →" : " · end"}`;
+      if (st.n < 5 && !st.more) sec.remove();               // too thin: hide (like Apple's Horror)
+      else if (strip.scrollWidth <= strip.clientWidth + 50) { st.busy = false; return next(); }
+    } catch (e) { strip.querySelectorAll(".sk").forEach(s => s.remove()); cnt.textContent = "couldn't load"; }
+    st.busy = false;
+  }
+  strip.addEventListener("scroll", () => { if (strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 500) next(); }, { passive: true });
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); next(); } }, { rootMargin: "300px" }).observe(sec);
+}
+// ---- Top 10 rows ----
+let nfTop = null;
+const nfTopReady = fetch("netflix_top10.json").then(r => r.json()).then(j => nfTop = j).catch(() => {});
+function top10Defs(slug, name) {
+  const p = { watch_region:"US", with_watch_providers:PROV[slug], with_watch_monetization_types:"flatrate|free|ads|rent|buy", sort_by:"popularity.desc", page:1 };
+  const off = '<span class="badge">OFFICIAL</span>', est = '<span class="badge" style="opacity:.75">TRENDING</span>';
+  if (slug === "netflix") return [[`Top 10 Shows in the U.S. This Week${off}`, { netflix:"shows" }], [`Top 10 Movies in the U.S. This Week${off}`, { netflix:"movies" }]];
+  if (slug === "crunchyroll") return [[`Top 10 Anime This Season${est}`, { kitsu:"kitsu-anime-airing" }]];
+  // "now" = shows with an episode in the last 30 days, movies from the last 18 months (not old reruns)
+  const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+  return [[`Top 10 Shows on ${name}${est}`, { kind:"tv", with_networks:NET[slug], without_genres:NOT_SHOWS, with_original_language:"en", sort_by:"popularity.desc", page:1, "air_date.gte":ago(60) }],
+          [`Top 10 Movies on ${name}${est}`, { kind:"movie", ...p, "primary_release_date.gte":ago(548) }]];
+}
+async function fillTop10(sec, def) {
+  const strip = sec.querySelector(".strip");
+  strip.innerHTML = '<div class="sk"></div>'.repeat(6);
+  let items = [];
+  try {
+    if (def.netflix) {
+      await nfTopReady;
+      const seen = new Set();  // Netflix ranks seasons separately — show each title once, like the app
+      items = (nfTop[def.netflix] || []).filter(([, n]) => !seen.has(n) && seen.add(n)).map(([, n, , img]) => [n, img]);
+    } else items = (await fetchPage(def, 1)).items || [];
+  } catch (e) {}
+  strip.innerHTML = items.filter(([, img]) => img).slice(0, 10).map(([n, img], i) =>
+    `<button class="rk${i === 9 ? " ten" : ""}" title="${esc(n)}" aria-label="#${i + 1} ${esc(n)}"><span class="num">${i + 1}</span><span class="pic"><img loading="lazy" src="${img}" alt=""></span></button>`).join("");
+  if (!strip.children.length) sec.remove();
+}
+
 function fillRows() {
-  const slug = services[fSvc][1], rows = (svcRows && svcRows[slug]) || [];
+  const [name, slug] = services[fSvc];
   document.getElementById("fGrid").innerHTML = "";
   document.getElementById("fHint").textContent = slug === "crunchyroll"
-    ? "Anime rows come from the free Anime Kitsu addon (MyAnimeList-style lists); Anime Movies from TMDB."
-    : "Each row is a TMDB filter on this service: its own originals, new movies, and genres. All update by themselves.";
-  document.getElementById("fRows").innerHTML = `<div class="rows" style="padding-top:6px">` + cwNote +
-    rows.filter(([, items]) => items.length >= 5).map(([title, items]) => row(title,
-      items.map(([n, img]) => `<button class="t poster" aria-label="${n.replace(/"/g, "&quot;")}" title="${n.replace(/"/g, "&quot;")}"><img loading="lazy" src="${img}" alt=""></button>`))).join("") + `</div>`;
+    ? "Anime rows: free Anime Kitsu addon (MyAnimeList-style lists). Every row keeps loading as you scroll right."
+    : "Every row keeps loading more as you scroll right. Colors/background = custom Nuvio build; rows + endless scroll work in normal Nuvio.";
+  const cw = `<section class="row"><h2>Continue Watching · ${name}</h2><div class="cwnote">Only what you're watching on ${name}. (Empty for now — your Trakt history only has one movie, not on any service yet.)</div></section>`;
+  const defs = rowDefs(slug);
+  const tops = top10Defs(slug, name);
+  document.getElementById("fRows").innerHTML = `<div class="rows" style="padding-top:6px">` + cw +
+    tops.map(([title], i) => `<section class="row" data-top="${i}"><h2>${title}</h2><div class="strip"></div></section>`).join("") +
+    defs.map(([title], i) => `<section class="row" data-r="${i}"><h2>${title}<span class="count"></span></h2><div class="strip"></div></section>`).join("") + `</div>`;
+  document.querySelectorAll("#fRows [data-top]").forEach(sec => fillTop10(sec, tops[+sec.dataset.top][1]));
+  document.querySelectorAll("#fRows [data-r]").forEach(sec => attachEndless(sec, defs[+sec.dataset.r][1]));
   document.querySelectorAll("#fTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === "rows"));
 }
 function fillGrid(tab) {
@@ -234,7 +441,13 @@ function fillGrid(tab) {
   document.getElementById("fRows").innerHTML = "";
   document.getElementById("fHint").textContent = "Popular on this service in the US right now (TMDB).";
   const slug = services[fSvc][1], c = catalog && catalog[slug];
-  if (!c) { document.getElementById("fGrid").innerHTML = "<p class='hint'>Loading…</p>"; return; }
+  if (!c) {
+    document.getElementById("fGrid").innerHTML = "<p class='hint'>Loading…</p>";
+    const q = k => fetchPage({ kind:k, watch_region:"US", with_watch_providers:PROV[slug], with_watch_monetization_types:"flatrate", sort_by:"popularity.desc" }, 1)
+      .then(r => (r.items || []).slice(0, 12).map(([n, img]) => [n, img.split("/").pop().replace(".jpg", "")]));
+    Promise.all([q("movie"), q("tv")]).then(([movie, tv]) => { catalog = catalog || {}; catalog[slug] = { movie, tv }; fillGrid(tab); });
+    return;
+  }
   let items;
   if (tab === "all") { items = []; for (let i = 0; i < 12; i++) { if (c.movie[i]) items.push([...c.movie[i], "Movie"]); if (c.tv[i]) items.push([...c.tv[i], "Series"]); } }
   else items = c[tab].map(x => [...x, tab === "movie" ? "Movie" : "Series"]);
@@ -244,14 +457,16 @@ function fillGrid(tab) {
 }
 function openFolder(i) {
   fSvc = i; const [, slug] = services[i];
+  document.getElementById("folder").className = "folder th-" + slug;
   document.getElementById("fBg").src = `${RAW}hero_${slug}.jpg`;
   document.getElementById("fLogo").src = `${H}logo_${slug}.png`;
   document.getElementById("folder").classList.add("open");
+  document.body.style.overflow = "hidden";
   document.getElementById("folder").scrollTop = 0;
   const go = () => fillGrid("rows");
   catalog ? go() : setTimeout(go, 600);
 }
-const closeFolder = () => document.getElementById("folder").classList.remove("open");
+const closeFolder = () => { document.getElementById("folder").classList.remove("open"); document.body.style.overflow = ""; };
 document.getElementById("fBack").addEventListener("click", closeFolder);
 document.addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Backspace") closeFolder(); });
 document.querySelectorAll("#fTabs button").forEach(b => b.addEventListener("click", () => fillGrid(b.dataset.tab)));
@@ -262,12 +477,30 @@ function show(d) {
   app.className = "d" + d;
   app.innerHTML = d === 1 ? design1() : d === 2 ? design2() : design3();
   document.getElementById("note").textContent = notes[d];
-  document.querySelectorAll(".switch button").forEach(b => b.classList.toggle("on", +b.dataset.d === d));
+  document.querySelectorAll(".switch button[data-d]").forEach(b => b.classList.toggle("on", +b.dataset.d === d));
   if (d === 3) bindMovieHero(); else bindServiceHero();
   window.scrollTo(0, 0);
 }
-document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => show(+b.dataset.d)));
+document.querySelectorAll(".switch button[data-d]").forEach(b => b.addEventListener("click", () => show(+b.dataset.d)));
 show(1);
+function setTheme(t) {
+  document.body.classList.toggle("hawaii", t === "hawaii");
+  document.querySelectorAll("[data-theme]").forEach(b => b.classList.toggle("on", b.dataset.theme === t));
+  try { localStorage.setItem("mockTheme", t); } catch (e) {}
+}
+document.querySelectorAll("[data-theme]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.theme)));
+try { const t = localStorage.getItem("mockTheme"); if (t) setTheme(t); } catch (e) {}
+function setBg(hex) {
+  document.documentElement.style.setProperty("--bg", "#" + hex);
+  // cards/panels sit a little above the background, like Nuvio's "elevated" color
+  const lift = { "0d0d0f":"#1a1a1e", "17181d":"#23252c", "20222a":"#2c2f38", "2a2d36":"#363a45" }[hex] || "#1a1a1e";
+  document.documentElement.style.setProperty("--panel", lift);
+  document.querySelectorAll(".bgsw button[data-bg]").forEach(b => b.classList.toggle("on", b.dataset.bg === hex));
+  try { localStorage.setItem("mockBg", hex); } catch (e) {}
+}
+document.querySelectorAll(".bgsw button[data-bg]").forEach(b => b.addEventListener("click", () => setBg(b.dataset.bg)));
+try { const saved = localStorage.getItem("mockBg"); if (saved) setBg(saved); } catch (e) {}
 </script>
+<script src="themes.js"></script>
 </body>
 </html>

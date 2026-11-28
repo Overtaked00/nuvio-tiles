@@ -141,7 +141,7 @@ streaming = json.load(open("streaming-services-collection.json"))[0]
 # Service pages: tab bar on top (All, Continue Watching, Originals, New Movies, ...), a grid
 # under the selected tab. Rows under the tab bar would need the custom build.
 streaming["viewMode"] = "TABBED_GRID"
-streaming["showAllTab"] = True
+streaming["showAllTab"] = False
 # Crunchyroll: MyAnimeList-style rows from the Anime Seasons addon (../nuvio-anime) right after
 # Continue Watching; Kitsu's own "trending" is years out of date, so it goes.
 ANIME = "community.anime.seasons"
