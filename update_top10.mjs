@@ -247,5 +247,30 @@ for (const [service, pkg, label] of [["max", "mxx", "HBO Max"], ["paramount", "p
 const old = fs.existsSync("top10.json") ? JSON.parse(fs.readFileSync("top10.json", "utf8")).lists || [] : [];
 for (const o of old) if (!lists.some((l) => l.id === o.id)) { lists.push({ ...o, stale: true }); console.log(`${o.id}: kept yesterday's list`); }
 
-fs.writeFileSync("top10.json", JSON.stringify({ updated: new Date().toISOString(), lists }, null, 1));
+// Hero trailers: the official YouTube trailer of each service's #1 show today (iGuani plays it, muted,
+// in the big hero when that service's tile is selected).
+async function trailerFor(meta) {
+  let id = meta.id.startsWith("tmdb:") ? meta.id.slice(5) : null, kind = meta.type === "movie" ? "movie" : "tv";
+  if (!id) {
+    const f = await tmdb(`/find/${meta.id}?external_source=imdb_id`);
+    const hit = f && ((f.tv_results || [])[0] || (f.movie_results || [])[0]);
+    if (!hit) return null;
+    id = hit.id; kind = (f.tv_results || []).length ? "tv" : "movie";
+  }
+  const v = await tmdb(`/${kind}/${id}/videos?language=en-US`);
+  const vids = ((v && v.results) || []).filter((x) => x.site === "YouTube" && /Trailer|Teaser/.test(x.type));
+  vids.sort((a, b) => (b.official - a.official) || ((b.type === "Trailer") - (a.type === "Trailer")) || (b.published_at || "").localeCompare(a.published_at || ""));
+  return vids[0] ? `https://www.youtube.com/watch?v=${vids[0].key}` : null;
+}
+const trailers = {};
+for (const svc of ["netflix", "hulu", "disney", "max", "prime", "apple", "paramount", "peacock", "crunchyroll"]) {
+  const list = lists.find((l) => l.service === svc && /shows|prime$/.test(l.id)) || lists.find((l) => l.service === svc);
+  for (const m of (list ? list.metas : []).slice(0, 3)) {          // #1 show, or the next one that has a trailer
+    const t = await safely(`${svc} trailer`, () => trailerFor(m), null);
+    if (t) { trailers[svc] = { show: m.name, youtube: t }; break; }
+  }
+  console.log(`trailer ${svc}: ${trailers[svc] ? trailers[svc].show + " " + trailers[svc].youtube : "none"}`);
+}
+
+fs.writeFileSync("top10.json", JSON.stringify({ updated: new Date().toISOString(), lists, trailers }, null, 1));
 console.log(`wrote top10.json with ${lists.length} lists`);

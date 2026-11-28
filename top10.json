@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T04:50:51.368Z",
+ "updated": "2026-11-28T05:42:56.594Z",
  "lists": [
   {
    "id": "top10-netflix-shows",
@@ -360,82 +360,82 @@
    "source": "Prime Video official",
    "metas": [
     {
-     "id": "tt18224594",
-     "type": "series",
-     "name": "Blade Runner 2099",
-     "poster": "https://image.tmdb.org/t/p/w342/d8IKBDXQvj3d6clsjqydT4xcw14.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
-     "id": "tt11041332",
-     "type": "series",
-     "name": "Yellowjackets",
-     "poster": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-     "posterShape": "poster",
-     "rank": 2
-    },
-    {
      "id": "tt7631058",
      "type": "series",
      "name": "The Lord of the Rings: The Rings of Power",
      "poster": "https://image.tmdb.org/t/p/w342/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
      "posterShape": "poster",
+     "rank": 1
+    },
+    {
+     "id": "tt18224594",
+     "type": "series",
+     "name": "Blade Runner 2099",
+     "poster": "https://image.tmdb.org/t/p/w342/d8IKBDXQvj3d6clsjqydT4xcw14.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt39316936",
+     "type": "movie",
+     "name": "Clashing Through the Snow",
+     "poster": "https://image.tmdb.org/t/p/w342/95K1Y96ELBDL3M8kyTVb5wocCtX.jpg",
+     "posterShape": "poster",
      "rank": 3
     },
     {
-     "id": "tt2044056",
-     "type": "series",
-     "name": "The Story of Film: An Odyssey",
-     "poster": "https://image.tmdb.org/t/p/w342/ang1JQNxTXXpVG2sbftbkLys7FG.jpg",
+     "id": "tt0319343",
+     "type": "movie",
+     "name": "Elf",
+     "poster": "https://image.tmdb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg",
      "posterShape": "poster",
      "rank": 4
     },
     {
-     "id": "tt6151526",
+     "id": "tt5622316",
      "type": "series",
-     "name": "The Rainmaker",
-     "poster": "https://image.tmdb.org/t/p/w342/q8l0lj20amBFi0SBs8NI9yJpaHq.jpg",
+     "name": "The Chosen",
+     "poster": "https://image.tmdb.org/t/p/w342/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg",
      "posterShape": "poster",
      "rank": 5
     },
     {
-     "id": "tt0387764",
-     "type": "series",
-     "name": "Peep Show",
-     "poster": "https://image.tmdb.org/t/p/w342/6rdoQ0cTjsEQLIwEjhBV8U98oUm.jpg",
+     "id": "tt24818230",
+     "type": "movie",
+     "name": "Madden",
+     "poster": "https://image.tmdb.org/t/p/w342/bRa83oPFFPqaAF3wrpVWPqqfFel.jpg",
      "posterShape": "poster",
      "rank": 6
     },
     {
-     "id": "tt5875444",
+     "id": "tt11743610",
      "type": "series",
-     "name": "Slow Horses",
-     "poster": "https://image.tmdb.org/t/p/w342/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
+     "name": "The Terminal List",
+     "poster": "https://image.tmdb.org/t/p/w342/xyFAzP7RKK8cARCSalIZ9A9T0jV.jpg",
      "posterShape": "poster",
      "rank": 7
     },
     {
-     "id": "tt31710249",
-     "type": "series",
-     "name": "Stick",
-     "poster": "https://image.tmdb.org/t/p/w342/3zkHz1s4PpukMJRs3npzbGK10iV.jpg",
+     "id": "tt14948432",
+     "type": "movie",
+     "name": "Red One",
+     "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
      "posterShape": "poster",
      "rank": 8
     },
     {
-     "id": "tt33270224",
-     "type": "series",
-     "name": "Cupertino",
-     "poster": "https://image.tmdb.org/t/p/w342/70AhJpOqU2oKyQF2paJA764CSje.jpg",
+     "id": "tt1386703",
+     "type": "movie",
+     "name": "Total Recall",
+     "poster": "https://image.tmdb.org/t/p/w342/hVUxVVzZ0WvvPIpKwsMPMDOQyqi.jpg",
      "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt32378211",
-     "type": "series",
-     "name": "Mistletoe Murders",
-     "poster": "https://image.tmdb.org/t/p/w342/8W9zyufl0IkIbOQchORIPqOPi69.jpg",
+     "id": "tt32537226",
+     "type": "movie",
+     "name": "Hunting Season",
+     "poster": "https://image.tmdb.org/t/p/w342/cbryTyaWdqrKpQCw6K7zm2jrB5v.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1496,5 +1496,43 @@
     }
    ]
   }
- ]
+ ],
+ "trailers": {
+  "netflix": {
+   "show": "The Body",
+   "youtube": "https://www.youtube.com/watch?v=wl7uj7n7DoY"
+  },
+  "hulu": {
+   "show": "Percy Jackson and the Olympians",
+   "youtube": "https://www.youtube.com/watch?v=yT1ng2tiwLA"
+  },
+  "disney": {
+   "show": "Percy Jackson and the Olympians",
+   "youtube": "https://www.youtube.com/watch?v=yT1ng2tiwLA"
+  },
+  "max": {
+   "show": "The Gilded Age",
+   "youtube": "https://www.youtube.com/watch?v=wKj1cMz3yfI"
+  },
+  "prime": {
+   "show": "The Lord of the Rings: The Rings of Power",
+   "youtube": "https://www.youtube.com/watch?v=x8UAUAuKNcU"
+  },
+  "apple": {
+   "show": "Stick",
+   "youtube": "https://www.youtube.com/watch?v=72oB_zVF_6o"
+  },
+  "paramount": {
+   "show": "MobLand",
+   "youtube": "https://www.youtube.com/watch?v=qKGgw7Ob5f4"
+  },
+  "peacock": {
+   "show": "Dig",
+   "youtube": "https://www.youtube.com/watch?v=ir2zni8_tP4"
+  },
+  "crunchyroll": {
+   "show": "Blade Runner: Black Lotus",
+   "youtube": "https://www.youtube.com/watch?v=KlmnXPRJbGg"
+  }
+ }
 }

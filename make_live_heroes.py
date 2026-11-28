@@ -28,10 +28,12 @@ for key, (label, sub, colors, logos, live, share) in T.TILES.items():
     strip = logo_strip(key, logos)
     bg = T.background(*colors).convert("RGBA")
     # big faded copy of the logo on the right half, so the picture isn't empty there
-    k = min(760 / strip.width, 620 / strip.height)
+    # The hero shows only the TOP part of this picture (about the top 55%, fading out at the bottom),
+    # so the faded logo sits fully inside that band, centred on the same line as the logo on the left.
+    k = min(640 / strip.width, 360 / strip.height)
     big = strip.resize((int(strip.width * k), int(strip.height * k)), Image.LANCZOS)
     big.putalpha(big.getchannel("A").point(lambda v: v * 38 // 100))
-    bg.alpha_composite(big, (T.W - big.width - 170, (T.H - big.height) // 2 - 60))
+    bg.alpha_composite(big, (T.W - big.width - 200, 300 - big.height // 2))
     bg.convert("RGB").save(f"images/live_{key}_herobg.jpg", quality=92)
     strip.save(f"images/live_{key}_logo.png", optimize=True)
     print("made", key)
