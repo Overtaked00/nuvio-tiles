@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T02:16:02.801Z",
+ "updated": "2026-11-28T02:20:35.062Z",
  "lists": [
   {
    "id": "top10-netflix-shows",
@@ -400,10 +400,10 @@
      "rank": 8
     },
     {
-     "id": "tt0100802",
+     "id": "tt1386703",
      "type": "movie",
      "name": "Total Recall",
-     "poster": "https://image.tmdb.org/t/p/w342/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg",
+     "poster": "https://image.tmdb.org/t/p/w342/hVUxVVzZ0WvvPIpKwsMPMDOQyqi.jpg",
      "posterShape": "poster",
      "rank": 9
     },
@@ -456,10 +456,10 @@
      "rank": 4
     },
     {
-     "id": "tt6155146",
+     "id": "tt6773088",
      "type": "series",
      "name": "Brothers",
-     "poster": "https://image.tmdb.org/t/p/w342/uX5ldo2snjJuZ8P9AxOharboxJn.jpg",
+     "poster": "https://image.tmdb.org/t/p/w342/jD7ZQpDEZzAVReJzkOtmuFoIl2m.jpg",
      "posterShape": "poster",
      "rank": 5
     },

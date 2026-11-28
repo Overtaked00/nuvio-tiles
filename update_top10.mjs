@@ -30,18 +30,30 @@ async function tmdb(path) {
   const r = await fetch(`https://api.themoviedb.org/3${path}${path.includes("?") ? "&" : "?"}api_key=${TMDB}`);
   return r.ok ? r.json() : null;
 }
-async function resolve(title, kind /* "series" | "movie" | null */) {
+// Pick the right title when several share a name: prefer one streaming on this service in the US,
+// then an English-language one, then the most popular.
+async function onService(type, id, provider) {
+  if (!provider) return false;
+  const d = await tmdb(`/${type === "movie" ? "movie" : "tv"}/${id}/watch/providers`);
+  const us = d && d.results && d.results.US;
+  return !!us && [...(us.flatrate || []), ...(us.ads || []), ...(us.free || [])].some((x) => provider.includes(x.provider_id));
+}
+async function resolve(title, kind /* "series" | "movie" | null */, provider /* TMDB provider ids */) {
   const q = encodeURIComponent(cleanTitle(title));
-  let hit = null, type = kind;
+  let cands = [];
   if (kind) {
     const d = await tmdb(`/search/${kind === "movie" ? "movie" : "tv"}?query=${q}&region=US`);
-    hit = d && d.results && d.results[0];
+    cands = ((d && d.results) || []).slice(0, 6).map((x) => ({ ...x, type: kind }));
   } else {
     const d = await tmdb(`/search/multi?query=${q}`);
-    hit = d && (d.results || []).find((x) => x.media_type === "tv" || x.media_type === "movie");
-    if (hit) type = hit.media_type === "tv" ? "series" : "movie";
+    cands = ((d && d.results) || []).filter((x) => x.media_type === "tv" || x.media_type === "movie").slice(0, 6)
+      .map((x) => ({ ...x, type: x.media_type === "tv" ? "series" : "movie" }));
   }
-  if (!hit) return null;
+  if (!cands.length) return null;
+  let hit = null;
+  for (const c of cands) if (await onService(c.type, c.id, provider)) { hit = c; break; }
+  hit = hit || cands.find((c) => c.original_language === "en") || cands[0];
+  const type = hit.type;
   const ext = await tmdb(type === "movie" ? `/movie/${hit.id}` : `/tv/${hit.id}/external_ids`);
   const imdb = ext && ext.imdb_id;
   return {
@@ -49,14 +61,14 @@ async function resolve(title, kind /* "series" | "movie" | null */) {
     poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : undefined, posterShape: "poster",
   };
 }
-async function toMetas(titles, kind) {
+async function toMetas(titles, kind, provider) {
   const out = [], seen = new Set();
   for (const t of titles) {
     if (out.length >= 10) break;
     const k = cleanTitle(t).toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k);
-    const m = await resolve(t, kind);
+    const m = await resolve(t, kind, provider);
     if (m && !out.some((x) => x.id === m.id)) out.push({ ...m, rank: out.length + 1 });
   }
   return out;
@@ -188,22 +200,22 @@ const add = (service, id, name, source, metas) => {
 
 const nf = await safely("netflix", netflix, null);
 if (nf) {
-  add("netflix", "top10-netflix-shows", "Top 10 Shows in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.shows, "series"));
-  add("netflix", "top10-netflix-movies", "Top 10 Movies in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.movies, "movie"));
+  add("netflix", "top10-netflix-shows", "Top 10 Shows in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.shows, "series", [8]));
+  add("netflix", "top10-netflix-movies", "Top 10 Movies in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.movies, "movie", [8]));
 }
 
 const browser = await chromium.launch({ headless: true, ...(fs.existsSync("/Applications/Google Chrome.app") ? { executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" } : {}) });
 const dp = await safely("disney", () => disney(browser), { shows: [], movies: [] });
-add("disney", "top10-disney-shows", "Top 10 Series in the US Today", "Disney+ official", await toMetas(dp.shows, "series"));
-add("disney", "top10-disney-movies", "Top 10 Movies in the US Today", "Disney+ official", await toMetas(dp.movies, "movie"));
+add("disney", "top10-disney-shows", "Top 10 Series in the US Today", "Disney+ official", await toMetas(dp.shows, "series", [337]));
+add("disney", "top10-disney-movies", "Top 10 Movies in the US Today", "Disney+ official", await toMetas(dp.movies, "movie", [337]));
 await sleep(3000);
 const pv = await safely("prime", () => prime(browser), { mixed: [] });
-const pvAll = await toMetas(pv.mixed, null);
+const pvAll = await toMetas(pv.mixed, null, [9, 119]);
 add("prime", "top10-prime", "Top 10 in the US Today", "Prime Video official", pvAll);
 await sleep(3000);
 const ap = await safely("apple", () => apple(browser), { shows: [], movies: [] });
-add("apple", "top10-apple-shows", "Top 10 TV Shows", "Apple TV official", await toMetas(ap.shows, "series"));
-add("apple", "top10-apple-movies", "Top 10 Movies", "Apple TV official", await toMetas(ap.movies, "movie"));
+add("apple", "top10-apple-shows", "Top 10 TV Shows", "Apple TV official", await toMetas(ap.shows, "series", [350, 2]));
+add("apple", "top10-apple-movies", "Top 10 Movies", "Apple TV official", await toMetas(ap.movies, "movie", [350, 2]));
 await browser.close();
 
 for (const [service, pkg, label] of [["max", "mxx", "HBO Max"], ["paramount", "pmp", "Paramount+"], ["hulu", "hlu", "Hulu"], ["crunchyroll", "cru", "Crunchyroll"]]) {
