@@ -11,8 +11,14 @@
 <script>
 const IG_SCRIPT = String.raw`
 <style>
-#ig{position:fixed;inset:0;z-index:9000;overflow-y:auto;display:none;color:#fff;font-family:-apple-system,system-ui,sans-serif;background:#20222A}
+#ig{position:fixed;inset:0;z-index:30;overflow-y:auto;display:none;color:#fff;font-family:-apple-system,system-ui,sans-serif;background:#20222A}
 #ig.open{display:block}
+body.th-winter #ig.open{background:linear-gradient(180deg,rgba(6,20,26,.35) 0,rgba(6,20,26,.6) 50%,rgba(4,12,16,.88) 100%),url("art/winter_bg.jpg") center 30%/cover fixed,#0b2028 !important}
+body.th-halloween #ig.open{background:linear-gradient(180deg,rgba(14,6,24,.3) 0,rgba(14,6,24,.6) 50%,rgba(8,3,14,.88) 100%),url("art/halloween_bg.jpg") center 35%/cover fixed,#12001c !important}
+body.th-nye #ig.open{background:radial-gradient(1200px 600px at 50% 0,#1b1536 0,#06060b 60%) fixed,#06060b !important}
+#ig .ig-hdr{position:relative}
+#ig .ig-deco{position:absolute;inset:0 0 auto auto;width:60%;height:160px;pointer-events:none}
+#ig .ig-deco .deco-folder{position:absolute;inset:0}
 #ig .ig-hdr{display:flex;align-items:center;gap:24px;padding:40px 64px 8px}
 #ig .ig-back{font-size:38px;cursor:pointer;background:none;border:0;color:#fff}
 #ig .ig-title{font-size:56px;font-weight:800}
@@ -55,7 +61,7 @@ const IG_SCRIPT = String.raw`
     root.style.background = S.bg;
     root.style.setProperty("--brand", S.color);
     root.style.setProperty("--brandText", /^#(F5F5F7|1CE783|FFFFFF)$/i.test(S.color) ? "#000" : "#fff");
-    const names = S.rows.map(r => r[0]).filter(n => !/^Top 10/.test(n) && !/^Continue Watching/.test(n));
+    const names = S.rows.filter(r => r[3]).map(r => r[0]);
     const tabs = ["Browse"].concat(names);
     let h = '<div class="ig-hdr"><button class="ig-back" data-ig-home>←</button><span class="ig-title">' + q(S.name) + "</span></div>" +
       '<div class="ig-tabs">' + tabs.map((t, i) => '<button class="ig-tab' + (t === igTab ? " sel" : "") + '" data-ig-tab="' + i + '">' + q(short(t)) + "</button>").join("") + "</div>";
@@ -73,7 +79,14 @@ const IG_SCRIPT = String.raw`
     }
     root.innerHTML = h;
     root._tabs = tabs;
+    decoTheme();
   }
+  function decoTheme() {
+    const box = el().querySelector(".ig-deco"), src = document.querySelector("#folder .top .deco-folder");
+    if (box) box.innerHTML = src && /th-/.test(document.body.className) ? src.outerHTML : "";
+  }
+  // re-draw when the theme changes while a service page is open
+  new MutationObserver(() => { if (el().classList.contains("open")) decoTheme(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   function open(slug) { if (!IG || !IG[slug]) return; igSvc = slug; igTab = "Browse"; render(); el().classList.add("open"); el().scrollTop = 0; document.body.style.overflow = "hidden"; }
   function close() { el().classList.remove("open"); document.body.style.overflow = ""; }
   // the mock's service tiles call openFolder(i) -> open iGuani's page instead
