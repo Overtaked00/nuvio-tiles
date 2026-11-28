@@ -21,6 +21,7 @@ QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $s
     media(type: ANIME, isAdult: false, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, format: $format, status_not: $statusNot) {
       id title { english romaji } coverImage { extraLarge large } bannerImage description(asHtml: false)
       season seasonYear format episodes genres averageScore
+      relations { edges { relationType node { id type } } }
     }
   }
 }""" % PER_ROW
@@ -37,14 +38,69 @@ def anilist(variables):
         return json.load(r)["data"]["Page"]["media"]
 
 
+# AniList lists every season as its own show ("The Apothecary Diaries Season 3", "JoJo: Steel Ball Run").
+# Opening one should show the WHOLE show with every season, so each entry points to its full show's IMDb id
+# (Fribb's anime-lists mapping), keeping AniList's picture. Entries too new for the mapping follow AniList's
+# "prequel" links back until a mapped season is found (Steel Ball Run -> JoJo's Bizarre Adventure).
+MAP_URL = "https://raw.githubusercontent.com/Fribb/anime-lists/master/anime-list-full.json"
+_IMDB = None
+
+
+def imdb_map():
+    global _IMDB
+    if _IMDB is None:
+        req = urllib.request.Request(MAP_URL, headers={"User-Agent": "AnimeSeasons/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.load(r)
+        _IMDB = {}
+        for e in data:
+            imdb = e.get("imdb_id")
+            if isinstance(imdb, list):
+                imdb = imdb[0] if imdb else None
+            if e.get("anilist_id") and imdb:
+                _IMDB[e["anilist_id"]] = imdb
+    return _IMDB
+
+
+PREQUEL_Q = """query ($id: Int) { Media(id: $id) { relations { edges { relationType node { id type } } } } }"""
+
+
+def full_show_id(m):
+    """IMDb id of the whole show for an AniList entry, or None."""
+    mp = imdb_map()
+    if m["id"] in mp:
+        return mp[m["id"]]
+    edges = ((m.get("relations") or {}).get("edges")) or []
+    seen = {m["id"]}
+    for _ in range(8):   # walk back through earlier seasons
+        prev = next((e["node"]["id"] for e in edges if e["relationType"] == "PREQUEL"
+                     and e["node"]["type"] == "ANIME" and e["node"]["id"] not in seen), None)
+        if prev is None:
+            return None
+        if prev in mp:
+            return mp[prev]
+        seen.add(prev)
+        req = urllib.request.Request(ANILIST, data=json.dumps({"query": PREQUEL_Q, "variables": {"id": prev}}).encode(),
+                                     headers={"Content-Type": "application/json", "Accept": "application/json",
+                                              "User-Agent": "AnimeSeasons/1.0 (Nuvio collection)"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            edges = (json.load(r)["data"]["Media"]["relations"] or {}).get("edges") or []
+    return None
+
+
 def item(m):
     desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.get("description") or "")).strip()
     bits = [m["format"].replace("_", " ") if m.get("format") else None,
             f"{m['episodes']} eps" if m.get("episodes") else None,
             f"★ {m['averageScore'] / 10:.1f}" if m.get("averageScore") else None]
     season = f"{m['season'].title()} {m['seasonYear']}" if m.get("season") else str(m.get("seasonYear") or "")
+    try:
+        show = full_show_id(m)
+    except Exception:
+        show = None
     return {
-        "id": f"anilist:{m['id']}", "type": "anime",
+        # the full show (every season) when we can find it; AniList's own entry otherwise
+        "id": show or f"anilist:{m['id']}", "type": ("movie" if m.get("format") == "MOVIE" else "series") if show else "anime",
         "name": m["title"]["english"] or m["title"]["romaji"],
         "poster": m["coverImage"]["extraLarge"] or m["coverImage"]["large"], "posterShape": "poster",
         **({"background": m["bannerImage"]} if m.get("bannerImage") else {}),
