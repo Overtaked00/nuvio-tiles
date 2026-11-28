@@ -141,6 +141,17 @@ streaming = json.load(open("streaming-services-collection.json"))[0]
 # Service pages open with bubbles on top (one per row + "All"), like the mockup.
 streaming["viewMode"] = "TABBED_GRID"
 streaming["showAllTab"] = True
+# Crunchyroll: MyAnimeList-style rows from the Anime Seasons addon (../nuvio-anime) right after
+# Continue Watching; Kitsu's own "trending" is years out of date, so it goes.
+ANIME = "community.anime.seasons"
+for f in streaming["folders"]:
+    if f["id"] == "svc-crunchyroll":
+        src = [x for x in f["sources"] if x.get("catalogId") not in ("kitsu-anime-trending",)
+               and x.get("addonId") != ANIME]
+        new = [{"provider": "addon", "addonId": ANIME, "type": "anime", "catalogId": c}
+               for c in ("anime-trending", "anime-season", "anime-upcoming")]
+        cw = [x for x in src if x.get("catalogId", "").startswith("cw-")]
+        f["sources"] = cw + new + [x for x in src if x not in cw]
 home = [
     streaming,
     collection("genres", "Genres", genres),

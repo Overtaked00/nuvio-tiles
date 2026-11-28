@@ -915,9 +915,21 @@
           },
           {
             "provider": "addon",
-            "addonId": "community.anime.kitsu",
+            "addonId": "community.anime.seasons",
             "type": "anime",
-            "catalogId": "kitsu-anime-trending"
+            "catalogId": "anime-trending"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.anime.seasons",
+            "type": "anime",
+            "catalogId": "anime-season"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.anime.seasons",
+            "type": "anime",
+            "catalogId": "anime-upcoming"
           },
           {
             "provider": "addon",
