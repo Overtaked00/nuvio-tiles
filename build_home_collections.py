@@ -14,6 +14,10 @@ TMDB_BD = "https://image.tmdb.org/t/p/original/"
 # The CNC TV addon (CNCVerse wrapped in AIOStreams). Its catalog ids come from its manifest.
 CNC = "aiostreams-nightly.viren070.com.2bd60288-fbe"
 P = "cnce3b0.cnc_"
+# Sports Live addon (../nuvio-sports, https://nuvio-sports.nuvio-cw.workers.dev): merged games.
+SPORTS = "community.sportslive.merged"
+SPORTS_ROWS = ["live", "nfl", "ncaaf", "nba", "ncaab", "nhl", "mlb", "soccer", "fights",
+               "wrestling", "motorsport", "cricket", "more"]
 
 
 def tmdb(title, media, sort="popularity.desc", **filters):
@@ -74,11 +78,10 @@ genres.insert(6, folder("genre-anime", "Anime", "genre_anime.jpg", [
 ], "nTvM4mhqNlHIvUkI1gVnW6XP7GG"))
 
 live = [
+    # One tile per game from the nuvio-sports addon (../nuvio-sports), one row per league.
     folder("live-sports", "Sports Live", "live_sportslive.jpg", [
-        cnc("SportzXLiveEvents_tv"), cnc("PlayZTVLiveEvents_tv"), cnc("LivXowLiveEvents_tv"),
-        cnc("LIVETVLiveEvents_tv"), cnc("SPORTSEVENT_tv", "Live Events"),
-        cnc("USALIVE_SKTechProvider_2_tv", "Live Events"), cnc("SKTechLiveEvents_tv"),
-        cnc("PlayFyLiveEvents_tv"), cnc("SPORTSWORLD_tv"),
+        {"provider": "addon", "addonId": SPORTS, "type": "tv", "catalogId": "sports-" + row}
+        for row in SPORTS_ROWS
     ]),
     folder("live-us", "US Channels", "live_uschannels.jpg", [
         cnc("USALIVE_SKTechProvider_2_tv", "TV"), cnc("UNITEDSTATES_tv"),

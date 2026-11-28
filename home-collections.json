@@ -1449,59 +1449,81 @@
         "sources": [
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_SportzXLiveEvents_tv"
+            "catalogId": "sports-live"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_PlayZTVLiveEvents_tv"
+            "catalogId": "sports-nfl"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_LivXowLiveEvents_tv"
+            "catalogId": "sports-ncaaf"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_LIVETVLiveEvents_tv"
+            "catalogId": "sports-nba"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_SPORTSEVENT_tv",
-            "genre": "Live Events"
+            "catalogId": "sports-ncaab"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_USALIVE_SKTechProvider_2_tv",
-            "genre": "Live Events"
+            "catalogId": "sports-nhl"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_SKTechLiveEvents_tv"
+            "catalogId": "sports-mlb"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_PlayFyLiveEvents_tv"
+            "catalogId": "sports-soccer"
           },
           {
             "provider": "addon",
-            "addonId": "aiostreams-nightly.viren070.com.2bd60288-fbe",
+            "addonId": "community.sportslive.merged",
             "type": "tv",
-            "catalogId": "cnce3b0.cnc_SPORTSWORLD_tv"
+            "catalogId": "sports-fights"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-wrestling"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-motorsport"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-cricket"
+          },
+          {
+            "provider": "addon",
+            "addonId": "community.sportslive.merged",
+            "type": "tv",
+            "catalogId": "sports-more"
           }
         ]
       },
