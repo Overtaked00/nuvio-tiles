@@ -176,7 +176,7 @@ const JW_Q = `query P($country: Country!, $language: Language!, $first: Int!, $s
 async function justwatch(pkg, kind) {
   const r = await fetch("https://apis.justwatch.com/graphql", {
     method: "POST", headers: { "Content-Type": "application/json", "User-Agent": UA },
-    body: JSON.stringify({ query: JW_Q, variables: { country: "US", language: "en", first: 10, sort: "TRENDING", filter: { packages: [pkg], objectTypes: [kind] } } }),
+    body: JSON.stringify({ query: JW_Q, variables: { country: "US", language: "en", first: 20, sort: "TRENDING", filter: { packages: [pkg], objectTypes: [kind] } } }),
   });
   const edges = ((await r.json()).data || {}).popularTitles?.edges || [];
   const out = [];
@@ -189,9 +189,21 @@ async function justwatch(pkg, kind) {
       m = { id: ids.imdbId || `tmdb:${ids.tmdbId}`, type, name: c.title,
         poster: d && d.poster_path ? `https://image.tmdb.org/t/p/w342${d.poster_path}` : undefined, posterShape: "poster" };
     } else m = await resolve(c.title, type);
-    if (m) out.push({ ...m, rank: out.length + 1 });
+    if (m && !out.some((x) => x.id === m.id)) out.push({ ...m, rank: out.length + 1 });
+    if (out.length >= 10) break;
   }
   return out;
+}
+
+// Every Top 10 shows 10: if an official list comes up short (Apple's page loads its 10th title late),
+// the rest comes from that service's JustWatch chart.
+const JW_PKG = { disney: "dnp", prime: "amp", apple: "atp", netflix: "nfx" };
+async function fillTo10(service, metas, kind) {
+  if (metas.length >= 10 || !JW_PKG[service]) return metas;
+  const extra = await safely(`${service} fill`, () => justwatch(JW_PKG[service], kind), []);
+  const out = [...metas];
+  for (const m of extra) { if (out.length >= 10) break; if (!out.some((x) => x.id === m.id)) out.push(m); }
+  return out.map((m, i) => ({ ...m, rank: i + 1 }));
 }
 
 // ---------- main ----------
@@ -200,34 +212,35 @@ async function safely(name, fn, fallback) {
 }
 
 const lists = [];
-const add = (service, id, name, source, metas) => {
+const add = async (service, id, name, source, metas) => {
+  metas = await fillTo10(service, metas || [], /movies/.test(id) ? "MOVIE" : "SHOW");
   if (metas && metas.length) lists.push({ id, service, name, source, metas });
   console.log(`${id}: ${metas ? metas.length : 0} | ${(metas || []).slice(0, 4).map((m) => m.name).join(", ")}`);
 };
 
 const nf = await safely("netflix", netflix, null);
 if (nf) {
-  add("netflix", "top10-netflix-shows", "Top 10 Shows in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.shows, "series", [8]));
-  add("netflix", "top10-netflix-movies", "Top 10 Movies in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.movies, "movie", [8]));
+  await add("netflix", "top10-netflix-shows", "Top 10 Shows in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.shows, "series", [8]));
+  await add("netflix", "top10-netflix-movies", "Top 10 Movies in the U.S. This Week", `Netflix official, week of ${nf.week}`, await toMetas(nf.movies, "movie", [8]));
 }
 
 const browser = await chromium.launch({ headless: true, ...(fs.existsSync("/Applications/Google Chrome.app") ? { executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" } : {}) });
 const dp = await safely("disney", () => disney(browser), { shows: [], movies: [] });
-add("disney", "top10-disney-shows", "Top 10 Series in the US Today", "Disney+ official", await toMetas(dp.shows, "series", [337]));
-add("disney", "top10-disney-movies", "Top 10 Movies in the US Today", "Disney+ official", await toMetas(dp.movies, "movie", [337]));
+await add("disney", "top10-disney-shows", "Top 10 Series in the US Today", "Disney+ official", await toMetas(dp.shows, "series", [337]));
+await add("disney", "top10-disney-movies", "Top 10 Movies in the US Today", "Disney+ official", await toMetas(dp.movies, "movie", [337]));
 await sleep(3000);
 const pv = await safely("prime", () => prime(browser), { mixed: [] });
 const pvAll = await toMetas(pv.mixed, null, [9, 119]);
-add("prime", "top10-prime", "Top 10 in the US Today", "Prime Video official", pvAll);
+await add("prime", "top10-prime", "Top 10 in the US Today", "Prime Video official", pvAll);
 await sleep(3000);
 const ap = await safely("apple", () => apple(browser), { shows: [], movies: [] });
-add("apple", "top10-apple-shows", "Top 10 TV Shows", "Apple TV official", await toMetas(ap.shows, "series", [350, 2]));
-add("apple", "top10-apple-movies", "Top 10 Movies", "Apple TV official", await toMetas(ap.movies, "movie", [350, 2]));
+await add("apple", "top10-apple-shows", "Top 10 TV Shows", "Apple TV official", await toMetas(ap.shows, "series", [350, 2]));
+await add("apple", "top10-apple-movies", "Top 10 Movies", "Apple TV official", await toMetas(ap.movies, "movie", [350, 2]));
 await browser.close();
 
 for (const [service, pkg, label] of [["max", "mxx", "HBO Max"], ["paramount", "pmp", "Paramount+"], ["hulu", "hlu", "Hulu"], ["peacock", "pct", "Peacock"], ["crunchyroll", "cru", "Crunchyroll"]]) {
-  add(service, `top10-${service}-shows`, "Top 10 Shows Today", `JustWatch daily US chart for ${label}`, await safely(service, () => justwatch(pkg, "SHOW"), []));
-  add(service, `top10-${service}-movies`, "Top 10 Movies Today", `JustWatch daily US chart for ${label}`, await safely(service, () => justwatch(pkg, "MOVIE"), []));
+  await add(service, `top10-${service}-shows`, "Top 10 Shows Today", `JustWatch daily US chart for ${label}`, await safely(service, () => justwatch(pkg, "SHOW"), []));
+  await add(service, `top10-${service}-movies`, "Top 10 Movies Today", `JustWatch daily US chart for ${label}`, await safely(service, () => justwatch(pkg, "MOVIE"), []));
 }
 
 // Keep yesterday's list for any source that failed today, so a row never goes empty.
