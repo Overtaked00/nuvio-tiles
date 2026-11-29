@@ -23,17 +23,32 @@ def fetch(url, headers=None, n=6000, timeout=TIMEOUT):
     body = r.read(n)
     return r.status, body, int((time.time() - t) * 1000)
 
+def is_video(b):
+    """The first bytes of a real video segment: MPEG-TS sync byte, fragmented MP4 box, or an ID3-tagged TS/AAC chunk."""
+    return b[:1] == b"G" or b[4:8] in (b"ftyp", b"styp", b"moof", b"sidx") or b[:3] == b"ID3"
+
 def check_url(url, headers=None):
-    """(ok, ms, height). HLS: a playlist; a plain live stream: some MPEG-TS bytes."""
+    """(ok, ms, height). Follows an HLS playlist down to its first video segment (2 KB of it) — a playlist that answers
+    while its video does not is a black screen on the TV. A plain live stream: some MPEG-TS bytes."""
     try:
-        st, body, ms = fetch(url, headers)
-        txt = body.decode("utf-8", "ignore")
-        if "#EXTM3U" in txt:
+        st, body, ms = fetch(url, headers, n=200000)
+        hmax, enc = 0, False
+        for depth in range(4):
+            txt = body.decode("utf-8", "ignore")
+            if "#EXTM3U" not in txt[:300]:
+                # an encrypted segment (EXT-X-KEY, e.g. Pluto) is random bytes: any real chunk counts
+                return ((len(body) >= 188) if enc else is_video(body), ms, hmax)
+            enc = enc or bool(re.search(r"#EXT-X-KEY:METHOD=(?!NONE)", txt))
             hs = [int(x) for x in re.findall(r"RESOLUTION=\d+x(\d+)", txt)]
-            return True, ms, max(hs) if hs else 0
-        if body[:1] == b"G" or b"\x47" in body[:200]:          # MPEG-TS sync byte
-            return True, ms, 0
-        return False, ms, 0
+            hmax = max(hs + [hmax])
+            uris = [l.strip() for l in txt.splitlines() if l.strip() and not l.startswith("#")]
+            if not uris:
+                return False, ms, hmax
+            # a master playlist: its first variant; a media playlist: its newest segment
+            nxt = uris[0] if "#EXT-X-STREAM-INF" in txt else uris[-1]
+            url = urllib.parse.urljoin(url, nxt)
+            st, body, _ = fetch(url, headers, n=2000 if "#EXT-X-STREAM-INF" not in txt and not nxt.split("?")[0].endswith(".m3u8") else 200000)
+        return False, ms, hmax
     except Exception:
         return False, TIMEOUT * 1000, 0
 
