@@ -154,7 +154,7 @@ for f in streaming["folders"]:
         cw = [x for x in src if x.get("catalogId", "").startswith("cw-")]
         f["sources"] = cw + new + [x for x in src if x not in cw]
 # Live TV (its own guide in the sidebar) carries channels now; this row keeps only sports.
-LIVE_CHANNEL_TILES = {"live-news", "live-free", "live-kids", "live-movies"}
+LIVE_CHANNEL_TILES = {"live-now", "live-news", "live-free", "live-kids", "live-movies"}
 home = [
     streaming,
     collection("genres", "Genres", genres),

@@ -330,3 +330,6 @@ body[class*="th-"] .folder .tabs::before { content:""; position:absolute; left:0
   background:linear-gradient(to bottom, var(--blend,#0d0d0f) 0, var(--blend,#0d0d0f) 30px,
     color-mix(in srgb,var(--blend,#0d0d0f) 82%,transparent) 90px, color-mix(in srgb,var(--blend,#0d0d0f) 55%,transparent) 170px,
     color-mix(in srgb,var(--blend,#0d0d0f) 25%,transparent) 250px, transparent 340px); }
+
+/* top bar: only the theme menu now */
+.tpick { margin-left:auto !important; }
