@@ -27,6 +27,7 @@ ALIAS = {
     "cbs 62 detroit": "cbs-news-detroit", "science channel": "discovery-science", "disney junior": "disney-jr",
     "pbs kids": "pbs-kids-dot-icon", "hbo 2": "hbo-2-hd", "hbo signature": "hbo-signature-hd",
     "hbo zone": "hbo-zone-hd", "usa": "usa-network", "cbs": "cbs-logo-white",
+    "abc news live": "abc-news",                     # its own file is refused by the CDN (403)
 }
 
 
