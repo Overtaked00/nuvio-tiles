@@ -1,6 +1,6 @@
 {
   "name": "iGuani Live",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Makes fresh, working links for live sports and TV channels right on this TV, and checks each one before listing it.",
   "author": "iGuani",
   "scrapers": [
@@ -8,7 +8,7 @@
       "id": "iguani-live",
       "name": "iGuani Live",
       "description": "Live games and channels from the iGuani Sports addon: opens each site's player page on the TV (so the link is made for this TV), checks it plays, lists only working ones.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "filename": "live.js",
       "supportedTypes": [
         "live"

@@ -187,6 +187,13 @@ async function check(url, page, deadline, ua) {
   return "good";
 }
 var LAST_HEIGHT = {};
+// One check per address per lookup; lets a channel start all its direct-link checks at once.
+var CHECKS = {};
+function checkOnce(url, page, deadline, ua) {
+  var k = url + "|" + (page || "");
+  if (!CHECKS[k]) CHECKS[k] = check(url, page, deadline, ua);
+  return CHECKS[k];
+}
 
 // Speed test on THIS TV's connection: download one recent video segment and compare how long it took with how
 // much video it holds. A link whose segment downloads in under ~40% of its play time keeps up comfortably; over
@@ -333,6 +340,14 @@ async function getStreams(id, mediaType) {
   var links = ((data && data.links) || []).map(function (l, i) { l._i = i; return l; });
   links.sort(function (a, b) { return order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
+  CHECKS = {};
+  if (isChannel) {
+    // A channel's direct links (iptv-org, usa-tv-next, TVNow…) are checked all at once, not one after another,
+    // so a single dead server can't hold up the rest.
+    links.forEach(function (l) {
+      if (l.direct && /^https?:/.test(l.url || "") && !isDirect(l.url)) checkOnce(l.url, l.page || null, Math.min(deadline, Date.now() + 2600), l.ua);   // a channel server that needs >2.5 s to answer is no good for zapping
+    });
+  }
 
   for (var i = 0; i < links.length; i++) {
     var l = links[i];
@@ -384,7 +399,7 @@ async function getStreams(id, mediaType) {
       seenUrl[l.url] = 1;
       if (Date.now() > deadline - 1500) break;
       var tA = Date.now();
-      var again = await check(l.url, l.page, deadline);
+      var again = await checkOnce(l.url, l.page, deadline);
       var msA = Date.now() - tA;
       if (again === "dead") continue;
       if (again === "slow") {
@@ -415,7 +430,7 @@ async function getStreams(id, mediaType) {
     var t0 = Date.now();
     if (!url || seenUrl[url]) continue;
     seenUrl[url] = 1;
-    var verdict = await check(url, page, deadline, l.ua);
+    var verdict = await checkOnce(url, page, deadline, l.ua);
     if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
     if (verdict === "good") {
       working[label] = (working[label] || 0) + 1;
@@ -433,7 +448,7 @@ async function getStreams(id, mediaType) {
   var cands = out.filter(function (o) { return o.rank === 1; }).sort(function (a, b) {
     return (enOf(b) - enOf(a)) || (hdOf(b) - hdOf(a));          // test the English HD ones first
   }).slice(0, 6);
-  var left = Math.min(7000, Math.max(0, started + 45000 - Date.now()));
+  var left = Math.min(isChannel ? 3000 : 7000, Math.max(0, started + 45000 - Date.now()));   // channels: zap fast
   if (left > 1500) {
     await Promise.all(cands.map(function (o) {
       return speed(o.stream.url, o.stream.headers && o.stream.headers.Referer, o.stream.headers && o.stream.headers["User-Agent"], left)
