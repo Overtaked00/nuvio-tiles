@@ -18,6 +18,8 @@ LINEUP = [
  (114,"C-SPAN","News",["C SPAN"],["CSPAN","C-SPAN","CSPAN"]),
  (115,"C-SPAN 2","News",["C SPAN 2"],["CSPAN2","C-SPAN2","C-SPAN 2"]),
  (116,"AccuWeather","News",["AccuWeather"],["AccuWeather HD","AccuWeather Network","AccuWeather"]),
+ (117,"ABC News Live","News",["ABC News Live"],["ABC News Live"]),
+ (118,"LiveNOW from FOX","News",["LiveNOW from FOX"],["LiveNOW from FOX"]),
  # ---- Sports 200s
  (201,"ESPN","Sports",["ESPN"],["ESPN HD","ESPN"]),
  (202,"ESPN2","Sports",["ESPN 2","ESPN2"],["ESPN2 HD","ESPN2"]),
@@ -149,3 +151,24 @@ LINEUP = [
  (806,"FOX Deportes","Spanish",["FOX Deportes"],["Fox Deportes HD","FOX Deportes HD","Fox Deportes"]),
  (807,"NBC Universo","Spanish",["NBC Universo"],["UNIVERSO HD","NBC Universo HD","NBC Universo"]),
 ]
+
+
+# Extra iptv-org channel ids per channel name (affiliates / feeds that carry the network) — iptv-org/iptv API.
+IPTV_EXTRA = {
+    "FOX": ["Fox.us"], "CBS": ["CBS.us"], "NBC": ["NBC.us"], "ABC": ["ABC.us"],
+    "Telemundo": ["TelemundoCorpusChristi.us", "TelemundoInternacional.us"],
+    "CBS News 24/7": ["CBSNews247.us"], "The CW": ["TheCW.us"], "E!": ["E.us"],
+    "Investigation Discovery": ["InvestigationDiscovery.us"], "Food Network": ["FoodNetwork.us"],
+    "Disney Junior": ["DisneyJunior.us"], "Univision": ["Univision.us"],
+}
+# Pluto TV (free, legal) channels by their Pluto name; the TV opens its own Pluto session.
+PLUTO = {
+    "CBS News 24/7": "CBS News 24/7", "NBC News NOW": "NBC News NOW", "ABC News Live": "ABC News Live",
+    "LiveNOW from FOX": "LiveNOW from FOX", "FOX Weather": "FOX Weather", "CBS 62 Detroit": "CBS News Detroit",
+    "FOX 2 Detroit": "FOX LOCAL Detroit",
+}
+
+# The "top 60" watched for alerts (health job opens a GitHub issue if fewer than 70 % of these work).
+TOP = [101,102,103,104,105,106,107,117,118,112, 201,202,203,205,207,209,211,214,215,216,
+       302,304,307,362,310,311,312,313,314,320,321,322,324,326,327,329,330,333,334,401,
+       402,403,404,405,406,407,408,410,501,502,601,602,604,606,701,707,710,713,801,802]

@@ -1,31 +1,74 @@
-name: Update Live TV guide
+name: Update Live TV guide + health
 
 on:
   schedule:
-    - cron: "5 */2 * * *"    # every 2 hours (guide covers now -> +14 h)
+    - cron: "5 * * * *"      # hourly: sources -> health check -> guide (+pictures) -> publish -> alert
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  issues: write
+
+concurrency:
+  group: live-guide
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build the guide (our channels, next 14 hours)
-        run: python live/build_guide.py "" /tmp/guide.json || python live/build_guide.py
-      - name: Publish to the live-data branch (one commit, overwritten each time)
+      - name: Restore last published state (health history, picture cache, last good guide)
+        run: |
+          git fetch -q origin live-data || true
+          for f in health.json title_images.json guide.json channels.json; do
+            git show origin/live-data:$f > live/$f 2>/dev/null || rm -f live/$f
+          done
+          [ -s live/channels.json ] || git checkout -- live/channels.json
+      - name: Download today's US schedule (epg.pw)
+        run: curl -sSL --retry 3 -m 600 -o /tmp/epg.xml.gz https://epg.pw/xmltv/epg_US.xml.gz || true
+      - name: Sources (nuviosports, iptv-org, Pluto) — keeps the previous ones for any provider that fails
+        run: python live/build_channels.py /tmp/epg.xml.gz
+      - name: Health check (every source of every channel)
+        run: python live/health.py
+      - name: Build guide (schedule, pictures, status, reliability order) — exits 2 if invalid
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python live/build_guide.py /tmp/epg.xml.gz live/guide.json
+      - name: Publish to the live-data branch
         run: |
           set -e
-          f=/tmp/guide.json; [ -s "$f" ] || f=live/guide.json
-          mkdir -p /tmp/pub && cp "$f" /tmp/pub/guide.json && cd /tmp/pub
+          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && cd /tmp/pub
           git init -q -b live-data
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add guide.json
-          git commit -qm "Live TV guide $(date -u +%FT%TZ)"
+          git add -A && git commit -qm "Live TV guide $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live-data
+      - name: Alert if Live TV is unhealthy (opens / closes a GitHub issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pct=$(python -c "import json;print(json.load(open('live/health.json'))['summary']['top60_up_pct'])" 2>/dev/null || echo 0)
+          open=$(gh issue list -l live-health --state open --json number -q '.[0].number' 2>/dev/null || true)
+          gh label create live-health --color B60205 --description "Live TV health alerts" 2>/dev/null || true
+          if python -c "import sys;sys.exit(0 if float('$pct')<70 else 1)"; then
+            summary=$(python -c "import json;print(json.dumps(json.load(open('live/health.json'))['summary'],indent=1))")
+            if [ -z "$open" ]; then
+              gh issue create -l live-health -t "Live TV health: only ${pct}% of top-60 channels working" \
+                -b "From a GitHub runner (datacenter IP; some links only work from a home IP, so this is a lower bound).
+
+          \`\`\`
+          $summary
+          \`\`\`
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            else
+              gh issue comment "$open" -b "Still unhealthy: ${pct}% (run ${{ github.run_id }})"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" -c "Recovered: ${pct}% of top-60 channels working."
+          fi

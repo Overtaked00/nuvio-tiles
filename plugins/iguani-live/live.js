@@ -19,7 +19,8 @@ var BUDGET_MS = 25000;      // the stream screen waits up to 45 s for plugins; l
 var PAGE_MS = 5000;         // one player page
 var CHECK_MS = 4500;        // one playlist check (a dead channel's server can hold ~10 s before saying 404)
 var MAX_RESOLVE = 10;       // pages opened per run at most
-var MAX_SLOW = 2;           // checks that time out cost the most; after two, untested links are skipped
+var MAX_SLOW = 2;
+var MAX_PER = 3;           // working links kept per channel (backups for auto-fallback)
 // Player sites whose page this plugin knows how to read (fresh, own-IP links): opened first.
 var KNOWN = /(^|\.)(la18hd\.su|streamtp[a-z0-9.-]*|streamx[a-z0-9.-]*|streamxhd[a-z0-9.-]*|tvf90\.com)$/i;
 
@@ -171,10 +172,12 @@ async function resolvePage(page, deadline) {
 }
 
 // Is it a live playlist this TV can play? Fetch it the way the player will (same Referer / Origin).
-async function check(url, page, deadline) {
+async function check(url, page, deadline, ua) {
   var ms = Math.min(CHECK_MS, deadline - Date.now());
   if (ms < 800) return "slow";
-  var r = await get(url, page ? { Referer: page, Origin: originOf(page) } : {}, ms);
+  var hh = page ? { Referer: page, Origin: originOf(page) } : {};
+  if (ua) hh["User-Agent"] = ua;
+  var r = await get(url, hh, ms);
   if (r.status === 0) return "slow";
   if (!r.ok) return "dead";
   if (!/^\s*#EXTM3U/.test(r.text)) return "dead";
@@ -219,6 +222,29 @@ function specs(url, label, detail, status) {
   return [top, status, src ? "via " + src : ""].filter(Boolean).join("\n");
 }
 
+// ---------- Pluto TV (free, legal FAST channels) ----------
+// The guide hands "pluto:<channelId>" links. The TV starts its own Pluto session (so the stream and its local
+// channels match this TV's location) and builds the channel's playlist address from it.
+var PLUTO = null;
+function rid() { return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+  var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }); }
+async function plutoSession(deadline) {
+  if (PLUTO && Date.now() - PLUTO.at < 3 * 3600e3) return PLUTO;
+  var q = "appName=web&appVersion=9.0.0&deviceVersion=132.0.0&deviceModel=web&deviceMake=chrome&deviceType=web" +
+    "&clientModelNumber=1.0.0&serverSideAds=false&clientID=" + rid();
+  var r = await get("https://boot.pluto.tv/v4/start?" + q, {}, Math.min(6000, deadline - Date.now()));
+  try {
+    var b = JSON.parse(r.text);
+    PLUTO = { at: Date.now(), jwt: b.sessionToken, stitcher: b.servers.stitcher };
+  } catch (e) { PLUTO = null; }
+  return PLUTO;
+}
+async function plutoUrl(link, deadline) {
+  var s = await plutoSession(deadline);
+  if (!s || !s.jwt) return null;
+  return s.stitcher + "/v2/stitch/hls/channel/" + link.slice(6) + "/master.m3u8?jwt=" + s.jwt + "&masterJWTPassthrough=true";
+}
+
 // A direct live stream (MPEG-TS) rather than an HLS playlist: e.g. ScoreZone's /live/<token>.
 function isDirect(u) {
   var path = String(u || "").split("?")[0].toLowerCase();
@@ -249,14 +275,28 @@ async function getStreams(id, mediaType) {
 
   for (var i = 0; i < links.length; i++) {
     var l = links[i];
+    if (isChannel && out.length >= 4) break;           // a TV channel: the best few working links are plenty
     var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
     var detail = String(l.detail || "").split("\n").pop();
+    if (/^pluto:/.test(l.url || "")) {
+      if ((working[label] || 0) >= MAX_PER || Date.now() > deadline - 2500) continue;
+      var pu = await plutoUrl(l.url, deadline);
+      if (!pu) continue;
+      var tP = Date.now(), vP = await check(pu, null, deadline);
+      if (vP === "good") {
+        working[label] = (working[label] || 0) + 1;
+        out.push({ rank: 1, ms: Date.now() - tP, label: label, detail: detail, stream: { name: "✅ " + label,
+          title: specs(pu, label, detail, "Works on this TV · free channel"), url: pu, quality: "Live",
+          headers: { "User-Agent": UA } } });
+      }
+      continue;
+    }
     if (isDirect(l.url)) {
       // A plain live video stream (not a playlist), made by the source a moment ago and valid ~15 s, so it is
       // listed as is: opening it here would download video forever. The player's auto-backup covers a dead one.
-      if (seenUrl[l.url] || working[label]) continue;
+      if (seenUrl[l.url] || (working[label] || 0) >= MAX_PER) continue;
       seenUrl[l.url] = 1;
-      working[label] = 1;
+      working[label] = (working[label] || 0) + 1;
       out.push({ rank: 1, ms: 400, label: label, detail: detail, stream: { name: "✅ " + label,
         title: specs(l.url, label, detail, "Live stream · fresh link"), url: l.url, quality: "Live",
         headers: headersFor(l.page, l.ua) } });
@@ -265,7 +305,7 @@ async function getStreams(id, mediaType) {
     if (l.checked === "good" || l.checked === "short") {
       // The addon saw it playing a few minutes ago — but sources die fast ("channel recovering"), so it is
       // checked again here, on this TV, before it is listed. Dead ones are left out.
-      if (seenUrl[l.url] || working[label]) continue;   // one working link per channel is enough
+      if (seenUrl[l.url] || (working[label] || 0) >= MAX_PER) continue;   // up to MAX_PER working links per channel
       seenUrl[l.url] = 1;
       if (Date.now() > deadline - 1500) break;
       var tA = Date.now();
@@ -277,7 +317,7 @@ async function getStreams(id, mediaType) {
           url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
         continue;
       }
-      if (l.checked === "good") working[label] = 1;
+      if (l.checked === "good") working[label] = (working[label] || 0) + 1;
       out.push({ rank: l.checked === "good" ? 0 : 2, ms: msA, label: label, detail: detail, stream: {
         name: (l.checked === "good" ? "✅ " : "🟡 ") + label,
         title: specs(l.url, label, detail, l.checked === "good" ? "Works on this TV · checked just now" : "Works, may stutter"),
@@ -285,10 +325,11 @@ async function getStreams(id, mediaType) {
       continue;
     }
     if (Date.now() > deadline - 2000) break;
-    if (working[label]) continue;                      // this channel already has a working link
+    if ((working[label] || 0) >= MAX_PER) continue;                      // this channel already has a working link
     if (slow.length >= MAX_SLOW && order(l) >= 3) continue;
     var res = null;
-    if (l.page && !seenPage[l.page] && opened < MAX_RESOLVE) {
+    // iptv-org links are the stream itself (their "page" is only a Referer to send), so nothing to open
+    if (l.page && !/via iptv-org/.test(detail) && !seenPage[l.page] && opened < MAX_RESOLVE) {
       seenPage[l.page] = 1;
       opened++;
       res = await resolvePage(l.page, deadline);
@@ -298,10 +339,10 @@ async function getStreams(id, mediaType) {
     var t0 = Date.now();
     if (!url || seenUrl[url]) continue;
     seenUrl[url] = 1;
-    var verdict = await check(url, page, deadline);
+    var verdict = await check(url, page, deadline, l.ua);
     if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
     if (verdict === "good") {
-      working[label] = 1;
+      working[label] = (working[label] || 0) + 1;
       out.push({ rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: specs(url, label, detail, "Works on this TV · checked just now"),
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     } else if (verdict === "slow") {
