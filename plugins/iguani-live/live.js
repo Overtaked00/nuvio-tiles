@@ -207,13 +207,22 @@ async function getStreams(id, mediaType) {
     var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
     var detail = String(l.detail || "").split("\n").pop();
     if (l.checked === "good" || l.checked === "short") {
-      // seen playing by the addon's own checks a few minutes ago: not tied to an IP, no need to open the page here
+      // The addon saw it playing a few minutes ago — but sources die fast ("channel recovering"), so it is
+      // checked again here, on this TV, before it is listed. Dead ones are left out.
       if (seenUrl[l.url] || working[label]) continue;   // one working link per channel is enough
       seenUrl[l.url] = 1;
+      if (Date.now() > deadline - 1500) break;
+      var again = await check(l.url, l.page, deadline);
+      if (again === "dead") continue;
+      if (again === "slow") {
+        slow.push({ rank: 3, stream: { name: "⏳ " + label, title: "Slow to answer · try it · " + detail,
+          url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
+        continue;
+      }
       if (l.checked === "good") working[label] = 1;
       out.push({ rank: l.checked === "good" ? 0 : 2, stream: {
         name: (l.checked === "good" ? "✅ " : "🟡 ") + label,
-        title: (l.checked === "good" ? "Works" : "Works, may stutter") + " · " + detail,
+        title: (l.checked === "good" ? "Works on this TV · checked just now" : "Works, may stutter") + " · " + detail,
         url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
       continue;
     }
