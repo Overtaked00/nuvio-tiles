@@ -245,6 +245,32 @@ async function plutoUrl(link, deadline) {
   return s.stitcher + "/v2/stitch/hls/channel/" + link.slice(6) + "/master.m3u8?jwt=" + s.jwt + "&masterJWTPassthrough=true";
 }
 
+// The guide hands "cdnlive:<name>|<code>" links (cdnlivetv.tv free player). The TV opens the player page itself
+// (its playlist token is made for whoever asks): the page splits the playlist address into base64 chunks
+//   function d(s){...atob...}  var A='..', B='..';  var src=d(A)+d(B);  var _p2pMode
+var CDNLIVE = "https://cdnlivetv.tv";
+async function cdnliveUrl(link, deadline) {
+  var p = link.slice(8).split("|");
+  var page = CDNLIVE + "/api/v1/channels/player/?name=" + encodeURIComponent(p[0]) + "&code=" + encodeURIComponent(p[1] || "") +
+    "&user=cdnlivetv&plan=free";
+  var r = await get(page, { Referer: CDNLIVE + "/" }, Math.min(7000, deadline - Date.now()));
+  var h = r.text || "";
+  var dec = /function (\w+)\(s\)\{[^}]*atob/.exec(h);
+  if (!dec) return null;
+  var a = new RegExp("var (\\w+)=((?:" + dec[1] + "\\(\\w+\\)\\+?)+);\\s*var _p2pMode").exec(h);
+  if (!a) return null;
+  var vars = {}, m, re = /var (\w+)='([A-Za-z0-9+\/=_-]+)'/g;
+  while ((m = re.exec(h))) vars[m[1]] = m[2];
+  var parts = a[2].match(new RegExp(dec[1] + "\\((\\w+)\\)", "g")) || [], url = "";
+  for (var i = 0; i < parts.length; i++) {
+    var v = vars[parts[i].slice(dec[1].length + 1, -1)] || "";
+    v = v.replace(/-/g, "+").replace(/_/g, "/");
+    while (v.length % 4) v += "=";
+    try { url += atob(v); } catch (e) { return null; }
+  }
+  return /\.m3u8/.test(url) ? url : null;
+}
+
 // A direct live stream (MPEG-TS) rather than an HLS playlist: e.g. ScoreZone's /live/<token>.
 function isDirect(u) {
   var path = String(u || "").split("?")[0].toLowerCase();
@@ -291,6 +317,20 @@ async function getStreams(id, mediaType) {
       }
       continue;
     }
+    if (/^cdnlive:/.test(l.url || "")) {
+      if ((working[label] || 0) >= MAX_PER || Date.now() > deadline - 2500) continue;
+      var cu = await cdnliveUrl(l.url, deadline);
+      if (!cu || seenUrl[cu]) continue;
+      seenUrl[cu] = 1;
+      var tC = Date.now(), vC = await check(cu, CDNLIVE + "/", deadline);
+      if (vC === "good") {
+        working[label] = (working[label] || 0) + 1;
+        out.push({ rank: 1, ms: Date.now() - tC, label: label, detail: detail, stream: { name: "✅ " + label,
+          title: specs(cu, label, detail, "Works on this TV · checked just now"), url: cu, quality: "Live",
+          headers: headersFor(CDNLIVE + "/") } });
+      }
+      continue;
+    }
     if (isDirect(l.url)) {
       // A plain live video stream (not a playlist), made by the source a moment ago and valid ~15 s, so it is
       // listed as is: opening it here would download video forever. The player's auto-backup covers a dead one.
@@ -329,7 +369,8 @@ async function getStreams(id, mediaType) {
     if (slow.length >= MAX_SLOW && order(l) >= 3) continue;
     var res = null;
     // iptv-org links are the stream itself (their "page" is only a Referer to send), so nothing to open
-    if (l.page && !/via iptv-org/.test(detail) && !seenPage[l.page] && opened < MAX_RESOLVE) {
+    // direct links (iptv-org, usa-tv-next, TVNow) are the stream itself: their "page" is only a Referer to send
+    if (l.page && !l.direct && !/via iptv-org/.test(detail) && !seenPage[l.page] && opened < MAX_RESOLVE) {
       seenPage[l.page] = 1;
       opened++;
       res = await resolvePage(l.page, deadline);
