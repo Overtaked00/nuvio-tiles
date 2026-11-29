@@ -153,10 +153,12 @@ for f in streaming["folders"]:
                for c in ("anime-trending", "anime-season", "anime-upcoming")]
         cw = [x for x in src if x.get("catalogId", "").startswith("cw-")]
         f["sources"] = cw + new + [x for x in src if x not in cw]
+# Live TV (its own guide in the sidebar) carries channels now; this row keeps only sports.
+LIVE_CHANNEL_TILES = {"live-news", "live-free", "live-kids", "live-movies"}
 home = [
     streaming,
     collection("genres", "Genres", genres),
-    collection("live-tv-sports", "Live TV & Sports", live),
+    collection("live-tv-sports", "Sports", [f for f in live if f["id"] not in LIVE_CHANNEL_TILES]),
     collection("franchises", "Franchises", franchises),
 ]
 json.dump(home, open("home-collections.json", "w"), indent=2, ensure_ascii=False)
