@@ -212,7 +212,9 @@ async function getStreams(id, mediaType) {
       if (seenUrl[l.url] || working[label]) continue;   // one working link per channel is enough
       seenUrl[l.url] = 1;
       if (Date.now() > deadline - 1500) break;
+      var tA = Date.now();
       var again = await check(l.url, l.page, deadline);
+      var msA = Date.now() - tA;
       if (again === "dead") continue;
       if (again === "slow") {
         slow.push({ rank: 3, stream: { name: "⏳ " + label, title: "Slow to answer · try it · " + detail,
@@ -220,7 +222,7 @@ async function getStreams(id, mediaType) {
         continue;
       }
       if (l.checked === "good") working[label] = 1;
-      out.push({ rank: l.checked === "good" ? 0 : 2, stream: {
+      out.push({ rank: l.checked === "good" ? 0 : 2, ms: msA, label: label, detail: detail, stream: {
         name: (l.checked === "good" ? "✅ " : "🟡 ") + label,
         title: (l.checked === "good" ? "Works on this TV · checked just now" : "Works, may stutter") + " · " + detail,
         url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
@@ -244,13 +246,29 @@ async function getStreams(id, mediaType) {
     if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
     if (verdict === "good") {
       working[label] = 1;
-      out.push({ rank: 1, stream: { name: "✅ " + label, title: "Works on this TV · checked just now · " + detail,
+      out.push({ rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: "Works on this TV · checked just now · " + detail,
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     } else if (verdict === "slow") {
       slow.push({ rank: 3, stream: { name: "⏳ " + label, title: "Slow to answer · try it · " + detail,
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     }
     // "dead": left out
+  }
+  // One RECOMMENDED link (the app draws the green box for it): checked working on this TV just now, English
+  // first, then HD, then the fastest to answer.
+  var best = null, bestScore = -1;
+  out.forEach(function (o) {
+    if (o.rank > 1) return;                                     // ✅ only
+    var text = (o.label + " " + o.detail).toLowerCase();
+    var english = /english|\busa?\b|\buk\b|espn|tsn|sky sports|bein sports\b(?!.*(español|arabic))/.test(text) &&
+      !/español|spanish|deportes|tudn|inglés|arabic|french|portugu/.test(text) ? 1 : 0;
+    var hd = /1080|fhd|\bhd\b/.test(text) ? 1 : 0;
+    var score = english * 1000 + hd * 100 + Math.max(0, 99 - Math.floor((o.ms || 9900) / 100));
+    if (score > bestScore) { bestScore = score; best = o; }
+  });
+  if (best) {
+    best.rank = -1;
+    best.stream.name = best.stream.name.replace(/^✅ /, "") + "  ✅ RECOMMENDED";
   }
   out = out.concat(slow);
   out.sort(function (a, b) { return a.rank - b.rank; });
