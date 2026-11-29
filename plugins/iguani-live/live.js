@@ -214,6 +214,12 @@ function specs(url, label, detail, status) {
   return [top, status, src ? "via " + src : ""].filter(Boolean).join("\n");
 }
 
+// A direct live stream (MPEG-TS) rather than an HLS playlist: e.g. ScoreZone's /live/<token>.
+function isDirect(u) {
+  var path = String(u || "").split("?")[0].toLowerCase();
+  return !/\.m3u8$|\.m3u$|\.mpd$/.test(path) && (/\.ts$/.test(path) || /\/live\/[A-Za-z0-9_-]{16,}$/.test(path));
+}
+
 function headersFor(page, ua) {
   var h = { "User-Agent": ua || UA };
   if (page) { h.Referer = page; h.Origin = originOf(page); }
@@ -240,6 +246,17 @@ async function getStreams(id, mediaType) {
     var l = links[i];
     var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
     var detail = String(l.detail || "").split("\n").pop();
+    if (isDirect(l.url)) {
+      // A plain live video stream (not a playlist), made by the source a moment ago and valid ~15 s, so it is
+      // listed as is: opening it here would download video forever. The player's auto-backup covers a dead one.
+      if (seenUrl[l.url] || working[label]) continue;
+      seenUrl[l.url] = 1;
+      working[label] = 1;
+      out.push({ rank: 1, ms: 400, label: label, detail: detail, stream: { name: "✅ " + label,
+        title: specs(l.url, label, detail, "Live stream · fresh link"), url: l.url, quality: "Live",
+        headers: headersFor(l.page, l.ua) } });
+      continue;
+    }
     if (l.checked === "good" || l.checked === "short") {
       // The addon saw it playing a few minutes ago — but sources die fast ("channel recovering"), so it is
       // checked again here, on this TV, before it is listed. Dead ones are left out.
