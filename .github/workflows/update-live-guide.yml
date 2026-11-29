@@ -32,10 +32,13 @@ jobs:
       - name: Download today's US schedule (epg.pw)
         run: curl -sSL --retry 3 -m 600 -o /tmp/epg.xml.gz https://epg.pw/xmltv/epg_US.xml.gz || true
       - name: Sources (nuviosports, iptv-org, Pluto) — keeps the previous ones for any provider that fails
+        timeout-minutes: 8
         run: python live/build_channels.py /tmp/epg.xml.gz
       - name: Health check (every source of every channel)
+        timeout-minutes: 20
         run: python live/health.py
       - name: Build guide (schedule, pictures, status, reliability order) — exits 2 if invalid
+        timeout-minutes: 10
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python live/build_guide.py /tmp/epg.xml.gz live/guide.json
