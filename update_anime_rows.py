@@ -12,14 +12,15 @@ import os
 import urllib.parse
 import json
 import re
+import urllib.error
 import urllib.request
 
 ANILIST = "https://graphql.anilist.co"
 SEASONS = ["WINTER", "SPRING", "SUMMER", "FALL"]
 PER_ROW = 50
 
-QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus, $format: MediaFormat, $statusNot: MediaStatus, $genre: String) {
-  Page(page: 1, perPage: %d) {
+QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus, $format: MediaFormat, $statusNot: MediaStatus, $genre: String, $page: Int) {
+  Page(page: $page, perPage: %d) {
     media(type: ANIME, isAdult: false, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, format: $format, status_not: $statusNot, genre: $genre) {
       id title { english romaji } coverImage { extraLarge large } bannerImage description(asHtml: false)
       season seasonYear format episodes genres averageScore
@@ -29,14 +30,39 @@ QUERY = """query ($sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $s
 }""" % PER_ROW
 
 
-def anilist(variables):
+def ani_open(req, tries=6):
+    """urlopen for AniList that waits and retries when told to slow down (HTTP 429)."""
+    import time
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(req, timeout=60)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == tries - 1:
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or 30) + 1)
+
+
+def anilist(variables, pages=1):
+    """AniList results, `pages` pages of 50 (more pages = deeper rows that load as you scroll)."""
+    import time
+    out = []
+    for p in range(1, pages + 1):
+        got = _anilist_page({**variables, "page": p})
+        out += got
+        if len(got) < PER_ROW:
+            break
+        time.sleep(1.0)   # AniList allows ~90 requests a minute
+    return out
+
+
+def _anilist_page(variables):
     req = urllib.request.Request(
         ANILIST,
         data=json.dumps({"query": QUERY, "variables": variables}).encode(),
         headers={"Content-Type": "application/json", "Accept": "application/json",
                  "User-Agent": "AnimeSeasons/1.0 (Nuvio collection)"},
     )
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with ani_open(req) as r:
         return json.load(r)["data"]["Page"]["media"]
 
 
@@ -85,7 +111,7 @@ def full_show_id(m):
         req = urllib.request.Request(ANILIST, data=json.dumps({"query": PREQUEL_Q, "variables": {"id": prev}}).encode(),
                                      headers={"Content-Type": "application/json", "Accept": "application/json",
                                               "User-Agent": "AnimeSeasons/1.0 (Nuvio collection)"})
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with ani_open(req) as r:
             edges = (json.load(r)["data"]["Media"]["relations"] or {}).get("edges") or []
     return None
 
@@ -169,18 +195,18 @@ def main():
     nxt = ("WINTER", cur[1] + 1) if i == 3 else (SEASONS[i + 1], cur[1])
     rows = [
         {"id": "anime-trending", "name": "Currently Trending Anime",
-         "metas": anilist({"sort": ["TRENDING_DESC", "POPULARITY_DESC"]})},
+         "metas": anilist({"sort": ["TRENDING_DESC", "POPULARITY_DESC"]}, pages=2)},
         {"id": "anime-season", "name": f"Current Season · {cur[0].title()} {cur[1]}",
-         "metas": anilist({"sort": ["POPULARITY_DESC"], "season": cur[0], "seasonYear": cur[1]})},
+         "metas": anilist({"sort": ["POPULARITY_DESC"], "season": cur[0], "seasonYear": cur[1]}, pages=3)},
         {"id": "anime-upcoming", "name": f"Upcoming Season · {nxt[0].title()} {nxt[1]}",
-         "metas": anilist({"sort": ["POPULARITY_DESC"], "season": nxt[0], "seasonYear": nxt[1]})},
+         "metas": anilist({"sort": ["POPULARITY_DESC"], "season": nxt[0], "seasonYear": nxt[1]}, pages=2)},
         # trending anime movies, released only (iGuani shows the first 10 as "Top 10 Trending Anime Movies")
         # Crunchyroll's genre pills: the most popular anime in each genre (English titles, full shows)
         *[{"id": f"anime-genre-{g.lower()}", "name": g,
-           "metas": anilist({"sort": ["POPULARITY_DESC"], "genre": g, "statusNot": "NOT_YET_RELEASED"})}
+           "metas": anilist({"sort": ["POPULARITY_DESC"], "genre": g, "statusNot": "NOT_YET_RELEASED"}, pages=6)}
           for g in ("Action", "Fantasy", "Romance", "Comedy")],
         {"id": "anime-movies", "name": "Trending Anime Movies",
-         "metas": anilist({"sort": ["TRENDING_DESC", "POPULARITY_DESC"], "format": "MOVIE", "statusNot": "NOT_YET_RELEASED"})},
+         "metas": anilist({"sort": ["TRENDING_DESC", "POPULARITY_DESC"], "format": "MOVIE", "statusNot": "NOT_YET_RELEASED"}, pages=2)},
     ]
     for r in rows:
         seen, metas = set(), []
