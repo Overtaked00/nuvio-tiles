@@ -29,6 +29,13 @@ CRED = re.compile(r"/live/[^/]+/[^/]+/\d+|get\.php\?|username=|password=|/[^/]{3
 
 def log(*a): print(*a, flush=True)
 
+# Logos the TV can show (made by live/logos.py: tv-logos PNGs, or copies in live/logos/) win over source logos,
+# which were often Wikipedia SVGs that the TV can't draw or that Wikipedia refuses ("429") to apps.
+try:
+    LOGOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos.json")))
+except Exception:
+    LOGOS = {}
+
 def get_json(url, headers=None, timeout=90):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(headers or {})}), timeout=timeout))
 
@@ -257,7 +264,7 @@ def main():
         eid = next((epg[e] for e in epg_names if e in epg), None) or old.get("epg")
         ns_ids = [s["id"] for s in sources if s["t"] == "ns"]
         out.append({"num": num, "name": name, "cat": cat, "id": ns_ids[0] if ns_ids else f"iguani-{num}",
-                    "ids": ns_ids, "sources": sources, "logo": logo or old.get("logo"), "epg": eid,
+                    "ids": ns_ids, "sources": sources, "logo": LOGOS.get(name) or logo or old.get("logo"), "epg": eid,
                     "pluto": next((s["name"] for s in sources if s["t"] == "pluto"), None)})
 
     # self-healing: never publish a much smaller lineup than last time
