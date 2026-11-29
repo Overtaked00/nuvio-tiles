@@ -140,7 +140,9 @@ def main():
         alive = [s for s in srcs if not (len((hs.get(src_key(s)) or {}).get("hist", [])) >= 6 and score(hs.get(src_key(s))) == 0)]
         # wrong language (every audio track tagged non-English) or caught playing a different channel: drop
         alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang")) and not (hs.get(src_key(s)) or {}).get("wrong")]
-        srcs = [{**s, "score": score(hs.get(src_key(s)))} for s in (alive or srcs[:1])]
+        srcs = [{**s, "score": score(hs.get(src_key(s))),
+                 **({"demoted": True} if src_key(s) in dem or (hs.get(src_key(s)) or {}).get("slate") else {})}
+                for s in (alive or srcs[:1])]
         h = hc.get(str(c["num"]), {})
         out.append({"num": c["num"], "name": c["name"], "cat": c["cat"], "logo": c.get("logo"), "id": c["id"], "ids": c["ids"],
                     "sources": srcs, "status": h.get("status", "ok"), "links": h.get("links"), "quality": h.get("quality"),
