@@ -177,7 +177,41 @@ async function check(url, page, deadline) {
   var r = await get(url, page ? { Referer: page, Origin: originOf(page) } : {}, ms);
   if (r.status === 0) return "slow";
   if (!r.ok) return "dead";
-  return /^\s*#EXTM3U/.test(r.text) ? "good" : "dead";
+  if (!/^\s*#EXTM3U/.test(r.text)) return "dead";
+  var hs = [], m, re = /RESOLUTION=\d+x(\d+)/g;
+  while ((m = re.exec(r.text))) hs.push(+m[1]);
+  LAST_HEIGHT[url] = hs.length ? Math.max.apply(null, hs) : 0;
+  return "good";
+}
+var LAST_HEIGHT = {};
+
+// Specs line like the movie cards: real quality from the playlist, language from the channel's name
+function quality(url, detail) {
+  var h = LAST_HEIGHT[url] || 0;
+  if (h >= 2000) return "4K";
+  if (h >= 1000) return "1080p";
+  if (h >= 700) return "720p";
+  if (h > 0) return "SD";
+  var d = /1080|fhd/i.test(detail) ? "1080p" : /720/.test(detail) ? "720p" : /\bhd\b/i.test(detail) ? "HD" : "";
+  return d;
+}
+function language(label, detail) {
+  var t = (label + " " + detail).toLowerCase();
+  if (/español|spanish|deportes|tudn|univision|telemundo|\bes\b|inglés/.test(t) && !/· english/.test(t)) return "Spanish";
+  if (/french|français|\bfr\b|rmc|canal\+/.test(t)) return "French";
+  if (/arabic|\bar\b|bein.*ar/.test(t)) return "Arabic";
+  if (/portugu|\bbr\b|\bpt\b/.test(t)) return "Portuguese";
+  if (/english|usa?\b|\buk\b|\bca\b|tsn|espn|fox sports|nba tv|sky sports|cbs|nbc|abc/.test(t)) return "English";
+  return "";
+}
+function sourceOf(detail) {
+  var m = /via ([^·\n]+)/.exec(detail || "");
+  return m ? m[1].trim() : "";
+}
+function specs(url, label, detail, status) {
+  var top = [quality(url, detail), language(label, detail)].filter(Boolean).join(" · ");
+  var src = sourceOf(detail);
+  return [top, status, src ? "via " + src : ""].filter(Boolean).join("\n");
 }
 
 function headersFor(page, ua) {
@@ -217,14 +251,14 @@ async function getStreams(id, mediaType) {
       var msA = Date.now() - tA;
       if (again === "dead") continue;
       if (again === "slow") {
-        slow.push({ rank: 3, stream: { name: "⏳ " + label, title: "Slow to answer · try it · " + detail,
+        slow.push({ rank: 3, stream: { name: "⏳ " + label, title: specs(l.url || url, label, detail, "Slow to answer · try it"),
           url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
         continue;
       }
       if (l.checked === "good") working[label] = 1;
       out.push({ rank: l.checked === "good" ? 0 : 2, ms: msA, label: label, detail: detail, stream: {
         name: (l.checked === "good" ? "✅ " : "🟡 ") + label,
-        title: (l.checked === "good" ? "Works on this TV · checked just now" : "Works, may stutter") + " · " + detail,
+        title: specs(l.url, label, detail, l.checked === "good" ? "Works on this TV · checked just now" : "Works, may stutter"),
         url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
       continue;
     }
@@ -246,10 +280,10 @@ async function getStreams(id, mediaType) {
     if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
     if (verdict === "good") {
       working[label] = 1;
-      out.push({ rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: "Works on this TV · checked just now · " + detail,
+      out.push({ rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: specs(url, label, detail, "Works on this TV · checked just now"),
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     } else if (verdict === "slow") {
-      slow.push({ rank: 3, stream: { name: "⏳ " + label, title: "Slow to answer · try it · " + detail,
+      slow.push({ rank: 3, stream: { name: "⏳ " + label, title: specs(l.url || url, label, detail, "Slow to answer · try it"),
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     }
     // "dead": left out
@@ -259,10 +293,9 @@ async function getStreams(id, mediaType) {
   var best = null, bestScore = -1;
   out.forEach(function (o) {
     if (o.rank > 1) return;                                     // ✅ only
-    var text = (o.label + " " + o.detail).toLowerCase();
-    var english = /english|\busa?\b|\buk\b|espn|tsn|sky sports|bein sports\b(?!.*(español|arabic))/.test(text) &&
-      !/español|spanish|deportes|tudn|inglés|arabic|french|portugu/.test(text) ? 1 : 0;
-    var hd = /1080|fhd|\bhd\b/.test(text) ? 1 : 0;
+    var q = quality(o.stream.url, o.detail);
+    var english = language(o.label, o.detail) === "English" ? 1 : 0;
+    var hd = q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0;
     var score = english * 1000 + hd * 100 + Math.max(0, 99 - Math.floor((o.ms || 9900) / 100));
     if (score > bestScore) { bestScore = score; best = o; }
   });
