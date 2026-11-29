@@ -1,0 +1,248 @@
+// iGuani Live — on-TV link maker for live sports and TV channels (Nuvio plugin, runs in the app's QuickJS).
+//
+// Why it runs on the TV: most live-sport sites (Flussonic servers behind la18hd, streamtp, streamxhd, ...) sign each
+// link with the IP address of whoever opened their player page. A link made anywhere else is refused (403). So the TV
+// opens the player page itself, takes the fresh link, checks it really plays, and only then lists it.
+//
+// Flow: getStreams("sports:<game>" | "sports:ch:<channel>")
+//   1. ask the iGuani Sports addon (Cloudflare Worker) for the game's links and the player page each came from
+//   2. links the addon has already seen working are listed as they are (✅)
+//   3. every other link: open its player page here, find the playlist address, check it, list it (✅) or drop it
+// Requests run one at a time in this runtime, so the whole run has a time budget and each request a short limit.
+//
+// Recipes for la18hd / streamtp / streamxhd come from the open-source Kino plugin "futbol-libre"
+// (github.com/xuper-plugin/kino-plugin-futbol-libre); the packer unpacker is the usual Dean Edwards one.
+
+var WORKER = "https://nuvio-sports.nuvio-cw.workers.dev";
+var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36";
+var BUDGET_MS = 25000;      // the stream screen waits up to 45 s for plugins; links should show well before that
+var PAGE_MS = 5000;         // one player page
+var CHECK_MS = 4500;        // one playlist check (a dead channel's server can hold ~10 s before saying 404)
+var MAX_RESOLVE = 10;       // pages opened per run at most
+var MAX_SLOW = 2;           // checks that time out cost the most; after two, untested links are skipped
+// Player sites whose page this plugin knows how to read (fresh, own-IP links): opened first.
+var KNOWN = /(^|\.)(la18hd\.su|streamtp[a-z0-9.-]*|streamx[a-z0-9.-]*|streamxhd[a-z0-9.-]*|tvf90\.com)$/i;
+
+// Cheapest and most likely first: already-checked links (free), then known player sites, other pages, plain
+// links, and relay copies last (a relay is a second road to a channel that usually has a direct one).
+function order(l) {
+  if (l.checked === "good" || l.checked === "short") return 0;
+  if (/relay\s*$/.test(l.detail || "")) return 4;
+  if (l.page && KNOWN.test(hostOf(l.page))) return 1;
+  return l.page ? 2 : 3;
+}
+
+function originOf(u) {
+  var m = /^(https?:\/\/[^/?#]+)/i.exec(u || "");
+  return m ? m[1] : "";
+}
+function hostOf(u) {
+  var m = /^https?:\/\/([^/:?#]+)/i.exec(u || "");
+  return m ? m[1].toLowerCase() : "";
+}
+function unslash(s) {
+  return String(s).replace(/\\\//g, "/").replace(/\\u0026/g, "&").replace(/&amp;/g, "&");
+}
+function abs(u, base) {
+  if (/^https?:\/\//i.test(u)) return u;
+  if (/^\/\//.test(u)) return "https:" + u;
+  var o = originOf(base);
+  if (u.charAt(0) === "/") return o + u;
+  return base.replace(/[^/]*$/, "") + u;
+}
+
+async function get(url, headers, ms) {
+  var h = { "User-Agent": UA };
+  for (var k in headers || {}) if (headers[k]) h[k] = headers[k];
+  try {
+    var r = await fetch(url, { headers: h, timeout: ms });
+    var text = await r.text();
+    return { ok: !!r.ok, status: r.status, url: r.url || url, text: text || "" };
+  } catch (e) {
+    return { ok: false, status: 0, url: url, text: "" };
+  }
+}
+
+// ---------- finding the playlist address in a player page ----------
+
+var CDNPEER_SRC = /cdnpeer\.clappr\([^,]+,\s*\{[^}]*?"src"\s*:\s*"([^"]+)"/;
+var PLAYBACK = /playbackURL\s*=\s*"([^"]+)"/;
+var LA18_SRC = /"src"\s*:\s*"(https?:[^"]+)"/;
+var SOURCE_KEYS = /(?:source|src|file|hls|url|stream)\s*[:=]\s*["'](https?:[^"']+?\.m3u8[^"']*)["']/i;
+var ANY_M3U8 = /(https?:\\?\/\\?\/[^"'\s<>()]+?\.m3u8[^"'\s<>()]*)/i;
+
+// streamxhd: the address is split into [index, base64] pairs; each decodes to a number minus a key k = f() + g().
+function streamxhdPuzzle(html) {
+  var arr = /var playbackURL="",(\w+)=\[\][^;]*;\s*\1=(\[\[[\s\S]*?\]\]);/.exec(html);
+  var keyFns = /var k=(\w+)\(\)\+(\w+)\(\);/.exec(html);
+  if (!arr || !keyFns) return "";
+  function fn(name) {
+    var f = new RegExp("function " + name + "\\(\\)\\{return (\\d+);\\}").exec(html);
+    return f ? parseInt(f[1], 10) : NaN;
+  }
+  var k = fn(keyFns[1]) + fn(keyFns[2]);
+  var pairs = [], re = /\[(\d+),"([A-Za-z0-9+/=]+)"\]/g, m;
+  while ((m = re.exec(arr[2]))) pairs.push([parseInt(m[1], 10), m[2]]);
+  if (!pairs.length || !isFinite(k)) return "";
+  pairs.sort(function (a, b) { return a[0] - b[0]; });
+  var out = "";
+  for (var i = 0; i < pairs.length; i++) {
+    try { out += String.fromCharCode(parseInt(atob(pairs[i][1]).replace(/\D/g, ""), 10) - k); } catch (e) { return ""; }
+  }
+  return /^https?:\/\//.test(out) ? out : "";
+}
+
+// Dean Edwards packer: eval(function(p,a,c,k,e,d){...}('payload',base,count,'w1|w2|...'.split('|'),0,{}))
+function unpackAll(html) {
+  var out = [], re = /eval\(function\(p,a,c,k,e,(?:d|r)\)\{[\s\S]*?\}\('([\s\S]*?)',\s*(\d+),\s*(\d+),\s*'([\s\S]*?)'\.split\('\|'\)/g, m;
+  while ((m = re.exec(html))) {
+    try {
+      var p = m[1].replace(/\\'/g, "'"), a = parseInt(m[2], 10), c = parseInt(m[3], 10), k = m[4].split("|");
+      var enc = function (n) {
+        return (n < a ? "" : enc(Math.floor(n / a))) + ((n = n % a) > 35 ? String.fromCharCode(n + 29) : n.toString(36));
+      };
+      var dict = {};
+      while (c--) dict[enc(c)] = k[c] || enc(c);
+      out.push(p.replace(/\b\w+\b/g, function (w) { return dict[w] !== undefined ? dict[w] : w; }));
+    } catch (e) { /* skip a broken block */ }
+  }
+  return out;
+}
+
+// atob("aHR0cHM6Ly...") strings that decode to a playlist address
+function base64Links(html) {
+  var out = [], re = /["']([A-Za-z0-9+/]{40,}={0,2})["']/g, m, n = 0;
+  while ((m = re.exec(html)) && n < 40) {
+    n++;
+    try {
+      var d = atob(m[1]);
+      if (/^https?:\/\/.+m3u8/i.test(d)) out.push(d);
+    } catch (e) { /* not base64 */ }
+  }
+  return out;
+}
+
+function addressIn(html, base) {
+  var m;
+  if ((m = CDNPEER_SRC.exec(html)) || (m = PLAYBACK.exec(html))) {
+    var pb = unslash(m[1]);
+    if (/^https?:/.test(pb)) return pb;
+  }
+  var sx = streamxhdPuzzle(html);
+  if (sx) return sx;
+  if ((m = LA18_SRC.exec(html)) && /m3u8|mono|index|playlist/i.test(m[1])) return unslash(m[1]);
+  if ((m = SOURCE_KEYS.exec(html))) return unslash(m[1]);
+  var unpacked = unpackAll(html);
+  for (var i = 0; i < unpacked.length; i++) {
+    var u = addressIn(unpacked[i], base);
+    if (u) return u;
+  }
+  var b = base64Links(html);
+  if (b.length) return b[0];
+  if ((m = ANY_M3U8.exec(html))) return unslash(m[1]);
+  return "";
+}
+
+function iframesIn(html, base) {
+  var out = [], re = /<iframe[^>]+src\s*=\s*["']([^"']+)["']/gi, m;
+  while ((m = re.exec(html))) {
+    var u = abs(unslash(m[1]), base);
+    if (/^https?:/.test(u) && !/google|facebook|twitter|disqus|ads?\./i.test(u)) out.push(u);
+  }
+  return out;
+}
+
+// The player page -> a fresh playlist address (made for this TV's connection) and the page it came from.
+async function resolvePage(page, deadline) {
+  var referer = originOf(page) + "/";
+  var r = await get(page, { Referer: referer, "Sec-Fetch-Dest": "iframe" }, Math.min(PAGE_MS, deadline - Date.now()));
+  if (!r.ok || !r.text) return null;
+  var url = addressIn(r.text, r.url);
+  if (url) return { url: url, page: r.url };
+  var frames = iframesIn(r.text, r.url);
+  for (var i = 0; i < frames.length && i < 2; i++) {
+    if (Date.now() > deadline - 1500) break;
+    var r2 = await get(frames[i], { Referer: r.url, "Sec-Fetch-Dest": "iframe" }, Math.min(PAGE_MS, deadline - Date.now()));
+    if (!r2.ok) continue;
+    var u2 = addressIn(r2.text, r2.url);
+    if (u2) return { url: u2, page: r2.url };
+  }
+  return null;
+}
+
+// Is it a live playlist this TV can play? Fetch it the way the player will (same Referer / Origin).
+async function check(url, page, deadline) {
+  var ms = Math.min(CHECK_MS, deadline - Date.now());
+  if (ms < 800) return "slow";
+  var r = await get(url, page ? { Referer: page, Origin: originOf(page) } : {}, ms);
+  if (r.status === 0) return "slow";
+  if (!r.ok) return "dead";
+  return /^\s*#EXTM3U/.test(r.text) ? "good" : "dead";
+}
+
+function headersFor(page, ua) {
+  var h = { "User-Agent": ua || UA };
+  if (page) { h.Referer = page; h.Origin = originOf(page); }
+  return h;
+}
+
+async function getStreams(id, mediaType) {
+  if (!/^sports:/.test(String(id || ""))) return [];
+  var started = Date.now(), deadline = started + BUDGET_MS;
+  var data = null;
+  try {
+    var r = await fetch(WORKER + "/embeds/" + encodeURIComponent(id), { headers: { "User-Agent": UA }, timeout: 12000 });
+    data = await r.json();
+  } catch (e) { data = null; }
+  var links = ((data && data.links) || []).map(function (l, i) { l._i = i; return l; });
+  links.sort(function (a, b) { return order(a) - order(b) || a._i - b._i; });
+  var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
+
+  for (var i = 0; i < links.length; i++) {
+    var l = links[i];
+    var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
+    var detail = String(l.detail || "").split("\n").pop();
+    if (l.checked === "good" || l.checked === "short") {
+      // seen playing by the addon's own checks a few minutes ago: not tied to an IP, no need to open the page here
+      if (seenUrl[l.url] || working[label]) continue;   // one working link per channel is enough
+      seenUrl[l.url] = 1;
+      if (l.checked === "good") working[label] = 1;
+      out.push({ rank: l.checked === "good" ? 0 : 2, stream: {
+        name: (l.checked === "good" ? "✅ " : "🟡 ") + label,
+        title: (l.checked === "good" ? "Works" : "Works, may stutter") + " · " + detail,
+        url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
+      continue;
+    }
+    if (Date.now() > deadline - 2000) break;
+    if (working[label]) continue;                      // this channel already has a working link
+    if (slow.length >= MAX_SLOW && order(l) >= 3) continue;
+    var res = null;
+    if (l.page && !seenPage[l.page] && opened < MAX_RESOLVE) {
+      seenPage[l.page] = 1;
+      opened++;
+      res = await resolvePage(l.page, deadline);
+    }
+    // nothing better found on the page: try the link as given
+    var url = res ? res.url : l.url, page = res ? res.page : l.page;
+    var t0 = Date.now();
+    if (!url || seenUrl[url]) continue;
+    seenUrl[url] = 1;
+    var verdict = await check(url, page, deadline);
+    if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
+    if (verdict === "good") {
+      working[label] = 1;
+      out.push({ rank: 1, stream: { name: "✅ " + label, title: "Works on this TV · checked just now · " + detail,
+        url: url, quality: "Live", headers: headersFor(page, l.ua) } });
+    } else if (verdict === "slow") {
+      slow.push({ rank: 3, stream: { name: "⏳ " + label, title: "Slow to answer · try it · " + detail,
+        url: url, quality: "Live", headers: headersFor(page, l.ua) } });
+    }
+    // "dead": left out
+  }
+  out = out.concat(slow);
+  out.sort(function (a, b) { return a.rank - b.rank; });
+  console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
+  return out.map(function (o) { return o.stream; });
+}
+
+module.exports = { getStreams: getStreams };
