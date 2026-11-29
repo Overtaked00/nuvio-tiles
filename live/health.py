@@ -46,29 +46,79 @@ def pluto_url(pid):
         _pluto.update(jwt=b["sessionToken"], st=b["servers"]["stitcher"])
     return f"{_pluto['st']}/v2/stitch/hls/channel/{pid}/master.m3u8?jwt={_pluto['jwt']}&masterJWTPassthrough=true"
 
-def test_source(s):
+CDNLIVE = "https://cdnlivetv.tv"
+CDN_H = {"Referer": CDNLIVE + "/", "Origin": CDNLIVE}
+
+def cdnlive_url(name, code=""):
+    """cdnlivetv free player page -> its playlist URL (the page splits it into base64 chunks)."""
+    import base64
+    page = f"{CDNLIVE}/api/v1/channels/player/?" + urllib.parse.urlencode({"name": name, "code": code, "user": "cdnlivetv", "plan": "free"})
+    _, body, _ = fetch(page, CDN_H, n=400000, timeout=15)
+    h = body.decode("utf-8", "ignore")
+    dec = re.search(r"function (\w+)\(s\)\{[^}]*atob", h)
+    a = dec and re.search(r"var (\w+)=((?:" + dec.group(1) + r"\(\w+\)\+?)+);\s*var _p2pMode", h)
+    if not a:
+        return None
+    vs = dict(re.findall(r"var (\w+)='([A-Za-z0-9+/=_-]+)'", h))
+    b64 = lambda v: base64.b64decode(v.replace("-", "+").replace("_", "/") + "=" * (-len(v) % 4)).decode("utf-8", "ignore")
+    u = "".join(b64(vs.get(x, "")) for x in re.findall(dec.group(1) + r"\((\w+)\)", a.group(2)))
+    return u if ".m3u8" in u else None
+
+def src_key(s):
+    return ("iptv:" + s["url"]) if s["t"] == "iptv" else f"{s['t']}:{s['id']}"
+
+def playable(s):
+    """[(url, headers)] the TV would try for this source (ns/pluto/cdnlive resolved now)."""
     if s["t"] == "iptv":
         h = {}
         if s.get("ref"): h["Referer"] = s["ref"]
         if s.get("ua"): h["User-Agent"] = s["ua"]
-        return "iptv:" + s["url"], check_url(s["url"], h)
+        return [(s["url"], h)]
     if s["t"] == "pluto":
-        try:
-            return "pluto:" + s["id"], check_url(pluto_url(s["id"]))
-        except Exception:
-            return "pluto:" + s["id"], (False, TIMEOUT * 1000, 0)
-    # ns: ask the source for today's links, then test the first few
-    key = "ns:" + s["id"]
-    try:
-        d = json.load(urllib.request.urlopen(urllib.request.Request(f"{NS}/stream/tv/{s['id']}.json", headers={"User-Agent": UA}), timeout=30))
-    except Exception:
-        return key, (False, 30000, 0)
+        return [(pluto_url(s["id"]), {})]
+    if s["t"] == "cdnlive":
+        u = cdnlive_url(s["id"], s.get("code", ""))
+        return [(u, dict(CDN_H))] if u else []
+    d = json.load(urllib.request.urlopen(urllib.request.Request(f"{NS}/stream/tv/{s['id']}.json", headers={"User-Agent": UA}), timeout=30))
+    out = []
     for st in [x for x in d.get("streams", []) if x.get("url")][:3]:
         h = ((st.get("behaviorHints") or {}).get("proxyHeaders") or {}).get("request") or {}
-        ok = check_url(st["url"], {k: v for k, v in h.items() if k in ("Referer", "Origin", "User-Agent")})
+        out.append((st["url"], {k: v for k, v in h.items() if k in ("Referer", "Origin", "User-Agent")}))
+    return out
+
+def test_source(s, want_url=False):
+    key = src_key(s)
+    try:
+        cands = playable(s)
+    except Exception:
+        cands = []
+    for u, h in cands:
+        ok = check_url(u, h)
         if ok[0]:
-            return key, ok
-    return key, (False, TIMEOUT * 1000, 0)
+            return (key, ok, (u, h)) if want_url else (key, ok)
+    bad = (False, TIMEOUT * 1000, 0)
+    return (key, bad, None) if want_url else (key, bad)
+
+ENGLISHISH = {"eng", "en", "und", "?", "mul", "mis", "zxx", "org", "qaa"}
+def audio_langs(url, headers):
+    """Audio language tags of a stream (ffprobe), e.g. ['eng'] / ['spa'] / ['?'] (untagged); None if it can't tell."""
+    import shutil, subprocess
+    if not shutil.which("ffprobe"):
+        return None
+    hh = "".join(f"{k}: {v}\r\n" for k, v in headers.items() if k != "User-Agent")
+    cmd = ["ffprobe", "-v", "error", "-rw_timeout", "10000000", "-analyzeduration", "4000000", "-probesize", "3000000",
+           "-user_agent", headers.get("User-Agent", UA)] + (["-headers", hh] if hh else []) + \
+          ["-show_entries", "stream=codec_type:stream_tags=language", "-of", "json", url]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+        st = [x for x in json.loads(p.stdout or "{}").get("streams", []) if x.get("codec_type") == "audio"]
+        return sorted({((x.get("tags") or {}).get("language") or "?").lower() for x in st}) if st else None
+    except Exception:
+        return None
+
+def foreign(langs):
+    """True when every audio track is tagged with a non-English language."""
+    return bool(langs) and not any(l in ENGLISHISH for l in langs)
 
 def main():
     home = "--home" in sys.argv
@@ -80,11 +130,17 @@ def main():
         for s in c["sources"]:
             jobs[json.dumps(s, sort_keys=True)] = s
     now = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
-    results = {}
+    results, played = {}, {}
     with cf.ThreadPoolExecutor(12) as ex:
-        for key, (ok, ms, h) in ex.map(test_source, jobs.values()):
-            results[key] = (ok, ms, h)
+        for key, (ok, ms, h), pu in ex.map(lambda s: test_source(s, True), jobs.values()):
+            results[key] = (ok, ms, h); played[key] = pu
     srcs = prev.get("sources", {})
+    # audio language of direct links, probed once per link (kept in health.json), at most 150 new ones per run
+    todo = [k for k, pu in played.items() if pu and k.startswith("iptv:") and "lang" not in srcs.get(k, {})][:150]
+    with cf.ThreadPoolExecutor(6) as ex:
+        for k, lg in zip(todo, ex.map(lambda k: audio_langs(*played[k]), todo)):
+            if lg is not None:
+                srcs.setdefault(k, {"hist": []})["lang"] = lg
     for key, (ok, ms, h) in results.items():
         e = srcs.get(key, {"hist": []})
         e["hist"] = (e["hist"] + [1 if ok else 0])[-HIST:]
@@ -95,8 +151,9 @@ def main():
     srcs = {k: v for k, v in srcs.items() if k in keys}           # forget sources no longer in the lineup
     chan = {}
     for c in chans:
-        ks = [k for k in (("iptv:" + s["url"]) if s["t"] == "iptv" else (s["t"] + ":" + s["id"]) for s in c["sources"])]
-        working = [k for k in ks if results.get(k, (False,))[0]]
+        ks = [src_key(s) for s in c["sources"]]
+        working = [k for k in ks if results.get(k, (False,))[0] and not foreign(srcs.get(k, {}).get("lang"))
+                   and not srcs.get(k, {}).get("wrong") and not srcs.get(k, {}).get("slate")]
         hs = [srcs[k].get("h", 0) for k in working]
         hmax = max(hs) if hs else 0
         q = "1080p" if hmax >= 1000 else "720p" if hmax >= 700 else ("SD" if hmax else ("HD" if working else None))
@@ -111,7 +168,7 @@ def main():
                "off": sum(1 for x in chan.values() if x["status"] == "off"),
                "top60_up_pct": round(100 * up / max(1, len(top)), 1),
                "by_source": {t: f"{sum(1 for k,v in results.items() if k.startswith(t) and v[0])}/{sum(1 for k in results if k.startswith(t))}"
-                             for t in ("ns", "iptv", "pluto")}}
+                             for t in ("ns", "iptv", "pluto", "cdnlive")}}
     json.dump({"summary": summary, "channels": chan, "sources": srcs}, open(hp, "w"), separators=(",", ":"))
     print(json.dumps(summary))
     return summary

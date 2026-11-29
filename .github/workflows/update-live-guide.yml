@@ -25,10 +25,12 @@ jobs:
       - name: Restore last published state (health history, picture cache, last good guide)
         run: |
           git fetch -q origin live-data || true
-          for f in health.json title_images.json guide.json channels.json; do
+          for f in health.json title_images.json guide.json channels.json identity.json; do
             git show origin/live-data:$f > live/$f 2>/dev/null || rm -f live/$f
           done
           [ -s live/channels.json ] || git checkout -- live/channels.json
+      - name: Install ffmpeg (audio-language probe + identity frames)
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null || true
       - name: Download today's US schedule (epg.pw)
         run: curl -sSL --retry 3 -m 600 -o /tmp/epg.xml.gz https://epg.pw/xmltv/epg_US.xml.gz || true
       - name: Sources (nuviosports, iptv-org, Pluto) — keeps the previous ones for any provider that fails
@@ -37,6 +39,15 @@ jobs:
       - name: Health check (every source of every channel)
         timeout-minutes: 20
         run: python live/health.py
+      - name: Identity check every 6 h (does each top-60 link show its own channel?)
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( 10#$(date -u +%H) % 6 )) -eq 0 ]; then
+            python live/identity.py --top
+          else
+            echo "identity check runs at 00/06/12/18 UTC"
+          fi
       - name: Build guide (schedule, pictures, status, reliability order) — exits 2 if invalid
         timeout-minutes: 10
         env:
@@ -45,7 +56,7 @@ jobs:
       - name: Publish to the live-data branch
         run: |
           set -e
-          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && cd /tmp/pub
+          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && (cp live/identity.json /tmp/pub/ 2>/dev/null || true) && cd /tmp/pub
           git init -q -b live-data
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"

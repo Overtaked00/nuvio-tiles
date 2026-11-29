@@ -24,7 +24,7 @@ LINEUP = [
  (201,"ESPN","Sports",["ESPN"],["ESPN HD","ESPN"]),
  (202,"ESPN2","Sports",["ESPN 2","ESPN2"],["ESPN2 HD","ESPN2"]),
  (203,"ESPNU","Sports",["ESPN U","ESPNU"],["ESPNU HD","ESPNU"]),
- (204,"ESPN News","Sports",["ESPN News"],["ESPNEWS HD","ESPNEWS"]),
+ (204,"ESPN News","Sports",["ESPN News", "ESPNews", "ESPN News FHD"],["ESPNEWS HD","ESPNEWS"]),
  (205,"SEC Network","Sports",["ESPN SEC Network","SEC Network"],["SEC Network HD","SEC Network"]),
  (206,"ACC Network","Sports",["ACC Network"],["ACC Network HD","ACC Network"]),
  (207,"FS1","Sports",["FOX Sports 1"],["FS1 HD","FOX Sports 1 HD","Fox Sports 1"]),
@@ -50,7 +50,7 @@ LINEUP = [
  (311,"NBC","Entertainment",["NBC","Nbcny"],["WNBC-DT","NBC East"]),
  (312,"ABC","Entertainment",["ABC","ABC Ny"],["WABC-DT","ABC East"]),
  (313,"FOX","Entertainment",["FOX","Foxny"],["WNYW-DT","FOX East"]),
- (314,"The CW","Entertainment",["Cw","Cw Pix 11"],["WPIX-DT","The CW"]),
+ (314,"The CW","Entertainment",["Cw","Cw Pix 11", "CW"],["WPIX-DT","The CW"]),
  (315,"PBS","Entertainment",["PBS"],["PBS Stream","PBS HD","PBS"]),
  (316,"ION","Entertainment",["ION"],["ION Television HD","ION Television"]),
  (317,"MyNetworkTV","Entertainment",["MyNetworkTV"],["My Network","MyNetworkTV"]),
@@ -64,7 +64,7 @@ LINEUP = [
  (326,"Comedy Central","Entertainment",["Comedy Central"],["Comedy Central HD","Comedy Central"]),
  (327,"Syfy","Entertainment",["Syfy"],["Syfy HD","SYFY"]),
  (328,"Freeform","Entertainment",["Freeform"],["Freeform HD","Freeform"]),
- (329,"E!","Entertainment",["E! Entertainment Television"],["E! Entertainment Television HD","E! Entertainment HD","E! Entertainment Television"]),
+ (329,"E!","Entertainment",["E! Entertainment Television", "E! Entertainment Television"],["E! Entertainment Television HD","E! Entertainment HD","E! Entertainment Television"]),
  (330,"BET","Entertainment",["Bet","BET"],["BET HD","BET"]),
  (331,"VH1","Entertainment",["Vh 1","VH1"],["VH1 HD","VH1"]),
  (332,"MTV","Entertainment",["MTV"],["MTV - Music Television HD","MTV HD","MTV"]),
@@ -172,3 +172,7 @@ PLUTO = {
 TOP = [101,102,103,104,105,106,107,117,118,112, 201,202,203,205,207,209,211,214,215,216,
        302,304,307,362,310,311,312,313,314,320,321,322,324,326,327,329,330,333,334,401,
        402,403,404,405,406,407,408,410,501,502,601,602,604,606,701,707,710,713,801,802]
+
+# Sources seen playing the wrong channel at times (the identity check can only catch it while it happens):
+# always offered last for that channel.  {channel name: [source key, ...]}
+DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"]}   # 2026-11-29: showed CNN on the emulator

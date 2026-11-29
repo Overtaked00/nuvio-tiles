@@ -74,8 +74,8 @@ def score(h):
     hist = (h or {}).get("hist") or []
     return round(sum(hist) / len(hist), 2) if hist else 0.5
 
-def src_key(s):
-    return ("iptv:" + s["url"]) if s["t"] == "iptv" else f"{s['t']}:{s['id']}"
+from health import src_key, foreign
+from lineup import DEMOTE
 
 def validate(g, prev_count):
     assert isinstance(g.get("channels"), list) and len(g["channels"]) >= 80, "too few channels"
@@ -134,8 +134,12 @@ def main():
         for p in ps:
             if not p.get("img"): p["img"] = images.get(p["title"]) or c.get("logo")
         # reliability order; a source that failed its last 6+ checks in a row is dropped (kept if it is the only one)
-        srcs = sorted(c["sources"], key=lambda s: -score(hs.get(src_key(s))))
+        dem = set(DEMOTE.get(c["name"], []))
+        rank = lambda s: score(hs.get(src_key(s))) * (0.3 if (hs.get(src_key(s)) or {}).get("slate") else 1) - (2 if src_key(s) in dem else 0)
+        srcs = sorted(c["sources"], key=lambda s: -rank(s))
         alive = [s for s in srcs if not (len((hs.get(src_key(s)) or {}).get("hist", [])) >= 6 and score(hs.get(src_key(s))) == 0)]
+        # wrong language (every audio track tagged non-English) or caught playing a different channel: drop
+        alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang")) and not (hs.get(src_key(s)) or {}).get("wrong")]
         srcs = [{**s, "score": score(hs.get(src_key(s)))} for s in (alive or srcs[:1])]
         h = hc.get(str(c["num"]), {})
         out.append({"num": c["num"], "name": c["name"], "cat": c["cat"], "logo": c.get("logo"), "id": c["id"], "ids": c["ids"],

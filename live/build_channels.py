@@ -4,6 +4,9 @@ Sources (each optional — if one is down or changes shape, the previous run's s
   ns    nuviosports.xyz "24/7 Live TV" catalog (DaddyLive / ScoreZone / CDN feeds; links are fetched live by the Worker)
   iptv  iptv-org/iptv public API (community-maintained public stream links, re-checked by the health job)
   pluto Pluto TV free channels (the TV opens its own Pluto session)
+  iptv  (via usa-tv-next) yowmamasita/usa-tv-next: a daily-checked catalog of public US links (shared-login URLs excluded)
+  iptv  (via TVNow) tvnow.st public channel API: direct HLS links (sent with its Referer)
+  cdnlive cdnlivetv.tv free player pages, resolved on the TV (decode the page -> short-lived token playlist)
 Usage: python3 live/build_channels.py [epg.pw.xml.gz]
 """
 import gzip, io, json, os, re, sys, urllib.parse, urllib.request
@@ -17,6 +20,12 @@ NS = "https://nuviosports.xyz"
 IPTV = "https://iptv-org.github.io/api"
 UA = {"User-Agent": "Mozilla/5.0"}
 MAX_IPTV = 6
+MAX_UTN = 5
+UTN_TAR = "https://codeload.github.com/yowmamasita/usa-tv-next/tar.gz/refs/heads/main"
+TVNOW = "https://tvnow.st"
+CDNLIVE_API = "https://api.cdnlivetv.is/api/v1/channels/?user=cdnlivetv&plan=free"
+# links that carry someone's IPTV login (Xtream/Stalker style) are never used
+CRED = re.compile(r"/live/[^/]+/[^/]+/\d+|get\.php\?|username=|password=|/[^/]{3,}/[^/]{3,}/\d+(\.ts|\.m3u8)?$", re.I)
 
 def log(*a): print(*a, flush=True)
 
@@ -53,6 +62,52 @@ def pluto_channels():
     d = get_json("https://service-channels.clusters.pluto.tv/v2/guide/channels?channelIds=&offset=0&limit=1000&sort=number%3Aasc",
                  headers={"Authorization": "Bearer " + b["sessionToken"]})
     return {c["name"]: c for c in d.get("data", [])}
+
+def compact(n):
+    return re.sub(r"[^a-z0-9]", "", norm(n).replace("&", "and"))
+
+def utn_data():
+    """usa-tv-next as one tarball download: {compact name: [stream, ...]}"""
+    import tarfile
+    raw = urllib.request.urlopen(urllib.request.Request(UTN_TAR, headers=UA), timeout=120).read()
+    tf = tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz")
+    files = {m.name.split("/", 1)[1]: m for m in tf.getmembers() if m.isfile() and "/" in m.name}
+    cat = json.load(tf.extractfile(files["catalog/tv/all.json"]))["metas"]
+    out = {}
+    for m in cat:
+        f = files.get(f"stream/tv/{m['id']}.json")
+        if f:
+            st = [x for x in json.load(tf.extractfile(f)).get("streams", []) if x.get("url") and not CRED.search(x["url"])]
+            out.setdefault(compact(m["name"]), []).extend(st)
+    if len(out) < 100:
+        raise RuntimeError(f"usa-tv-next shrank to {len(out)} channels")
+    return out
+
+def tvnow_data():
+    ch = get_json(f"{TVNOW}/api/channels", timeout=30)["channels"]
+    if len(ch) < 50:
+        raise RuntimeError("TVNow list shrank")
+    out = {}
+    for c in ch:
+        if c.get("playback"):
+            for k in {compact(c["name"]), compact(c["slug"].replace("-and-", " and ").replace("-", " "))}:
+                out.setdefault(k, c)
+    return out
+
+def cdnlive_data():
+    d = get_json(CDNLIVE_API, timeout=30)
+    L = next(v for v in d.values() if isinstance(v, list)) if isinstance(d, dict) else d
+    out = {}
+    for c in L:
+        nm = c.get("name") or ""
+        if not re.search(r"\sUS$", nm):                      # US feeds only (names end in " US")
+            continue
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(c.get("url") or "").query)
+        base = re.sub(r"\b(UHD|FHD|HD|SD|4K)\b", "", nm[:-3], flags=re.I)
+        out.setdefault(compact(base), []).append({"t": "cdnlive", "id": (q.get("name") or [nm])[0], "code": (q.get("code") or [""])[0]})
+    if not out:
+        raise RuntimeError("cdnlivetv list has no US channels")
+    return out
 
 def logo_of(meta):
     u = meta.get("poster") or ""
@@ -95,6 +150,12 @@ def main():
         pl = pluto_channels()
     except Exception as e:
         pl = None; problems.append(f"pluto: {e}")
+    extra = {}
+    for nm, fn in (("utn", utn_data), ("tvnow", tvnow_data), ("cdnlive", cdnlive_data)):
+        try:
+            extra[nm] = fn()
+        except Exception as e:
+            extra[nm] = None; problems.append(f"{nm}: {e}")
 
     epg = {}
     if len(sys.argv) > 1 and sys.argv[1]:
@@ -158,6 +219,36 @@ def main():
             logo = next((logos[c] for c in iptv_ids if c in logos), None) or logo
         else:
             sources += old_src.get("iptv", [])
+        # extra free sources: usa-tv-next + TVNow (direct links) and cdnlivetv (resolved on the TV)
+        keys = [compact(a) for a in [name] + aliases]
+        have = {x.get("url") for x in sources}
+        hosts = {urllib.parse.urlparse(x["url"]).netloc for x in sources if x.get("url")}
+        via_old = lambda v: [x for x in old_src.get("iptv", []) if x.get("via") == v]
+        if extra["tvnow"] is not None:
+            tc = next((extra["tvnow"][k] for k in keys if k in extra["tvnow"]), None)
+            if tc and tc["playback"] not in have:
+                sources.append({"t": "iptv", "url": tc["playback"], "ref": TVNOW + "/", "via": "TVNow", "ch": tc["slug"]})
+        else:
+            sources += via_old("TVNow")
+        if extra["cdnlive"] is not None:
+            seen = set()
+            for k in keys:
+                for x in extra["cdnlive"].get(k, []):
+                    if x["id"] not in seen and len(seen) < 2:
+                        seen.add(x["id"]); sources.append(x)
+        else:
+            sources += old_src.get("cdnlive", [])
+        if extra["utn"] is not None:
+            n_utn = 0
+            for k in keys:
+                for x in extra["utn"].get(k, []):
+                    host = urllib.parse.urlparse(x["url"]).netloc
+                    if n_utn >= MAX_UTN or x["url"] in have or host in hosts:
+                        continue
+                    hosts.add(host); have.add(x["url"]); n_utn += 1
+                    sources.append({"t": "iptv", "url": x["url"], "q": x.get("name"), "via": "usa-tv-next"})
+        else:
+            sources += via_old("usa-tv-next")
         if not sources and old.get("sources"):
             sources = old["sources"]                    # vanished from its providers this run: keep, health decides
             problems.append(f"{name}: no source this run, kept previous")
@@ -175,8 +266,12 @@ def main():
         return problems
     json.dump({"channels": out}, open(pp, "w"), indent=0)
     srcs = sum(len(c["sources"]) for c in out)
-    log(f"{len(out)} channels, {srcs} sources ({sum(1 for c in out for s in c['sources'] if s['t']=='iptv')} iptv-org, "
-        f"{sum(1 for c in out for s in c['sources'] if s['t']=='pluto')} pluto), {sum(1 for c in out if c['epg'])} with epg.pw schedule")
+    kind = lambda s: s.get("via") or {"iptv": "iptv-org"}.get(s["t"], s["t"])
+    cnt = {}
+    for c in out:
+        for s in c["sources"]:
+            cnt[kind(s)] = cnt.get(kind(s), 0) + 1
+    log(f"{len(out)} channels, {srcs} sources {cnt}, {sum(1 for c in out if c['epg'])} with epg.pw schedule")
     for p in problems:
         log("!!", p)
     return problems

@@ -10,6 +10,7 @@ Everything here runs unattended. The app reads one file through the Worker:
 | `lineup.py` | this folder | The channel list: fixed number, name, category, source names/aliases, EPG names, extra iptv-org ids, Pluto names, `TOP` (the 60 watched for alerts). **Edit this to add a channel.** |
 | `build_channels.py` | hourly job | Matches every lineup channel to every source that carries it → `channels.json`. If a provider is down or changes shape, the previous run's sources for it are kept; a lineup that shrinks >20 % is not saved. |
 | `health.py` | hourly job (and by hand at home: `python3 live/health.py --home`) | Tests every source of every channel; keeps the last 12 results per source → `health.json` (per-source history/score/quality/latency, per-channel `status`/`links`/`quality`/`lastOk`, summary). |
+| `identity.py` | every 6 h in the job (00/06/12/18 UTC), or by hand: `python3 live/identity.py --top --sheet DIR` | Grabs one frame from every working top-60 link (ffmpeg) and fingerprints it. A link whose picture matches **another** channel's link but none of its own is marked `wrong` (dropped); a picture that appears on 3+ channels or twice from one host (a "connecting…" / off-air / promo card) is marked `slate` (demoted, not counted as working) after a second look 8 s later. The same upstream URL under two channels stays only with the more specific one (NBC vs NBC News NOW). `--sheet` writes a contact sheet (`index.html`) for a human look. |
 | `build_guide.py` | hourly job | Schedules (now → +14 h), show pictures (TMDB by title, cached in `title_images.json`; channel logo as fallback), status, and each channel's sources **sorted by reliability** (dead ones dropped). Validates the result; exits 2 (nothing published) if it looks broken. |
 | `.github/workflows/update-live-guide.yml` | GitHub Actions, hourly (`:05`) | Runs the three scripts, publishes `guide.json`, `health.json`, `title_images.json`, `channels.json` to the orphan branch **`live-data`** (overwritten each run), and opens/closes a `live-health` issue. |
 | Worker `nuvio-sports` (`~/ideas/nuvio-sports`) | Cloudflare | `/live/guide.json` = guide + live games as channels 901+. `/embeds/sports:ch:<id>` = a channel's links in reliability order for the TV plugin. Keeps the last good guide in memory for 6 h if GitHub is unreachable or the file is malformed. |
@@ -20,7 +21,14 @@ Everything here runs unattended. The app reads one file through the Worker:
 1. **nuviosports.xyz** "24/7 Live TV" catalog (DaddyLive / ScoreZone / CDN feeds). Links are fetched live by the Worker; ScoreZone links expire ~15 s after they are made, so the plugin gets fresh ones.
 2. **iptv-org/iptv** public API (`channels.json`, `streams.json`, `logos.json`). These are **third-party links maintained by a community; they churn**, which is why every one is re-checked hourly and dropped after 6 failed checks in a row. Its `Referer`/`User-Agent` are sent when given. "Geo-blocked" there means "only in its country" — the US, like this TV — so those are kept.
 3. **Pluto TV** (free, legal, ad-supported). The TV opens its own Pluto session, so local channels match its location.
-4. Schedules: **epg.pw** (US XMLTV, 130+ channels) and **Pluto's** guide for Pluto-only channels. Pictures: **TMDB**.
+4. **usa-tv-next** (github.com/yowmamasita/usa-tv-next, one tarball download per run): a daily-checked catalog of public US
+   stream links gathered from public playlists. Links that carry an IPTV login (Xtream/Stalker style) are never used.
+   Up to 5 per channel, one per host. Many are Latin-American re-broadcasts, so each one's **audio language is probed once**
+   (ffprobe) and links whose every audio track is tagged non-English are dropped.
+5. **TVNow** (tvnow.st `/api/channels`): direct HLS playlists by stable channel slug, sent with its Referer.
+6. **cdnlivetv** (cdnlivetv.tv free player, US feeds): the TV opens the player page itself and decodes the playlist address
+   (base64 chunks) — the token it gets is made for that TV. Health checks resolve the same way.
+7. Schedules: **epg.pw** (US XMLTV, 130+ channels) and **Pluto's** guide for Pluto-only channels. Pictures: **TMDB**.
 
 ## Status
 
@@ -38,6 +46,13 @@ in Overtaked00/nuvio-tiles (comments on it while it stays bad, closes it on reco
 Cloudflare free plan: no KV writes for Live TV (state lives in the `live-data` branch), 10 ms CPU per request (the guide is
 pre-built; the Worker only merges live games), ≤50 subrequests (at most 2 nuviosports fetches per channel request).
 GitHub Actions: public repo, ~10 min per hourly run. Requests are paced (12 parallel checks, 8 s timeout).
+
+## Checked and not used (Nov 2026)
+
+DaddyLive/DLHD direct (all 7 players failed from home: Turnstile, "forbidden", provider-cap, or PNG-wrapped segments the TV
+can't play), RoxieStreams (sports events only, no 24/7), thetvapp.to / tvpass.org (not reachable), lmao.love (a few
+public-domain channels), globetv.app / tv.garden / pflix / Famelack (front-ends over iptv-org, which we already use),
+CXTV (links to YouTube), shared IPTV logins (never).
 
 ## Add a source
 
