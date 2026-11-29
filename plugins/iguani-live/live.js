@@ -188,12 +188,16 @@ function headersFor(page, ua) {
 
 async function getStreams(id, mediaType) {
   if (!/^sports:/.test(String(id || ""))) return [];
-  var started = Date.now(), deadline = started + BUDGET_MS;
+  var started = Date.now();
+  var isChannel = /^sports:ch:/.test(id);
   var data = null;
   try {
-    var r = await fetch(WORKER + "/embeds/" + encodeURIComponent(id), { headers: { "User-Agent": UA }, timeout: 12000 });
+    // games are usually ready at once (saved every 5 min); channels come from a slower upstream source
+    var r = await fetch(WORKER + "/embeds/" + encodeURIComponent(id), { headers: { "User-Agent": UA }, timeout: isChannel ? 20000 : 12000 });
     data = await r.json();
   } catch (e) { data = null; }
+  // checking time starts once the list is here; the app waits 45 s for plugins in all
+  var deadline = Math.min(started + 40000, Date.now() + (isChannel ? 18000 : BUDGET_MS));
   var links = ((data && data.links) || []).map(function (l, i) { l._i = i; return l; });
   links.sort(function (a, b) { return order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
