@@ -195,7 +195,12 @@ function quality(url, detail) {
   var d = /1080|fhd/i.test(detail) ? "1080p" : /720/.test(detail) ? "720p" : /\bhd\b/i.test(detail) ? "HD" : "";
   return d;
 }
+var LANGS = { english: "English", spanish: "Spanish", "español": "Spanish", french: "French", dutch: "Dutch",
+  portuguese: "Portuguese", polish: "Polish", german: "German", italian: "Italian", arabic: "Arabic", turkish: "Turkish" };
 function language(label, detail) {
+  // the channel name's own tag wins ("ESPN · Dutch"), then clues in the name and source text
+  var tag = /·\s*([A-Za-zñ]+)\s*$/.exec(String(label || ""));
+  if (tag && LANGS[tag[1].toLowerCase()]) return LANGS[tag[1].toLowerCase()];
   var t = (label + " " + detail).toLowerCase();
   if (/español|spanish|deportes|tudn|univision|telemundo|\bes\b|inglés/.test(t) && !/· english/.test(t)) return "Spanish";
   if (/french|français|\bfr\b|rmc|canal\+/.test(t)) return "French";
