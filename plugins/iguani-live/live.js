@@ -188,6 +188,41 @@ async function check(url, page, deadline, ua) {
 }
 var LAST_HEIGHT = {};
 
+// Speed test on THIS TV's connection: download one recent video segment and compare how long it took with how
+// much video it holds. A link whose segment downloads in under ~40% of its play time keeps up comfortably; over
+// ~80% it will buffer. (STRMGATE answered fine but its server was too slow to play smoothly.)
+async function speed(url, page, ua, ms) {
+  var hh = page ? { Referer: page, Origin: originOf(page) } : {};
+  if (ua) hh["User-Agent"] = ua;
+  var t0 = Date.now(), until = t0 + ms;
+  var pl = await get(url, hh, Math.max(800, until - Date.now()));
+  if (!pl.ok) return null;
+  var text = pl.text, base = pl.url || url;
+  if (/#EXT-X-STREAM-INF/.test(text)) {                       // master playlist: take the best variant
+    var lines = text.split(/\r?\n/), best = null, bh = -1;
+    for (var i = 0; i < lines.length; i++) {
+      if (!/^#EXT-X-STREAM-INF/.test(lines[i])) continue;
+      var h = +((/RESOLUTION=\d+x(\d+)/.exec(lines[i]) || [0, 0])[1]);
+      var u = (lines[i + 1] || "").trim();
+      if (u && u.charAt(0) !== "#" && h >= bh) { bh = h; best = u; }
+    }
+    if (!best) return null;
+    base = abs(best, base);
+    pl = await get(base, hh, Math.max(800, until - Date.now()));
+    if (!pl.ok) return null;
+    text = pl.text; base = pl.url || base;
+  }
+  var segs = [], durs = [], m, re = /#EXTINF:([\d.]+)[^\n]*\n\s*([^#\s][^\n]*)/g;
+  while ((m = re.exec(text))) { durs.push(+m[1]); segs.push(m[2].trim()); }
+  if (!segs.length) return null;
+  var k = Math.max(0, segs.length - 2);                         // a recent one, not the very newest
+  var t1 = Date.now();
+  var seg = await get(abs(segs[k], base), hh, Math.max(800, until - Date.now()));
+  if (!seg.ok || !seg.text.length) return null;
+  var took = (Date.now() - t1) / 1000, dur = durs[k] || 6;
+  return took / dur;                                            // < 0.4 smooth · 0.4–0.8 ok · > 0.8 will buffer
+}
+
 // Specs line like the movie cards: real quality from the playlist, language from the channel's name
 function quality(url, detail) {
   var h = LAST_HEIGHT[url] || 0;
@@ -209,7 +244,7 @@ function language(label, detail) {
   if (/french|français|\bfr\b|rmc|canal\+/.test(t)) return "French";
   if (/arabic|\bar\b|bein.*ar/.test(t)) return "Arabic";
   if (/portugu|\bbr\b|\bpt\b/.test(t)) return "Portuguese";
-  if (/english|usa?\b|\buk\b|\bca\b|tsn|espn|fox sports|nba tv|sky sports|cbs|nbc|abc/.test(t)) return "English";
+  if (/english|usa?\b|\buk\b|\bca\b|tsn|espn|fox|nfl|nba tv|sky sports|cbs|nbc|abc|multi.?aud/.test(t)) return "English";   // US multi-audio feeds carry English
   return "";
 }
 function sourceOf(detail) {
@@ -392,23 +427,44 @@ async function getStreams(id, mediaType) {
     }
     // "dead": left out
   }
-  // One RECOMMENDED link (the app draws the green box for it): checked working on this TV just now, English
-  // first, then HD, then the fastest to answer.
+  // Speed-test the best few candidates at the same time (English first), on this TV's connection.
+  function hdOf(o) { var q = quality(o.stream.url, o.detail); return q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0; }
+  function enOf(o) { return language(o.label, o.detail) === "English" ? 1 : 0; }
+  var cands = out.filter(function (o) { return o.rank === 1; }).sort(function (a, b) {
+    return (enOf(b) - enOf(a)) || (hdOf(b) - hdOf(a));          // test the English HD ones first
+  }).slice(0, 6);
+  var left = Math.min(7000, Math.max(0, started + 45000 - Date.now()));
+  if (left > 1500) {
+    await Promise.all(cands.map(function (o) {
+      return speed(o.stream.url, o.stream.headers && o.stream.headers.Referer, o.stream.headers && o.stream.headers["User-Agent"], left)
+        .then(function (r) { o.ratio = r; }, function () { o.ratio = null; });
+    }));
+    cands.forEach(function (o) {
+      if (o.ratio == null) return;
+      var note = o.ratio < 0.4 ? "Smooth on this TV" : o.ratio < 0.8 ? "Should play OK" : "May buffer on this TV";
+      o.stream.title = o.stream.title.replace("Works on this TV · checked just now", note + " · checked just now");
+      if (o.ratio >= 0.8) o.stream.name = o.stream.name.replace(/^✅ /, "🟡 ");
+    });
+  }
+  // One RECOMMENDED link (the app draws the green box for it): English first, then the one that downloads
+  // fastest on this TV (smoothness beats resolution), then HD, then the fastest to answer.
   var best = null, bestScore = -1;
   out.forEach(function (o) {
     if (o.rank > 1) return;                                     // ✅ only
     var q = quality(o.stream.url, o.detail);
     var english = language(o.label, o.detail) === "English" ? 1 : 0;
     var hd = q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0;
-    var score = english * 1000 + hd * 100 + Math.max(0, 99 - Math.floor((o.ms || 9900) / 100));
+    var smooth = o.ratio == null ? 1 : o.ratio < 0.8 ? 2 : 0;        // keeps up = good; then quality decides
+    var score = english * 10000 + smooth * 1000 + hd * 100 + Math.max(0, 99 - Math.floor((o.ms || 9900) / 100));
     if (score > bestScore) { bestScore = score; best = o; }
   });
   if (best) {
     best.rank = -1;
-    best.stream.name = best.stream.name.replace(/^✅ /, "") + "  ✅ RECOMMENDED";
+    best.stream.name = best.stream.name.replace(/^[✅🟡] /, "") + "  ✅ RECOMMENDED";
   }
   out = out.concat(slow);
-  out.sort(function (a, b) { return a.rank - b.rank; });
+  out.forEach(function (o) { if (o.rank === 1 && o.ratio != null && o.ratio >= 0.8) o.rank = 2; });   // will-buffer links sink
+  out.sort(function (a, b) { return a.rank - b.rank || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
   console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
   return out.map(function (o) { return o.stream; });
 }
