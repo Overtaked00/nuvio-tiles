@@ -86,7 +86,7 @@ def badge(d, x, y, text, live):
     d.text((x + (68 if live else 28), y + 12), text, font=f, fill=(255, 255, 255) if live else (20, 20, 24))
 
 
-def make(key, label, sub, colors, logos, live, share):
+def make(key, label, sub, colors, logos, live, share, show_badge=True, out=None):
     img = background(*colors).convert("RGBA")
     d = ImageDraw.Draw(img, "RGBA")
     area_top, area_bottom = 140, H - 300  # logos sit above the label
@@ -119,11 +119,20 @@ def make(key, label, sub, colors, logos, live, share):
     d = ImageDraw.Draw(img, "RGBA")
     d.text((80, H - 264), label, font=ImageFont.truetype(BOLD, 108), fill=(255, 255, 255))
     d.text((84, H - 132), sub, font=ImageFont.truetype(BOLD, 52), fill=(225, 225, 232))
-    badge(d, 72, 60, "LIVE" if live else "CHANNELS", live)
-    img.convert("RGB").save(f"images/live_{key}_hd.jpg", quality=90)
+    if show_badge:
+        badge(d, 72, 60, "LIVE" if live else "CHANNELS", live)
+    img = img.convert("RGB")
+    if out:                                   # e.g. the no-LIVE-badge copy at the size Home uses (960x540)
+        img.resize((960, 540), Image.LANCZOS).save(out, quality=90)
+    else:
+        img.save(f"images/live_{key}_hd.jpg", quality=90)
 
 
 if __name__ == "__main__":
     for k, v in TILES.items():
         make(k, *v)
+        # same tile without the LIVE badge: the Home row shows it while that sport has no game on
+        # (nuvio-cw swaps live_<key>.jpg <-> live_<key>_off.jpg every 15 min)
+        if v[4]:
+            make(k, *v, show_badge=False, out=f"images/live_{k}_off.jpg")
         print("made", k)
