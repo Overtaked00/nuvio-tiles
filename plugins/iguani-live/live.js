@@ -64,6 +64,17 @@ async function get(url, headers, ms) {
   }
 }
 
+var CHANNELS = /\b(espn ?2|espnu|espn|abc|cbs sports|cbs|nbc sports|nbc|fox sports ?1|fs1|fox one|fox|tnt|tbs|truTV|nfl network|nba tv|nhl network|mlb network|sky sports[a-z ]*|bt sport|tnt sports|dazn|tsn ?\d?|sportsnet|rtl|bein[a-z ]*|movistar[a-z ]*|eurosport|supersport|willow|star sports|peacock|prime video)\b/i;
+function offChannel(label, nets) {
+  if (!nets.length) return false;                                   // network unknown: can't judge
+  var name = String(label || "").replace(/\s*\(backup\)$/, "");
+  var m = CHANNELS.exec(name);
+  if (!m) return false;                                             // a game feed, not a channel
+  var ch = m[1].toLowerCase().replace(/\s+/g, " ");
+  return !nets.some(function (n) { return n.indexOf(ch) >= 0 || ch.indexOf(n) >= 0 ||
+    (ch === "fs1" && /fox sports 1|fs1/.test(n)) || (/^fox sports/.test(ch) && n === "fs1"); });
+}
+
 // ---------- finding the playlist address in a player page ----------
 
 var CDNPEER_SRC = /cdnpeer\.clappr\([^,]+,\s*\{[^}]*?"src"\s*:\s*"([^"]+)"/;
@@ -338,6 +349,11 @@ async function getStreams(id, mediaType) {
   // checking time starts once the list is here; the app waits 45 s for plugins in all
   var deadline = Math.min(started + 40000, Date.now() + (isChannel ? 18000 : BUDGET_MS));
   var links = ((data && data.links) || []).map(function (l, i) { l._i = i; return l; });
+  // The game's TV networks (from the server's ESPN match, e.g. ["fox"]). A link that is a whole TV CHANNEL
+  // ("STRMXHD · ESPN", "Sky Sports Main Event", "RTL HD") rather than a game feed only shows this game if the
+  // game is on that channel; otherwise it shows whatever that channel carries (49ers–Seahawks -> soccer).
+  var nets = (data && data.networks || []).map(function (n) { return String(n).toLowerCase(); });
+  links.forEach(function (l) { l._offChannel = offChannel(l.label, nets); });
   links.sort(function (a, b) { return order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
   CHECKS = {};
@@ -361,7 +377,7 @@ async function getStreams(id, mediaType) {
       var tP = Date.now(), vP = await check(pu, null, deadline);
       if (vP === "good") {
         working[label] = (working[label] || 0) + 1;
-        out.push({ rank: 1, ms: Date.now() - tP, label: label, detail: detail, stream: { name: "✅ " + label,
+        out.push({ off: l._offChannel, rank: 1, ms: Date.now() - tP, label: label, detail: detail, stream: { name: "✅ " + label,
           title: specs(pu, label, detail, "Works on this TV · free channel"), url: pu, quality: "Live",
           headers: { "User-Agent": UA } } });
       }
@@ -375,7 +391,7 @@ async function getStreams(id, mediaType) {
       var tC = Date.now(), vC = await check(cu, CDNLIVE + "/", deadline);
       if (vC === "good") {
         working[label] = (working[label] || 0) + 1;
-        out.push({ rank: 1, ms: Date.now() - tC, label: label, detail: detail, stream: { name: "✅ " + label,
+        out.push({ off: l._offChannel, rank: 1, ms: Date.now() - tC, label: label, detail: detail, stream: { name: "✅ " + label,
           title: specs(cu, label, detail, "Works on this TV · checked just now"), url: cu, quality: "Live",
           headers: headersFor(CDNLIVE + "/") } });
       }
@@ -387,7 +403,7 @@ async function getStreams(id, mediaType) {
       if (seenUrl[l.url] || (working[label] || 0) >= MAX_PER) continue;
       seenUrl[l.url] = 1;
       working[label] = (working[label] || 0) + 1;
-      out.push({ rank: 1, ms: 400, label: label, detail: detail, stream: { name: "✅ " + label,
+      out.push({ off: l._offChannel, rank: 1, ms: 400, label: label, detail: detail, stream: { name: "✅ " + label,
         title: specs(l.url, label, detail, "Live stream · fresh link"), url: l.url, quality: "Live",
         headers: headersFor(l.page, l.ua) } });
       continue;
@@ -408,7 +424,7 @@ async function getStreams(id, mediaType) {
         continue;
       }
       if (l.checked === "good") working[label] = (working[label] || 0) + 1;
-      out.push({ rank: l.checked === "good" ? 0 : 2, ms: msA, label: label, detail: detail, stream: {
+      out.push({ off: l._offChannel, rank: l.checked === "good" ? 0 : 2, ms: msA, label: label, detail: detail, stream: {
         name: (l.checked === "good" ? "✅ " : "🟡 ") + label,
         title: specs(l.url, label, detail, l.checked === "good" ? "Works on this TV · checked just now" : "Works, may stutter"),
         url: l.url, quality: "Live", headers: headersFor(l.page, l.ua) } });
@@ -434,7 +450,7 @@ async function getStreams(id, mediaType) {
     if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
     if (verdict === "good") {
       working[label] = (working[label] || 0) + 1;
-      out.push({ rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: specs(url, label, detail, "Works on this TV · checked just now"),
+      out.push({ off: l._offChannel, rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: specs(url, label, detail, "Works on this TV · checked just now"),
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     } else if (verdict === "slow") {
       slow.push({ rank: 3, stream: { name: "⏳ " + label, title: specs(l.url || url, label, detail, "Slow to answer · try it"),
@@ -465,7 +481,7 @@ async function getStreams(id, mediaType) {
   // fastest on this TV (smoothness beats resolution), then HD, then the fastest to answer.
   var best = null, bestScore = -1;
   out.forEach(function (o) {
-    if (o.rank > 1) return;                                     // ✅ only
+    if (o.rank > 1 || o.off) return;                            // ✅ only, and never a channel this game isn't on
     var q = quality(o.stream.url, o.detail);
     var english = language(o.label, o.detail) === "English" ? 1 : 0;
     var hd = q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0;
@@ -479,6 +495,7 @@ async function getStreams(id, mediaType) {
   }
   out = out.concat(slow);
   out.forEach(function (o) { if (o.rank === 1 && o.ratio != null && o.ratio >= 0.8) o.rank = 2; });   // will-buffer links sink
+  out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = o.stream.title.replace("Works on this TV", "Channel feed · may show another event"); } });
   out.sort(function (a, b) { return a.rank - b.rank || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
   console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
   return out.map(function (o) { return o.stream; });
