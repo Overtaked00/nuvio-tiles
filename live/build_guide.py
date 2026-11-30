@@ -12,6 +12,10 @@ from xml.etree import ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 EPG_URL = "https://epg.pw/xmltv/epg_US.xml.gz"
 PLUTO_EPG = "https://i.mjh.nz/PlutoTV/us.xml.gz"
+# Reference guide used only to check epg.pw's clock. On 2026-11-30 epg.pw's times were 8 h late (China time labelled
+# +0000), so every "now playing" was wrong. calibrate() measures the shift on a few big channels and undoes it.
+REF_EPG = "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz"
+REF_ANCHORS = {"ESPN": "ESPN.HD.us2", "ESPN2": "ESPN2.HD.us2", "TLC": "TLC.HD.(US).us2", "ESPN News": "ESPNEWS.HD.us2", "CNN": "CNN.HD.us2", "FOX News": "Fox.News.Channel.HD.us2", "Food Network": "Food.Network.HD.us2"}
 HOURS = 14
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "")
 GENERIC = re.compile(r"^(paid programming|news|local news|sign off|to be announced|tba|programming|off air|.*infomercial.*)$", re.I)
@@ -51,6 +55,41 @@ def read_programmes(fh, want_ids=None, want_names=None, lo=None, hi=None):
             el.clear()
         elif el.tag == "channel":
             el.clear()
+    return out
+
+def calibrate(byepg, chans, lo, hi):
+    """Hours to add to epg.pw times so they agree with the reference guide (0 if they already agree or can't tell)."""
+    import collections
+    want = {v: k for k, v in REF_ANCHORS.items()}
+    ref = read_programmes(open_gz(None, REF_EPG), want_ids=set(want), lo=lo, hi=hi)
+    diffs = collections.Counter()
+    for c in chans:
+        rid = REF_ANCHORS.get(c["name"])
+        if not rid or not c.get("epg"):
+            continue
+        rstarts = {}
+        for p in ref.get(rid, []):
+            rstarts.setdefault(p["title"], []).append(datetime.datetime.fromisoformat(p["start"].replace("Z", "+00:00")))
+        for p in byepg.get(c["epg"], []):
+            st = datetime.datetime.fromisoformat(p["start"].replace("Z", "+00:00"))
+            for r in rstarts.get(p["title"], []):
+                h = round((r - st).total_seconds() / 1800) / 2
+                if abs(h) <= 14: diffs[h] += 1
+    if not diffs:
+        print("   epg clock check: no anchor matches, leaving times as they are"); return 0
+    best, n = diffs.most_common(1)[0]
+    print(f"   epg clock check: shift {best:+} h ({n} matching shows; all: {dict(diffs.most_common(4))})")
+    return best if n >= 4 else 0
+
+def shift_progs(byepg, hours, lo, hi):
+    if not hours:
+        return {k: [p for p in v if p["end"] > iso(lo) and p["start"] < iso(hi)] for k, v in byepg.items()}
+    d = datetime.timedelta(hours=hours)
+    mv = lambda t: iso(datetime.datetime.fromisoformat(t.replace("Z", "+00:00")) + d)
+    out = {}
+    for k, v in byepg.items():
+        ps = [{**p, "start": mv(p["start"]), "end": mv(p["end"])} for p in v]
+        out[k] = [p for p in ps if p["end"] > iso(lo) and p["start"] < iso(hi)]
     return out
 
 def tmdb_image(title):
@@ -102,7 +141,13 @@ def main():
     lo, hi = now - datetime.timedelta(hours=1), now + datetime.timedelta(hours=HOURS)
     progs = {}
     try:
-        byepg = read_programmes(open_gz(src, EPG_URL), want_ids={c["epg"] for c in chans if c.get("epg")}, lo=lo, hi=hi)
+        wide = datetime.timedelta(hours=15)
+        byepg = read_programmes(open_gz(src, EPG_URL), want_ids={c["epg"] for c in chans if c.get("epg")}, lo=lo - wide, hi=hi + wide)
+        try:
+            shift = calibrate(byepg, chans, lo - wide, hi + wide)
+        except Exception as e:
+            print("!! epg clock check failed:", e); shift = 0
+        byepg = shift_progs(byepg, shift, lo, hi)
         for c in chans:
             if c.get("epg"): progs[c["num"]] = byepg.get(c["epg"], [])
     except Exception as e:
