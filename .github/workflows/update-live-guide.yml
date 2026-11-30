@@ -31,13 +31,20 @@ jobs:
           [ -s live/channels.json ] || git checkout -- live/channels.json
       - name: Install ffmpeg (audio-language probe + identity frames)
         run: sudo apt-get install -y -qq ffmpeg >/dev/null || true
+      - name: Speech model cache (spoken-language check)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-tiny-v1
+      - name: Install faster-whisper (spoken-language check of untagged links)
+        run: pip install -q faster-whisper numpy || true
       - name: Download today's US schedule (epg.pw)
         run: curl -sSL --retry 3 -m 600 -o /tmp/epg.xml.gz https://epg.pw/xmltv/epg_US.xml.gz || true
       - name: Sources (nuviosports, iptv-org, Pluto) — keeps the previous ones for any provider that fails
         timeout-minutes: 8
         run: python live/build_channels.py /tmp/epg.xml.gz
       - name: Health check (every source of every channel)
-        timeout-minutes: 20
+        timeout-minutes: 25
         run: python live/health.py
       - name: Identity check every 6 h (does each top-60 link show its own channel?)
         timeout-minutes: 15

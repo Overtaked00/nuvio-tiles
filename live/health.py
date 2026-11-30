@@ -131,9 +131,48 @@ def audio_langs(url, headers):
     except Exception:
         return None
 
-def foreign(langs):
-    """True when every audio track is tagged with a non-English language."""
-    return bool(langs) and not any(l in ENGLISHISH for l in langs)
+def foreign(langs, spoken=None):
+    """True when every audio track is tagged with a non-English language, or the tags say nothing useful
+    (untagged/und) and listening to it found another language (see spoken_lang)."""
+    if langs and not any(l in ENGLISHISH for l in langs):
+        return True
+    if spoken and spoken.get("lang") != "en" and spoken.get("p", 0) >= 0.8 and not any(l in ("eng", "en") for l in (langs or [])):
+        return True
+    return False
+
+_WHISPER = None
+def spoken_lang(url, headers):
+    """Listen to 20 s of a stream and name its spoken language (faster-whisper "tiny", language detection only).
+    Catches dubbed feeds whose audio is untagged: e.g. a Nat Geo link playing a Spanish or Polish voice-over.
+    Returns {"lang": "es", "p": 0.97, "at": iso} or None (no ffmpeg/whisper, dead link, silence)."""
+    global _WHISPER
+    import shutil, subprocess, tempfile, wave
+    if not shutil.which("ffmpeg"):
+        return None
+    try:
+        from faster_whisper import WhisperModel
+        import numpy as np
+    except Exception:
+        return None
+    hh = "".join(f"{k}: {v}\r\n" for k, v in headers.items() if k != "User-Agent")
+    with tempfile.TemporaryDirectory() as d:
+        wav = os.path.join(d, "a.wav")
+        cmd = ["ffmpeg", "-v", "error", "-rw_timeout", "10000000", "-user_agent", headers.get("User-Agent", UA)] + \
+              (["-headers", hh] if hh else []) + ["-i", url, "-t", "20", "-vn", "-ac", "1", "-ar", "16000", wav]
+        try:
+            subprocess.run(cmd, capture_output=True, timeout=45)
+            w = wave.open(wav); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        except Exception:
+            return None
+    if len(a) < 16000 * 8 or float(np.abs(a).mean()) < 0.003:
+        return None
+    if _WHISPER is None:
+        _WHISPER = WhisperModel("tiny", device="cpu", compute_type="int8")
+    try:
+        lang, p, _ = _WHISPER.detect_language(a)
+    except Exception:
+        _, info = _WHISPER.transcribe(a, beam_size=1); lang, p = info.language, info.language_probability
+    return {"lang": lang, "p": round(float(p), 2), "at": datetime.datetime.now(datetime.timezone.utc).isoformat()[:19] + "Z"}
 
 def main():
     home = "--home" in sys.argv
@@ -156,6 +195,16 @@ def main():
         for k, lg in zip(todo, ex.map(lambda k: audio_langs(*played[k]), todo)):
             if lg is not None:
                 srcs.setdefault(k, {"hist": []})["lang"] = lg
+    # spoken language of working links whose tags don't say English: 40 per run, re-checked after 3 days
+    cutoff = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=3)).isoformat()[:19] + "Z"
+    need = [k for k, pu in played.items() if pu and results.get(k, (False,))[0]
+            and not any(l in ("eng", "en") for l in (srcs.get(k, {}).get("lang") or []))
+            and (srcs.get(k, {}).get("spoken") or {}).get("at", "") < cutoff]
+    need.sort(key=lambda k: (srcs.get(k, {}).get("spoken") or {}).get("at", ""))
+    with cf.ThreadPoolExecutor(4) as ex:
+        for k, sp in zip(need[:40], ex.map(lambda k: spoken_lang(*played[k]), need[:40])):
+            if sp:
+                srcs.setdefault(k, {"hist": []})["spoken"] = sp
     for key, (ok, ms, h) in results.items():
         e = srcs.get(key, {"hist": []})
         e["hist"] = (e["hist"] + [1 if ok else 0])[-HIST:]
@@ -167,7 +216,7 @@ def main():
     chan = {}
     for c in chans:
         ks = [src_key(s) for s in c["sources"]]
-        working = [k for k in ks if results.get(k, (False,))[0] and not foreign(srcs.get(k, {}).get("lang"))
+        working = [k for k in ks if results.get(k, (False,))[0] and not foreign(srcs.get(k, {}).get("lang"), srcs.get(k, {}).get("spoken"))
                    and not srcs.get(k, {}).get("wrong") and not srcs.get(k, {}).get("slate")]
         hs = [srcs[k].get("h", 0) for k in working]
         hmax = max(hs) if hs else 0
