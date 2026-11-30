@@ -122,8 +122,8 @@ def make(key, label, sub, colors, logos, live, share, show_badge=True, out=None)
     if show_badge:
         badge(d, 72, 60, "LIVE" if live else "CHANNELS", live)
     img = img.convert("RGB")
-    if out:                                   # e.g. the no-LIVE-badge copy at the size Home uses (960x540)
-        img.resize((960, 540), Image.LANCZOS).save(out, quality=90)
+    if out:                                   # e.g. the no-LIVE-badge copy (same size as the HD tile)
+        img.save(out, quality=90)
     else:
         img.save(f"images/live_{key}_hd.jpg", quality=90)
 
@@ -132,7 +132,7 @@ if __name__ == "__main__":
     for k, v in TILES.items():
         make(k, *v)
         # same tile without the LIVE badge: the Home row shows it while that sport has no game on
-        # (nuvio-cw swaps live_<key>.jpg <-> live_<key>_off.jpg every 15 min)
+        # (nuvio-cw swaps live_<key>_hd.jpg <-> live_<key>_hd_off.jpg every 15 min)
         if v[4]:
-            make(k, *v, show_badge=False, out=f"images/live_{k}_off.jpg")
+            make(k, *v, show_badge=False, out=f"images/live_{k}_hd_off.jpg")
         print("made", k)
