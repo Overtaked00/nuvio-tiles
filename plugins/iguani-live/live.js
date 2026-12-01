@@ -501,6 +501,10 @@ async function getStreams(id, mediaType) {
   out = out.concat(slow);
   out.forEach(function (o) { if (o.rank === 1 && o.ratio != null && o.ratio >= 0.8) o.rank = 2; });   // will-buffer links sink
   out.forEach(function (o) { var lg = language(o.label, o.detail, o.stream.url); if (o.rank === 1 && lg && lg !== "English") o.rank = 2; });   // foreign commentary sinks
+  // Unknown-language links sink below working English ones too: on 2026-11-30 an unlabelled "SD SERVER" (LivXow) was a
+  // Chinese broadcast of Lakers-Rockets and the TV started it because it downloaded fastest.
+  var enOk = out.some(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === "English"; });
+  if (enOk) out.forEach(function (o) { if (o.rank === 1 && language(o.label, o.detail, o.stream.url) === "") o.rank = 2; });
   out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = o.stream.title.replace("Works on this TV", "Channel feed · may show another event"); } });
   out.sort(function (a, b) { return a.rank - b.rank || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
   console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
