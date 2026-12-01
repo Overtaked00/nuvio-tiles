@@ -31,7 +31,7 @@ jobs:
           done
           [ -s live/channels.json ] || git checkout -- live/channels.json
       - name: Install ffmpeg (audio-language probe + identity frames)
-        run: sudo apt-get install -y -qq ffmpeg >/dev/null || true
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && ffprobe -version | head -1
       - name: Speech model cache (spoken-language check)
         uses: actions/cache@v4
         with:
