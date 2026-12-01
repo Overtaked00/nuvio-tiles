@@ -52,7 +52,7 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         run: python live/linklang.py 60
-      - name: Wrong-feed check (10 channels per run: do the links play the US show the guide lists?)
+      - name: "Wrong-feed check (10 channels per run - do the links play the US show the guide lists?)"
         timeout-minutes: 12
         continue-on-error: true
         run: python live/feedcheck.py 10
