@@ -186,6 +186,10 @@ TOP = [101,102,103,104,105,106,107,117,118,112, 201,202,203,205,207,209,211,214,
 
 # Sources seen playing the wrong channel at times (the identity check can only catch it while it happens):
 # always offered last for that channel.  {channel name: [source key, ...]}
+# Sources heard speaking another language (checked by ear, 2026-11-30): dropped outright, not just offered last,
+# so "Switch link" never lands on them. The hourly language check (linklang.py) finds new ones automatically.
+FOREIGN = {"CNBC", "Nat Geo"}   # for these channels, the DEMOTE entries below are foreign feeds -> removed
+
 DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: showed CNN on the emulator
           # 2026-11-30: only cdnlive "CNBC US" is the US feed (US drug ads, Shark Tank at night). The others are
           # CNBC Arabia (Arabic), CNBC Bazaar (Hindi), CNBC International/Europe (Squawk Box at 7 PM ET)

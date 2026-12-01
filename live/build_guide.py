@@ -114,7 +114,7 @@ def score(h):
     return round(sum(hist) / len(hist), 2) if hist else 0.5
 
 from health import src_key, foreign
-from lineup import DEMOTE
+from lineup import DEMOTE, FOREIGN
 
 def validate(g, prev_count):
     assert isinstance(g.get("channels"), list) and len(g["channels"]) >= 80, "too few channels"
@@ -191,6 +191,8 @@ def main():
         alive = [s for s in srcs if not (len((hs.get(src_key(s)) or {}).get("hist", [])) >= 6 and score(hs.get(src_key(s))) == 0)]
         # wrong language (every audio track tagged non-English) or caught playing a different channel: drop
         alive = [s for s in alive if not (s["t"] == "iptv" and lkey(s["url"]) in badset)]
+        if c["name"] in FOREIGN:
+            alive = [s for s in alive if src_key(s) not in dem] or alive
         alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken")) and not (hs.get(src_key(s)) or {}).get("wrong")]
         srcs = [{**s, "score": score(hs.get(src_key(s))),
                  **({"demoted": True} if src_key(s) in dem or (hs.get(src_key(s)) or {}).get("slate") else {})}
