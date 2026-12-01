@@ -202,6 +202,8 @@ DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: sho
           # the rest are Polish/Spanish/Bulgarian/Czech dubs of European Nat Geo
           "Nat Geo": ["ns:nuvio_sport_dlv_ch_328_national-geographic-ngc", "iptv:http://92.114.85.87:8006/play/a00a/index.m3u8",
                       "iptv:http://138.121.15.230:9002/NAT-GEO/index.m3u8", "iptv:http://213.91.179.28:8000/play/a0ct",
-                      "iptv:http://88.212.15.50/live/test_ngc/playlist.m3u8", "iptv:http://158.172.217.18:8000/play/a0nh/index.m3u8"],
+                      "iptv:http://88.212.15.50/live/test_ngc/playlist.m3u8", "iptv:http://158.172.217.18:8000/play/a0nh/index.m3u8",
+                      # English, but far too slow: a 6-s piece takes 6.6 s on the TV, 10.5 s on the Mac (2026-11-30)
+                      "iptv:http://212.5.144.156:8080/natgeo/index.m3u8"],
           # 2026-12-01: an Uzbek IPTV host (Russian-dubbed feeds); the US one is 23.237.104.106 USA_NAT_GEO_WILD
           "Nat Geo Wild": ["iptv:https://stream8.cinerama.uz/1042/tracks-v1a1/mono.m3u8", "iptv:https://stream8.cinerama.uz/1042/index.m3u8"]}
