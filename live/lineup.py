@@ -38,7 +38,7 @@ LINEUP = [
  (215,"Big Ten Network","Sports",["Big Ten Network","Big Ten Network (btn )"],["Big Ten Network HD","Big Ten Network"]),
  (216,"Golf Channel","Sports",["Golf Channel"],["Golf Channel HD","Golf Channel"]),
  (217,"Tennis Channel","Sports",["Tennis Channel"],["Tennis Channel HD","Tennis Channel"]),
- (218,"beIN Sports","Sports",["beIN Sports"],["beIN Sports USA HD","beIN SPORTS HD","beIN SPORTS"]),
+ (218,"beIN Sports","Sports",["beIN Sports","beIN Sports USA"],["beIN Sports USA HD","beIN SPORTS HD","beIN SPORTS"]),
  (219,"FanDuel Sports","Sports",["FanDuel TV","FanDuel"],["FanDuel TV","FanDuel"]),
  (220,"WWE Network","Sports",["WWE Network"],["WWE Network"]),
  # ---- Networks 300s (Detroit locals use their real numbers)
@@ -79,7 +79,7 @@ LINEUP = [
  (341,"OWN","Entertainment",["OWN"],["Oprah Winfrey Network HD","OWN HD","OWN"]),
  (342,"Oxygen","Entertainment",["Oxygen"],["Oxygen True Crime HD","Oxygen"]),
  (343,"Pop","Entertainment",["Pop"],["POP HD","Pop"]),
- (344,"Logo","Entertainment",["Logo"],["Logo HD","LOGO"]),
+ (344,"Logo","Entertainment",["Logo","Logo TV"],["Logo HD","LOGO"]),
  (345,"MeTV","Entertainment",["Metv","MeTV"],["Me TV Network","MeTV"]),
  (346,"Antenna TV","Entertainment",["Antenna TV"],["Antenna TV"]),
  (347,"Cozi TV","Entertainment",["Cozi TV"],["COZI TV","Cozi TV"]),
@@ -101,7 +101,7 @@ LINEUP = [
  (406,"Investigation Discovery","Reality",["Investigation Discovery (id )","Investigation Discovery"],["Investigation Discovery HD","Investigation Discovery"]),
  (407,"Animal Planet","Reality",["Animal Planet"],["Animal Planet HD","Animal Planet"]),
  (408,"Nat Geo","Reality",["National Geographic (ngc)"],["National Geographic HD","National Geographic"]),
- (409,"Nat Geo Wild","Reality",["Nat Geo Wild"],["National Geographic Wild HD","Nat Geo WILD HD","Nat Geo WILD"]),
+ (409,"Nat Geo Wild","Reality",["Nat Geo Wild","National Geographic Wild"],["National Geographic Wild HD","Nat Geo WILD HD","Nat Geo WILD"]),
  (410,"Travel Channel","Reality",["Travel Channel"],["The Travel Channel HD","Travel Channel HD","Travel Channel"]),
  (411,"WE tv","Reality",["Wetv","WE tv"],["WE tv HD","WE tv"]),
  (412,"Crime + Investigation","Reality",["Crime+ Investigation"],["Crime and Investigation Network HD","Crime & Investigation","Crime + Investigation"]),
@@ -160,12 +160,23 @@ IPTV_EXTRA = {
     "CBS News 24/7": ["CBSNews247.us"], "The CW": ["TheCW.us"], "E!": ["E.us"],
     "Investigation Discovery": ["InvestigationDiscovery.us"], "Food Network": ["FoodNetwork.us"],
     "Disney Junior": ["DisneyJunior.us"], "Univision": ["Univision.us"],
+    # AccuWeather's own free 24/7 stream (AccuWeather NOW on Plex/Roku/Vizio/Xumo): same live weather desk as the network
+    "AccuWeather": ["AccuWeatherNOW.us"],
 }
 # Pluto TV (free, legal) channels by their Pluto name; the TV opens its own Pluto session.
 PLUTO = {
     "CBS News 24/7": "CBS News 24/7", "NBC News NOW": "NBC News NOW", "ABC News Live": "ABC News Live",
     "LiveNOW from FOX": "LiveNOW from FOX", "FOX Weather": "FOX Weather", "CBS 62 Detroit": "CBS News Detroit",
     "FOX 2 Detroit": "FOX LOCAL Detroit",
+}
+# Pluto ids for channels Pluto only lists to viewers in their region (the hourly job runs outside Michigan, so its
+# Pluto list has no "FOX LOCAL Detroit"; the TV in Detroit does). Used when the name isn't in this run's list.
+PLUTO_IDS = {"FOX 2 Detroit": "667f3779ca746800086fdc44", "CBS 62 Detroit": "634f2610d5023700078f7dee"}
+# The stations' own free 24/7 streams (plain HLS from their websites, no login): {channel name: [(url, label), ...]}.
+# They carry the station's local news and simulcasts; during network shows some show a "please wait" card.
+OFFICIAL = {
+    "NBC 4 Detroit": [("https://pubads.g.doubleclick.net/ssai/event/-2ZiaXcPRBaDmq0dLLnpOQ/master.m3u8", "Local 4+ (clickondetroit.com)")],
+    "ABC 7 Detroit": [("https://content.uplynk.com/channel/9c9e4e410b5a471391c116166d8c010e.m3u8", "7 News Detroit (wxyz.com)")],
 }
 
 # The "top 60" watched for alerts (health job opens a GitHub issue if fewer than 70 % of these work).
@@ -187,4 +198,6 @@ DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: sho
           # the rest are Polish/Spanish/Bulgarian/Czech dubs of European Nat Geo
           "Nat Geo": ["ns:nuvio_sport_dlv_ch_328_national-geographic-ngc", "iptv:http://92.114.85.87:8006/play/a00a/index.m3u8",
                       "iptv:http://138.121.15.230:9002/NAT-GEO/index.m3u8", "iptv:http://213.91.179.28:8000/play/a0ct",
-                      "iptv:http://88.212.15.50/live/test_ngc/playlist.m3u8", "iptv:http://158.172.217.18:8000/play/a0nh/index.m3u8"]}
+                      "iptv:http://88.212.15.50/live/test_ngc/playlist.m3u8", "iptv:http://158.172.217.18:8000/play/a0nh/index.m3u8"],
+          # 2026-12-01: an Uzbek IPTV host (Russian-dubbed feeds); the US one is 23.237.104.106 USA_NAT_GEO_WILD
+          "Nat Geo Wild": ["iptv:https://stream8.cinerama.uz/1042/tracks-v1a1/mono.m3u8", "iptv:https://stream8.cinerama.uz/1042/index.m3u8"]}

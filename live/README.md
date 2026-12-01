@@ -28,7 +28,10 @@ Everything here runs unattended. The app reads one file through the Worker:
 5. **TVNow** (tvnow.st `/api/channels`): direct HLS playlists by stable channel slug, sent with its Referer.
 6. **cdnlivetv** (cdnlivetv.tv free player, US feeds): the TV opens the player page itself and decodes the playlist address
    (base64 chunks) — the token it gets is made for that TV. Health checks resolve the same way.
-7. Schedules: **epg.pw** (US XMLTV, 130+ channels) and **Pluto's** guide for Pluto-only channels. Pictures: **TMDB**.
+7. **Stations' own free streams** (`lineup.OFFICIAL`): plain HLS from the stations' websites, no login (WDIV Local 4+,
+   WXYZ 7 News Detroit). Regional Pluto channels that the job's (non-Michigan) Pluto list can't see are kept by id
+   (`lineup.PLUTO_IDS`, e.g. FOX LOCAL Detroit); the TV in Detroit opens them in its own session.
+8. Schedules: **epg.pw** (US XMLTV, 130+ channels) and **Pluto's** guide for Pluto-only channels. Pictures: **TMDB**.
 
 ## Status
 
@@ -53,6 +56,10 @@ DaddyLive/DLHD direct (all 7 players failed from home: Turnstile, "forbidden", p
 can't play), RoxieStreams (sports events only, no 24/7), thetvapp.to / tvpass.org (not reachable), lmao.love (a few
 public-domain channels), globetv.app / tv.garden / pflix / Famelack (front-ends over iptv-org, which we already use),
 CXTV (links to YouTube), shared IPTV logins (never).
+Dec 2026: i.mjh.nz no longer publishes playlists (EPG only); Samsung TV Plus / Plex / Roku carry FAST spin-offs
+("Oxygen True Crime Archives", "Grit Xtra", "Logo Pluto TV"...) but not the cable networks themselves, so they are not
+used as backups. C-SPAN's site streams need a TV-provider login; NewsNation's site blocks non-browsers; Cozi's site has
+no live stream. TVNow (tvnow.st) links all answered 502 "upstream_unavailable" on 2026-12-01.
 
 ## Add a source
 

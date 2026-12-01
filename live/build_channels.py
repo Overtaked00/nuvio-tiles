@@ -7,6 +7,7 @@ Sources (each optional — if one is down or changes shape, the previous run's s
   iptv  (via usa-tv-next) yowmamasita/usa-tv-next: a daily-checked catalog of public US links (shared-login URLs excluded)
   iptv  (via TVNow) tvnow.st public channel API: direct HLS links (sent with its Referer)
   cdnlive cdnlivetv.tv free player pages, resolved on the TV (decode the page -> short-lived token playlist)
+  iptv  (via official) the stations' own free streams from their websites (lineup.OFFICIAL)
 Usage: python3 live/build_channels.py [epg.pw.xml.gz]
 """
 import gzip, io, json, os, re, sys, urllib.parse, urllib.request
@@ -14,7 +15,7 @@ from xml.etree import ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from lineup import LINEUP, IPTV_EXTRA, PLUTO
+from lineup import LINEUP, IPTV_EXTRA, PLUTO, PLUTO_IDS, OFFICIAL
 
 NS = "https://nuviosports.xyz"
 IPTV = "https://iptv-org.github.io/api"
@@ -196,6 +197,8 @@ def main():
             pc = pl.get(PLUTO.get(name, ""))
             if pc:
                 sources.append({"t": "pluto", "id": pc["id"], "name": pc["name"]})
+            elif name in PLUTO_IDS:                     # regional Pluto channel this run's (non-local) list can't see
+                sources.append({"t": "pluto", "id": PLUTO_IDS[name], "name": PLUTO.get(name, name)})
         else:
             sources += old_src.get("pluto", [])
         # iptv-org
@@ -226,6 +229,9 @@ def main():
             logo = next((logos[c] for c in iptv_ids if c in logos), None) or logo
         else:
             sources += old_src.get("iptv", [])
+        # the stations' own free streams
+        for u, lab in OFFICIAL.get(name, []):
+            sources.append({"t": "iptv", "url": u, "via": "official", "q": lab})
         # extra free sources: usa-tv-next + TVNow (direct links) and cdnlivetv (resolved on the TV)
         keys = [compact(a) for a in [name] + aliases]
         have = {x.get("url") for x in sources}
