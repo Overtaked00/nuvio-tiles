@@ -27,7 +27,7 @@ def ns_links(nid):
 
 def main():
     cap = int(sys.argv[1]) if len(sys.argv) > 1 else 60
-    chans = json.load(open(os.path.join(HERE, "channels.json")))["channels"]
+    chans = json.load(open(os.environ.get("IGUANI_CHANNELS") or os.path.join(HERE, "channels.json")))["channels"]
     path = os.path.join(HERE, "linklang.json")
     db = json.load(open(path)) if os.path.exists(path) else {}
     ids = sorted({s["id"] for c in chans for s in c["sources"] if s["t"] == "ns"})
@@ -38,6 +38,14 @@ def main():
     with cf.ThreadPoolExecutor(8) as ex:
         for lst in ex.map(safe, ids):
             for u, h in lst: links.setdefault(link_key(u), (u, h))
+    # direct (iptv) sources too: on 2026-11-30 the CNBC ones were Arabic / Hindi and most Nat Geo ones dubbed
+    for c in chans:
+        for x in c["sources"]:
+            if x["t"] == "iptv":
+                h = {}
+                if x.get("ref"): h["Referer"] = x["ref"]
+                if x.get("ua"): h["User-Agent"] = x["ua"]
+                links.setdefault(link_key(x["url"]), (x["url"], h))
     cutoff = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=3)).isoformat()[:19] + "Z"
     todo = sorted([k for k in links if db.get(k, {}).get("at", "") < cutoff], key=lambda k: db.get(k, {}).get("at", ""))[:cap]
     def check(k):
@@ -47,13 +55,13 @@ def main():
         return k, {"tags": tags, "spoken": sp, "at": datetime.datetime.now(datetime.timezone.utc).isoformat()[:19] + "Z"}
     with cf.ThreadPoolExecutor(4) as ex:
         for k, v in ex.map(check, todo):
-            if v["tags"] is None and v["spoken"] is None and k in db:   # couldn't tell this time: keep old verdict
-                db[k]["at"] = v["at"]; continue
+            if v["tags"] is None and v["spoken"] is None:   # couldn't tell (dead / blocked here): try again next run
+                continue
             db[k] = v
     db = {k: v for k, v in db.items() if k in links}
     json.dump(db, open(path, "w"), separators=(",", ":"))
     bad = [k for k, v in db.items() if foreign(v.get("tags"), v.get("spoken"))]
-    print(f"{len(links)} ns links, {len(todo)} checked now, {len(db)} known, {len(bad)} non-English")
+    print(f"{len(links)} links (ns + direct), {len(todo)} checked now, {len(db)} known, {len(bad)} non-English")
 
 if __name__ == "__main__":
     main()

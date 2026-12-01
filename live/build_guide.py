@@ -173,6 +173,12 @@ def main():
     json.dump(images, open(ip, "w"), separators=(",", ":"))
 
     hc, hs = health.get("channels", {}), health.get("sources", {})
+    # individual links found to be non-English (live/linklang.py): direct ones are dropped here, ns ones by the worker
+    lp = os.path.join(HERE, "linklang.json")
+    ll = json.load(open(lp)) if os.path.exists(lp) else {}
+    bad = sorted(k for k, v in ll.items() if foreign(v.get("tags"), v.get("spoken")))
+    badset = set(bad)
+    lkey = lambda u: (lambda p: f"{p.scheme}://{p.netloc}{p.path}")(urllib.parse.urlsplit(u))
     out = []
     for c in chans:
         ps = progs.get(c["num"], [])
@@ -184,6 +190,7 @@ def main():
         srcs = sorted(c["sources"], key=lambda s: -rank(s))
         alive = [s for s in srcs if not (len((hs.get(src_key(s)) or {}).get("hist", [])) >= 6 and score(hs.get(src_key(s))) == 0)]
         # wrong language (every audio track tagged non-English) or caught playing a different channel: drop
+        alive = [s for s in alive if not (s["t"] == "iptv" and lkey(s["url"]) in badset)]
         alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken")) and not (hs.get(src_key(s)) or {}).get("wrong")]
         srcs = [{**s, "score": score(hs.get(src_key(s))),
                  **({"demoted": True} if src_key(s) in dem or (hs.get(src_key(s)) or {}).get("slate") else {})}
@@ -192,10 +199,6 @@ def main():
         out.append({"num": c["num"], "name": c["name"], "cat": c["cat"], "logo": c.get("logo"), "id": c["id"], "ids": c["ids"],
                     "sources": srcs, "status": h.get("status", "ok"), "links": h.get("links"), "quality": h.get("quality"),
                     "lastOk": h.get("lastOk"), "programs": ps})
-    # individual ns links found to be non-English (live/linklang.py); the worker drops them from the TV's list
-    lp = os.path.join(HERE, "linklang.json")
-    ll = json.load(open(lp)) if os.path.exists(lp) else {}
-    bad = sorted(k for k, v in ll.items() if foreign(v.get("tags"), v.get("spoken")))
     guide = {"updated": iso(now), "health": health.get("summary"), "badLinks": bad, "channels": out}
     try:
         validate(guide, prev_count)
