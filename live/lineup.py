@@ -182,4 +182,9 @@ DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: sho
                    "iptv:https://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8",
                    "iptv:https://jmp2.uk/stvp-GBBD3600001NO",
                    "iptv:https://tvsen6.aynaott.com/cnbc/index.m3u8?e=1784102539&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=79af8268c0330df2560ca626432a0d66",
-                   "iptv:https://amg01079-nbcuuk-amg01079c1-lg-de-2031.playouts.now.amagi.tv/playlist/amg01079-nbcuukfast-cnbcpe-lgde/playlist.m3u8"]}
+                   "iptv:https://amg01079-nbcuuk-amg01079c1-lg-de-2031.playouts.now.amagi.tv/playlist/amg01079-nbcuukfast-cnbcpe-lgde/playlist.m3u8"],
+          # 2026-11-30: only the iptv-org link is US Nat Geo in English (Gordon Ramsay: Uncharted on schedule);
+          # the rest are Polish/Spanish/Bulgarian/Czech dubs of European Nat Geo
+          "Nat Geo": ["ns:nuvio_sport_dlv_ch_328_national-geographic-ngc", "iptv:http://92.114.85.87:8006/play/a00a/index.m3u8",
+                      "iptv:http://138.121.15.230:9002/NAT-GEO/index.m3u8", "iptv:http://213.91.179.28:8000/play/a0ct",
+                      "iptv:http://88.212.15.50/live/test_ngc/playlist.m3u8", "iptv:http://158.172.217.18:8000/play/a0nh/index.m3u8"]}
