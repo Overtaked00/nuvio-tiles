@@ -253,7 +253,11 @@ function quality(url, detail) {
 }
 var LANGS = { english: "English", spanish: "Spanish", "español": "Spanish", french: "French", dutch: "Dutch",
   portuguese: "Portuguese", polish: "Polish", german: "German", italian: "Italian", arabic: "Arabic", turkish: "Turkish" };
-function language(label, detail) {
+// Hosts that carry Chinese-commentary feeds (heard on 2026-11-30: Ak47live "CH 2" on rtmpcdn.com was a Chinese
+// broadcast of Nuggets-Pistons; PlayZ/aisports "moviebox" is a Chinese sports app).
+var CHINESE_HOSTS = /(^|\.)(rtmpcdn\.com|aisports\.mobi|migu\.cn|[a-z0-9-]+\.cn)$/i;
+function language(label, detail, url) {
+  try { var h = /^https?:\/\/([^\/:?#]+)/i.exec(String(url || "")); if (h && CHINESE_HOSTS.test(h[1])) return "Chinese"; } catch (e) {}
   // the channel name's own tag wins ("ESPN · Dutch"), then clues in the name and source text
   var tag = /·\s*([A-Za-zñ]+)\s*$/.exec(String(label || ""));
   if (tag && LANGS[tag[1].toLowerCase()]) return LANGS[tag[1].toLowerCase()];
@@ -270,7 +274,7 @@ function sourceOf(detail) {
   return m ? m[1].trim() : "";
 }
 function specs(url, label, detail, status) {
-  var top = [quality(url, detail), language(label, detail)].filter(Boolean).join(" · ");
+  var top = [quality(url, detail), language(label, detail, url)].filter(Boolean).join(" · ");
   var src = sourceOf(detail);
   return [top, status, src ? "via " + src : ""].filter(Boolean).join("\n");
 }
@@ -460,7 +464,7 @@ async function getStreams(id, mediaType) {
   }
   // Speed-test the best few candidates at the same time (English first), on this TV's connection.
   function hdOf(o) { var q = quality(o.stream.url, o.detail); return q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0; }
-  function enOf(o) { return language(o.label, o.detail) === "English" ? 1 : 0; }
+  function enOf(o) { return language(o.label, o.detail, o.stream.url) === "English" ? 1 : 0; }
   var cands = out.filter(function (o) { return o.rank === 1; }).sort(function (a, b) {
     return (enOf(b) - enOf(a)) || (hdOf(b) - hdOf(a));          // test the English HD ones first
   }).slice(0, 6);
@@ -483,7 +487,8 @@ async function getStreams(id, mediaType) {
   out.forEach(function (o) {
     if (o.rank > 1 || o.off) return;                            // ✅ only, and never a channel this game isn't on
     var q = quality(o.stream.url, o.detail);
-    var english = language(o.label, o.detail) === "English" ? 1 : 0;
+    var lg = language(o.label, o.detail, o.stream.url);
+    var english = lg === "English" ? 2 : lg === "" ? 1 : 0;      // unknown language beats a known foreign one, never a known English one
     var hd = q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0;
     var smooth = o.ratio == null ? 1 : o.ratio < 0.8 ? 2 : 0;        // keeps up = good; then quality decides
     var score = english * 10000 + smooth * 1000 + hd * 100 + Math.max(0, 99 - Math.floor((o.ms || 9900) / 100));
@@ -495,6 +500,7 @@ async function getStreams(id, mediaType) {
   }
   out = out.concat(slow);
   out.forEach(function (o) { if (o.rank === 1 && o.ratio != null && o.ratio >= 0.8) o.rank = 2; });   // will-buffer links sink
+  out.forEach(function (o) { var lg = language(o.label, o.detail, o.stream.url); if (o.rank === 1 && lg && lg !== "English") o.rank = 2; });   // foreign commentary sinks
   out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = o.stream.title.replace("Works on this TV", "Channel feed · may show another event"); } });
   out.sort(function (a, b) { return a.rank - b.rank || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
   console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
