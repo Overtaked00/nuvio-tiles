@@ -175,4 +175,11 @@ TOP = [101,102,103,104,105,106,107,117,118,112, 201,202,203,205,207,209,211,214,
 
 # Sources seen playing the wrong channel at times (the identity check can only catch it while it happens):
 # always offered last for that channel.  {channel name: [source key, ...]}
-DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"]}   # 2026-11-29: showed CNN on the emulator
+DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: showed CNN on the emulator
+          # 2026-11-30: only cdnlive "CNBC US" is the US feed (US drug ads, Shark Tank at night). The others are
+          # CNBC Arabia (Arabic), CNBC Bazaar (Hindi), CNBC International/Europe (Squawk Box at 7 PM ET)
+          "CNBC": ["ns:nuvio_sport_cdn_ch_xx_cnbc", "iptv:https://cnbc-live.akamaized.net/cnbc/master.m3u8",
+                   "iptv:https://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8",
+                   "iptv:https://jmp2.uk/stvp-GBBD3600001NO",
+                   "iptv:https://tvsen6.aynaott.com/cnbc/index.m3u8?e=1784102539&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=79af8268c0330df2560ca626432a0d66",
+                   "iptv:https://amg01079-nbcuuk-amg01079c1-lg-de-2031.playouts.now.amagi.tv/playlist/amg01079-nbcuukfast-cnbcpe-lgde/playlist.m3u8"]}
