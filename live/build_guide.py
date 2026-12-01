@@ -16,7 +16,7 @@ PLUTO_EPG = "https://i.mjh.nz/PlutoTV/us.xml.gz"
 # +0000), so every "now playing" was wrong. calibrate() measures the shift on a few big channels and undoes it.
 REF_EPG = "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz"
 REF_ANCHORS = {"ESPN": "ESPN.HD.us2", "ESPN2": "ESPN2.HD.us2", "TLC": "TLC.HD.(US).us2", "ESPN News": "ESPNEWS.HD.us2", "CNN": "CNN.HD.us2", "FOX News": "Fox.News.Channel.HD.us2", "Food Network": "Food.Network.HD.us2"}
-HOURS = 14
+HOURS = 24   # a full day ahead, so search and reminders see tonight and tomorrow morning
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "")
 GENERIC = re.compile(r"^(paid programming|news|local news|sign off|to be announced|tba|programming|off air|.*infomercial.*)$", re.I)
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -177,6 +177,10 @@ def main():
     lp = os.path.join(HERE, "linklang.json")
     ll = json.load(open(lp)) if os.path.exists(lp) else {}
     bad = sorted(k for k, v in ll.items() if foreign(v.get("tags"), v.get("spoken")))
+    # plus links caught playing another country's version of the channel (live/feedcheck.py)
+    fp = os.path.join(HERE, "feedcheck.json")
+    fc = json.load(open(fp)).get("links", {}) if os.path.exists(fp) else {}
+    bad = sorted(set(bad) | {k for k, v in fc.items() if v.get("wrong")})
     badset = set(bad)
     lkey = lambda u: (lambda p: f"{p.scheme}://{p.netloc}{p.path}")(urllib.parse.urlsplit(u))
     out = []
