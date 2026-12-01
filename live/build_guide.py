@@ -192,7 +192,11 @@ def main():
         out.append({"num": c["num"], "name": c["name"], "cat": c["cat"], "logo": c.get("logo"), "id": c["id"], "ids": c["ids"],
                     "sources": srcs, "status": h.get("status", "ok"), "links": h.get("links"), "quality": h.get("quality"),
                     "lastOk": h.get("lastOk"), "programs": ps})
-    guide = {"updated": iso(now), "health": health.get("summary"), "channels": out}
+    # individual ns links found to be non-English (live/linklang.py); the worker drops them from the TV's list
+    lp = os.path.join(HERE, "linklang.json")
+    ll = json.load(open(lp)) if os.path.exists(lp) else {}
+    bad = sorted(k for k, v in ll.items() if foreign(v.get("tags"), v.get("spoken")))
+    guide = {"updated": iso(now), "health": health.get("summary"), "badLinks": bad, "channels": out}
     try:
         validate(guide, prev_count)
     except AssertionError as e:

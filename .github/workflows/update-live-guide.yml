@@ -25,6 +25,7 @@ jobs:
       - name: Restore last published state (health history, picture cache, last good guide)
         run: |
           git fetch -q origin live-data || true
+          git show origin/live-data:linklang.json > /tmp/ll.json 2>/dev/null && [ -s /tmp/ll.json ] && cp /tmp/ll.json live/linklang.json || true
           for f in health.json title_images.json guide.json channels.json identity.json; do
             git show origin/live-data:$f > live/$f 2>/dev/null || rm -f live/$f
           done
@@ -46,6 +47,10 @@ jobs:
       - name: Health check (every source of every channel)
         timeout-minutes: 25
         run: python live/health.py
+      - name: Language of every individual link (60 per run, each re-checked after 3 days)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python live/linklang.py 60
       - name: Identity check every 6 h (does each top-60 link show its own channel?)
         timeout-minutes: 15
         continue-on-error: true
@@ -63,7 +68,7 @@ jobs:
       - name: Publish to the live-data branch
         run: |
           set -e
-          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && (cp live/identity.json /tmp/pub/ 2>/dev/null || true) && cd /tmp/pub
+          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && (cp live/identity.json /tmp/pub/ 2>/dev/null || true) && (cp live/linklang.json /tmp/pub/ 2>/dev/null || true) && cd /tmp/pub
           git init -q -b live-data
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
