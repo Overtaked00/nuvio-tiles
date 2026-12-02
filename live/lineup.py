@@ -179,6 +179,56 @@ OFFICIAL = {
     "ABC 7 Detroit": [("https://content.uplynk.com/channel/9c9e4e410b5a471391c116166d8c010e.m3u8", "7 News Detroit (wxyz.com)")],
 }
 
+# DaddyLive (thedaddy.li) US feeds: {channel name: [(DaddyLive channel number, cast-player embed page), ...]}.
+# Each was played on 2026-12-01 ~9:30-10 PM ET and checked by picture + ear (faster-whisper): US English feed (NBC
+# Universo: the US Spanish channel). The embed page is only a shortcut for the TV; the health job refreshes it.
+# Left out: CBS Sports Network (308: grey, broken picture), MeTV (662: grey, no sound), WWE Network (376: offline, 404).
+DLHD = {
+ "CNBC": [(309, "https://waterera.net/e/nesxpwl110ul1")],
+ "NewsNation": [(292, "https://waterera.net/e/mbfro5vjxd3kk")],
+ "Antenna TV": [(283, "https://waterera.net/e/1n5yp6kb4mkmh")],
+ "Cozi TV": [(748, "https://waterera.net/e/nesxhcf11rap4")],
+ "Comedy Central": [(310, "https://waterera.net/e/d2695mac448xt")],
+ "Discovery Life": [(311, "https://waterera.net/e/o9m2i64hivhsf")],
+ "E!": [(315, "https://waterera.net/e/vg4qubq2zhk56")],
+ "FXX": [(298, "https://waterera.net/e/3hqc7p70dn94")],
+ "Freeform": [(301, "https://waterera.net/e/86xma57g4vd1q")],
+ "Grit": [(752, "https://waterera.net/e/k5aipdvf1d31z")],
+ "Hallmark Mystery": [(296, "https://waterera.net/e/9pbvw1soe996y")],
+ "Heroes & Icons": [(282, "https://waterera.net/e/mbfrogcj0kh5r")],
+ "HBO Comedy": [(690, "https://waterera.net/e/6rzbuka8175bt")],
+ "Logo": [(849, "https://waterera.net/e/3hqcrf40waju1")],
+ "Lifetime Movies": [(389, "https://waterera.net/e/xzwfgibysnbey")],
+ "MGM+": [(791, "https://waterera.net/e/4yinl20rkc01u")],
+ "Nat Geo": [(328, "https://waterera.net/e/6rzbcb98iq1u6")],
+ "Nat Geo Wild": [(745, "https://waterera.net/e/hojdyn73c771q")],
+ "NBC Universo": [(845, "https://waterera.net/e/d269ntfch9is")],
+ "Oxygen": [(332, "https://waterera.net/e/ithsr5n7rogpj")],
+ "Science Channel": [(294, "https://waterera.net/e/fkl7ma1e1ylk1")],
+ "Showtime 2": [(792, "https://waterera.net/e/86xm5a6gum19o")],
+ "Starz Encore": [(975, "https://waterera.net/e/twouv1uij3bqy")],
+ "ESPN": [(44, "https://waterera.net/e/b1kyb8bmdgqb1")],
+ "ESPN2": [(45, "https://waterera.net/e/vg4jvha2yz7rw")],
+ "ESPNU": [(316, "https://waterera.net/e/86xman0guksmz")],
+ "ESPN News": [(288, "https://waterera.net/e/2vrpu00d3dciz")],
+ "FS1": [(39, "https://waterera.net/e/yxtfy1745anb9")],
+ "FS2": [(758, "https://waterera.net/e/twou8o4ihhpxu")],
+ "NBA TV": [(404, "https://waterera.net/e/5sctmf9kbslni")],
+ "NFL Network": [(405, "https://waterera.net/e/acgheutl8kp7b")],
+ "NFL RedZone": [(667, "https://waterera.net/e/jme6thbq9altv")],
+ "NHL Network": [(663, "https://waterera.net/e/03par7hwsk8v9")],
+ "MLB Network": [(399, "https://waterera.net/e/vg4qug82yslxf")],
+ "Big Ten Network": [(397, "https://waterera.net/e/qjn80jvpa6576")],
+ "SEC Network": [(385, "https://waterera.net/e/hojd7qd3cy2cf")],
+ "ACC Network": [(664, "https://waterera.net/e/k5aipbjfjnpfb")],
+ "Golf Channel": [(318, "https://waterera.net/e/cd8okpfary33y")],
+ "Tennis Channel": [(40, "https://waterera.net/e/yxtfyb64xhvbm")],
+ "TNT": [(338, "https://waterera.net/e/k5aimxqfjo5t4")],
+ "TBS": [(336, "https://waterera.net/e/b1k4o6dmy6b1u")],
+ "truTV": [(341, "https://waterera.net/e/r471djz6mcsb9")],
+ "beIN Sports": [(425, "https://waterera.net/e/ul201b6sd6s6q")],
+}
+
 # The "top 60" watched for alerts (health job opens a GitHub issue if fewer than 70 % of these work).
 TOP = [101,102,103,104,105,106,107,117,118,112, 201,202,203,205,207,209,211,214,215,216,
        302,304,307,362,310,311,312,313,314,320,321,322,324,326,327,329,330,333,334,401,

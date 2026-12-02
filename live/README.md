@@ -31,7 +31,12 @@ Everything here runs unattended. The app reads one file through the Worker:
 7. **Stations' own free streams** (`lineup.OFFICIAL`): plain HLS from the stations' websites, no login (WDIV Local 4+,
    WXYZ 7 News Detroit). Regional Pluto channels that the job's (non-Michigan) Pluto list can't see are kept by id
    (`lineup.PLUTO_IDS`, e.g. FOX LOCAL Detroit); the TV in Detroit opens them in its own session.
-8. Schedules: **epg.pw** (US XMLTV, 130+ channels) and **Pluto's** guide for Pluto-only channels. Pictures: **TMDB**.
+8. **DaddyLive** (thedaddy.li, `lineup.DLHD`, each US feed checked by picture + ear): source `dlhd:<channel number>`.
+   Its default player needs a Cloudflare Turnstile ticket, so the TV uses the site's "cast" player instead:
+   `/cast/stream-<n>.php` -> iframe embed page -> `_econfig` blob (base64, 4 shuffled parts) -> a plain signed HLS
+   address valid ~6 h; segments need the embed page's Referer. The embed hosts refuse the Windows-Chrome UA.
+   The worker also adds DaddyLive links to games (schedule entries + the US channel ESPN says airs the game).
+9. Schedules: **epg.pw** (US XMLTV, 130+ channels) and **Pluto's** guide for Pluto-only channels. Pictures: **TMDB**.
 
 ## Status
 

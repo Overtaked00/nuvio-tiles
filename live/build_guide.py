@@ -199,6 +199,7 @@ def main():
             alive = [s for s in alive if src_key(s) not in dem] or alive
         alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken")) and not (hs.get(src_key(s)) or {}).get("wrong")]
         srcs = [{**s, "score": score(hs.get(src_key(s))),
+                 **({"emb": hs[src_key(s)]["emb"]} if s["t"] == "dlhd" and (hs.get(src_key(s)) or {}).get("emb") else {}),
                  **({"demoted": True} if src_key(s) in dem or (hs.get(src_key(s)) or {}).get("slate") else {})}
                 for s in (alive or srcs[:1])]
         h = hc.get(str(c["num"]), {})

@@ -8,6 +8,7 @@ Sources (each optional — if one is down or changes shape, the previous run's s
   iptv  (via TVNow) tvnow.st public channel API: direct HLS links (sent with its Referer)
   cdnlive cdnlivetv.tv free player pages, resolved on the TV (decode the page -> short-lived token playlist)
   iptv  (via official) the stations' own free streams from their websites (lineup.OFFICIAL)
+  dlhd  DaddyLive (thedaddy.li) US 24/7 channels, each checked by ear and picture (lineup.DLHD); resolved on the TV
 Usage: python3 live/build_channels.py [epg.pw.xml.gz]
 """
 import gzip, io, json, os, re, sys, urllib.parse, urllib.request
@@ -15,7 +16,7 @@ from xml.etree import ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from lineup import LINEUP, IPTV_EXTRA, PLUTO, PLUTO_IDS, OFFICIAL
+from lineup import LINEUP, IPTV_EXTRA, PLUTO, PLUTO_IDS, OFFICIAL, DLHD
 
 NS = "https://nuviosports.xyz"
 IPTV = "https://iptv-org.github.io/api"
@@ -232,6 +233,9 @@ def main():
         # the stations' own free streams
         for u, lab in OFFICIAL.get(name, []):
             sources.append({"t": "iptv", "url": u, "via": "official", "q": lab})
+        # DaddyLive: the US feed of the channel (static list; the TV opens the site's player itself)
+        for cid, emb in DLHD.get(name, []):
+            sources.append({"t": "dlhd", "id": cid, "emb": emb})
         # extra free sources: usa-tv-next + TVNow (direct links) and cdnlivetv (resolved on the TV)
         keys = [compact(a) for a in [name] + aliases]
         have = {x.get("url") for x in sources}

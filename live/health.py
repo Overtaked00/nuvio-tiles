@@ -2,7 +2,7 @@
 and writes live/health.json:
   sources[key] = {hist: [1,0,..] (last 12), ms, h (picture height), lastOk}
   channels[num] = {status: ok|degraded|off, links, quality, lastOk}
-key = "ns:<id>" | "iptv:<url>" | "pluto:<id>".  status: ok = >=2 working sources, degraded = 1, off = 0.
+key = "ns:<id>" | "iptv:<url>" | "pluto:<id>" | "cdnlive:<name>" | "dlhd:<DaddyLive channel number>".  status: ok = >=2 working sources, degraded = 1, off = 0.
 Run hourly by .github/workflows/update-live-guide.yml (a GitHub runner) and by hand from a home Mac
 (python3 live/health.py --home) — the home IP is the truth for links tied to the viewer's IP.
 """
@@ -79,11 +79,57 @@ def cdnlive_url(name, code=""):
     u = "".join(b64(vs.get(x, "")) for x in re.findall(dec.group(1) + r"\((\w+)\)", a.group(2)))
     return u if ".m3u8" in u else None
 
+DLHD = "https://thedaddy.li"
+# DaddyLive's embed hosts 403 the Windows-Chrome UA above (a common scraper UA); any other browser/app UA passes
+DL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+_dlhd_embed = {}
+import threading
+_dlhd_lock = threading.Lock()        # channel pages (650 KB) one at a time, 2 s apart: be gentle with the site
+def dlhd_econfig(raw):
+    """DaddyLive embed players (waterera.net / assetrage.net family) carry their config as _econfig='...':
+    base64 -> 4 equal parts, drop the decoy char at index 3 of each, base64-decode each into slots [2,0,3,1],
+    join, base64-decode -> JSON {stream_url, ...}."""
+    import base64
+    b = lambda s: base64.b64decode(s + "=" * (-len(s) % 4)).decode("latin-1")
+    d = b(raw); n = -(-len(d) // 4)
+    out = [""] * 4
+    for i, o in enumerate((2, 0, 3, 1)):
+        p = d[i * n:(i + 1) * n]
+        out[o] = b(p[:3] + p[4:])
+    return json.loads(b("".join(out)))
+
+def dlhd_url(cid, embed=None):
+    """DaddyLive channel <cid> -> (signed playlist URL, headers). The default player (dembed.st) needs a Cloudflare
+    Turnstile ticket, so we use the site's "cast" player instead: /cast/stream-<cid>.php embeds a page whose
+    _econfig holds a plain signed HLS URL (?s=..&e=<unix expiry>, valid ~6 h). Segments need the embed's Referer."""
+    emb = embed or _dlhd_embed.get(cid)
+    for attempt in range(2):
+        if not emb:
+            with _dlhd_lock:
+                _, body, _ = fetch(f"{DLHD}/cast/stream-{cid}.php", {"Referer": f"{DLHD}/watch.php?id={cid}", "User-Agent": DL_UA}, n=1500000, timeout=20)
+                time.sleep(2)
+            m = re.search(rb'<iframe[^>]+src="(https://[^"]+)"', body)
+            if not m:
+                return None
+            emb = m.group(1).decode()
+        try:
+            _, body, _ = fetch(emb, {"Referer": DLHD + "/", "User-Agent": DL_UA}, n=600000, timeout=15)
+            m = re.search(rb"_econfig\s*=\s*'([^']+)'", body)
+            u = m and (lambda c: c.get("stream_url") or c.get("stream_url_nop2p"))(dlhd_econfig(m.group(1).decode()))
+        except Exception:
+            u = None
+        if u and ".m3u8" in u:
+            _dlhd_embed[cid] = emb
+            o = "https://" + urllib.parse.urlparse(emb).netloc
+            return u, {"Referer": o + "/", "Origin": o, "User-Agent": DL_UA}
+        emb = None                                   # the cached embed went stale: look it up again
+    return None
+
 def src_key(s):
     return ("iptv:" + s["url"]) if s["t"] == "iptv" else f"{s['t']}:{s['id']}"
 
 def playable(s):
-    """[(url, headers)] the TV would try for this source (ns/pluto/cdnlive resolved now)."""
+    """[(url, headers)] the TV would try for this source (ns/pluto/cdnlive/dlhd resolved now)."""
     if s["t"] == "iptv":
         h = {}
         if s.get("ref"): h["Referer"] = s["ref"]
@@ -94,6 +140,9 @@ def playable(s):
     if s["t"] == "cdnlive":
         u = cdnlive_url(s["id"], s.get("code", ""))
         return [(u, dict(CDN_H))] if u else []
+    if s["t"] == "dlhd":
+        r = dlhd_url(str(s["id"]), s.get("emb"))
+        return [r] if r else []
     d = json.load(urllib.request.urlopen(urllib.request.Request(f"{NS}/stream/tv/{s['id']}.json", headers={"User-Agent": UA}), timeout=30))
     out = []
     for st in [x for x in d.get("streams", []) if x.get("url")][:3]:
@@ -207,6 +256,8 @@ def main():
                 srcs.setdefault(k, {"hist": []})["spoken"] = sp
     for key, (ok, ms, h) in results.items():
         e = srcs.get(key, {"hist": []})
+        if key.startswith("dlhd:") and _dlhd_embed.get(key[5:]):
+            e["emb"] = _dlhd_embed[key[5:]]                      # the embed page that worked: the TV's shortcut
         e["hist"] = (e["hist"] + [1 if ok else 0])[-HIST:]
         e["ms"], e["h"] = ms, h or e.get("h", 0)
         if ok: e["lastOk"] = now
@@ -232,7 +283,7 @@ def main():
                "off": sum(1 for x in chan.values() if x["status"] == "off"),
                "top60_up_pct": round(100 * up / max(1, len(top)), 1),
                "by_source": {t: f"{sum(1 for k,v in results.items() if k.startswith(t) and v[0])}/{sum(1 for k in results if k.startswith(t))}"
-                             for t in ("ns", "iptv", "pluto", "cdnlive")}}
+                             for t in ("ns", "iptv", "pluto", "cdnlive", "dlhd")}}
     json.dump({"summary": summary, "channels": chan, "sources": srcs}, open(hp, "w"), separators=(",", ":"))
     print(json.dumps(summary))
     return summary

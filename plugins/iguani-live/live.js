@@ -328,6 +328,41 @@ async function cdnliveUrl(link, deadline) {
   return /\.m3u8/.test(url) ? url : null;
 }
 
+// The guide hands "dlhd:<num>|<embed page>" links (DaddyLive, thedaddy.li). Its default player needs a Cloudflare
+// Turnstile check, so the TV uses the site's "cast" player: /cast/stream-<num>.php holds an iframe (the embed page,
+// given as a hint so the 650 KB channel page is usually skipped) whose _econfig blob carries a plain signed playlist
+// address (valid ~6 h). Decoding: base64 -> 4 equal parts, drop the decoy char at index 3 of each, base64-decode
+// each into slots [2,0,3,1], join, base64-decode -> JSON with stream_url. The embed hosts refuse the Windows-Chrome UA.
+var DLHD = "https://thedaddy.li";
+var DL_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36";
+function b64(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return atob(s); }
+function econfigUrl(raw) {
+  try {
+    var d = b64(raw), n = Math.ceil(d.length / 4), slots = ["", "", "", ""], order = [2, 0, 3, 1];
+    for (var i = 0; i < 4; i++) { var p = d.substr(i * n, n); slots[order[i]] = b64(p.slice(0, 3) + p.slice(4)); }
+    var m = /"stream_url(?:_nop2p)?"\s*:\s*"([^"]+)"/.exec(b64(slots.join("")));
+    return m ? unslash(m[1]) : null;
+  } catch (e) { return null; }
+}
+async function dlhdUrl(link, deadline) {
+  var p = link.slice(5).split("|"), id = p[0], emb = p.slice(1).join("|");
+  for (var k = 0; k < 2; k++) {
+    if (!emb) {
+      if (deadline - Date.now() < 3000) return null;
+      var c = await get(DLHD + "/cast/stream-" + id + ".php", { Referer: DLHD + "/watch.php?id=" + id, "User-Agent": DL_UA }, Math.min(8000, deadline - Date.now()));
+      var f = /<iframe[^>]+src="(https:\/\/[^"]+)"/.exec(c.text || "");
+      if (!f) return null;
+      emb = f[1];
+    }
+    var r = await get(emb, { Referer: DLHD + "/", "User-Agent": DL_UA }, Math.min(6000, deadline - Date.now()));
+    var e = /_econfig\s*=\s*'([^']+)'/.exec(r.text || "");
+    var u = e && econfigUrl(e[1]);
+    if (u && /\.m3u8/.test(u)) return { url: u, page: originOf(emb) + "/" };
+    emb = "";                                                  // stale hint: look the embed page up again
+  }
+  return null;
+}
+
 // A direct live stream (MPEG-TS) rather than an HLS playlist: e.g. ScoreZone's /live/<token>.
 function isDirect(u) {
   var path = String(u || "").split("?")[0].toLowerCase();
@@ -398,6 +433,20 @@ async function getStreams(id, mediaType) {
         out.push({ off: l._offChannel, rank: 1, ms: Date.now() - tC, label: label, detail: detail, stream: { name: "✅ " + label,
           title: specs(cu, label, detail, "Works on this TV · checked just now"), url: cu, quality: "Live",
           headers: headersFor(CDNLIVE + "/") } });
+      }
+      continue;
+    }
+    if (/^dlhd:/.test(l.url || "")) {
+      if ((working[label] || 0) >= MAX_PER || Date.now() > deadline - 3000) continue;
+      var du = await dlhdUrl(l.url, deadline);
+      if (!du || seenUrl[du.url]) continue;
+      seenUrl[du.url] = 1;
+      var tD = Date.now(), vD = await check(du.url, du.page, deadline, DL_UA);
+      if (vD === "good") {
+        working[label] = (working[label] || 0) + 1;
+        out.push({ off: l._offChannel, chan: !!l.chan, rank: 1, ms: Date.now() - tD, label: label, detail: detail, stream: { name: "✅ " + label,
+          title: specs(du.url, label, detail, "Works on this TV · checked just now"), url: du.url, quality: "Live",
+          headers: headersFor(du.page, DL_UA) } });
       }
       continue;
     }
@@ -484,8 +533,11 @@ async function getStreams(id, mediaType) {
   // One RECOMMENDED link (the app draws the green box for it): English first, then the one that downloads
   // fastest on this TV (smoothness beats resolution), then HD, then the fastest to answer.
   var best = null, bestScore = -1;
+  // A whole-channel feed added because ESPN says the game is on that network (o.chan) is a backup: it is never
+  // RECOMMENDED while a game-specific English link works.
+  var gameEn = out.some(function (o) { return o.rank <= 1 && !o.off && !o.chan && language(o.label, o.detail, o.stream.url) === "English"; });
   out.forEach(function (o) {
-    if (o.rank > 1 || o.off) return;                            // ✅ only, and never a channel this game isn't on
+    if (o.rank > 1 || o.off || (o.chan && gameEn)) return;      // ✅ only, and never a channel this game isn't on
     var q = quality(o.stream.url, o.detail);
     var lg = language(o.label, o.detail, o.stream.url);
     var english = lg === "English" ? 2 : lg === "" ? 1 : 0;      // unknown language beats a known foreign one, never a known English one
@@ -505,10 +557,24 @@ async function getStreams(id, mediaType) {
   // Chinese broadcast of Lakers-Rockets and the TV started it because it downloaded fastest.
   var enOk = out.some(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === "English"; });
   if (enOk) out.forEach(function (o) { if (o.rank === 1 && language(o.label, o.detail, o.stream.url) === "") o.rank = 2; });
-  out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = o.stream.title.replace("Works on this TV", "Channel feed · may show another event"); } });
+  out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = "Channel feed · may show another event\n" + o.stream.title.replace(/^[^\n]*on this TV[^\n]*\n?/, ""); } });
+  // A channel this game isn't on shows something else (2026-12-01: Jazz–Warriors, on KJZZ/Jazz+, started on a
+  // "beIN SPORTS FHD" feed). When the game has its own working links, leave such channel feeds out altogether.
+  if (out.some(function (o) { return !o.off && o.rank <= 1; })) out = out.filter(function (o) { return !o.off; });
   out.sort(function (a, b) { return a.rank - b.rank || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
   console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
+  // The list never refreshes while it is open, so "just now" / "N min ago" go stale: show the clock time of the check.
+  out.forEach(function (o) {
+    o.stream.title = String(o.stream.title || "").replace(/checked just now/g, "checked " + clock(Date.now()))
+      .replace(/checked (\d+) min ago/g, function (_, n) { return "checked " + clock(Date.now() - n * 60e3); });
+  });
   return out.map(function (o) { return o.stream; });
+}
+
+// "9:41 PM" in the TV's own time zone (no Intl in this runtime).
+function clock(ms) {
+  var d = new Date(ms), h = d.getHours(), m = d.getMinutes();
+  return ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM");
 }
 
 module.exports = { getStreams: getStreams };
