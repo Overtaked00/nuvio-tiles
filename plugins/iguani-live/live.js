@@ -235,21 +235,132 @@ async function speed(url, page, ua, ms) {
   if (!segs.length) return null;
   var k = Math.max(0, segs.length - 2);                         // a recent one, not the very newest
   var t1 = Date.now();
-  var seg = await get(abs(segs[k], base), hh, Math.max(800, until - Date.now()));
-  if (!seg.ok || !seg.text.length) return null;
+  var seg = await getBytes(abs(segs[k], base), hh, Math.max(800, until - Date.now()));
+  if (!seg) return null;
   var took = (Date.now() - t1) / 1000, dur = durs[k] || 6;
-  return took / dur;                                            // < 0.4 smooth · 0.4–0.8 ok · > 0.8 will buffer
+  var size = seg.buf ? tsVideoSize(seg.buf) : null;
+  return { ratio: took / dur,                                   // < 0.4 smooth · 0.4–0.8 ok · > 0.8 will buffer
+    mbps: seg.n && dur ? seg.n * 8 / dur / 1e6 : 0, h: size ? size[1] : 0 };
+}
+
+// A segment as bytes when the runtime allows (for its size and picture size); its length otherwise.
+async function getBytes(url, headers, ms) {
+  var h = { "User-Agent": UA };
+  for (var k in headers || {}) if (headers[k]) h[k] = headers[k];
+  try {
+    var r = await fetch(url, { headers: h, timeout: ms });
+    if (!r.ok) return null;
+    var cl = 0;
+    try { cl = +(r.headers && r.headers.get && r.headers.get("content-length")) || 0; } catch (e) { cl = 0; }
+    if (typeof r.arrayBuffer === "function") {
+      try { var b = new Uint8Array(await r.arrayBuffer()); if (b.length) return { n: cl || b.length, buf: b }; } catch (e) {}
+    }
+    var t = await r.text();
+    return t && t.length ? { n: cl, buf: null } : null;       // text length of binary data is not its size: no Mbps then
+  } catch (e) { return null; }
+}
+
+// ---------- picture size from an MPEG-TS segment (H.264 SPS / HEVC SPS), no decoder needed ----------
+function Bits(b) { this.b = b; this.i = 0; }
+Bits.prototype.u = function (n) { var v = 0; for (var j = 0; j < n; j++) { v = v * 2 + ((this.b[this.i >> 3] >> (7 - (this.i & 7))) & 1); this.i++; } return v; };
+Bits.prototype.ue = function () { var z = 0; while (this.u(1) === 0) { if (++z > 31) throw new Error("eg"); } return Math.pow(2, z) - 1 + this.u(z); };
+Bits.prototype.se = function () { var k = this.ue(); return k & 1 ? (k + 1) / 2 : -k / 2; };
+function rbsp(a) {
+  var o = [], z = 0;
+  for (var i = 0; i < a.length; i++) { if (z >= 2 && a[i] === 3) { z = 0; continue; } o.push(a[i]); z = a[i] === 0 ? z + 1 : 0; }
+  return o;
+}
+function h264Size(nal) {
+  var r = new Bits(rbsp(nal.subarray(1, 300))), prof = r.u(8), chroma = 1;
+  r.u(16); r.ue();
+  if ([100, 110, 122, 244, 44, 83, 86, 118, 128, 138, 139, 134, 135].indexOf(prof) >= 0) {
+    chroma = r.ue(); if (chroma === 3) r.u(1);
+    r.ue(); r.ue(); r.u(1);
+    if (r.u(1)) for (var i = 0; i < (chroma !== 3 ? 8 : 12); i++) if (r.u(1)) {
+      var last = 8, next = 8;
+      for (var j = 0; j < (i < 6 ? 16 : 64); j++) { if (next) next = (last + r.se() + 256) % 256; last = next || last; }
+    }
+  }
+  r.ue();
+  var poc = r.ue();
+  if (poc === 0) r.ue();
+  else if (poc === 1) { r.u(1); r.se(); r.se(); var n = r.ue(); for (var q = 0; q < n; q++) r.se(); }
+  r.ue(); r.u(1);
+  var w = r.ue() + 1, h = r.ue() + 1, fmo = r.u(1);
+  if (!fmo) r.u(1);
+  r.u(1);
+  var cl = 0, cr = 0, ct = 0, cb = 0;
+  if (r.u(1)) { cl = r.ue(); cr = r.ue(); ct = r.ue(); cb = r.ue(); }
+  var cx = chroma === 0 || chroma === 3 ? 1 : 2, cy = (chroma === 1 ? 2 : 1) * (2 - fmo);
+  return [w * 16 - (cl + cr) * cx, (2 - fmo) * h * 16 - (ct + cb) * cy];
+}
+function hevcSize(nal) {
+  var r = new Bits(rbsp(nal.subarray(2, 300)));
+  r.u(4); var msl = r.u(3); r.u(1);
+  r.u(8); r.u(32); r.u(32); r.u(16); r.u(8);
+  var sub = [];
+  for (var i = 0; i < msl; i++) sub.push([r.u(1), r.u(1)]);
+  if (msl) for (var k = msl; k < 8; k++) r.u(2);
+  for (var j = 0; j < sub.length; j++) { if (sub[j][0]) { r.u(32); r.u(32); r.u(24); } if (sub[j][1]) r.u(8); }
+  r.ue();
+  var chroma = r.ue(); if (chroma === 3) r.u(1);
+  var w = r.ue(), h = r.ue();
+  if (r.u(1)) { var sx = chroma === 1 || chroma === 2 ? 2 : 1, sy = chroma === 1 ? 2 : 1;
+    w -= sx * (r.ue() + r.ue()); h -= sy * (r.ue() + r.ue()); }
+  return [w, h];
+}
+function tsVideoSize(d) {
+  var pmt = -1, vpid = -1, vtype = 0, es = [];
+  for (var i = 0; i + 188 <= d.length && es.length < 6000; i += 188) {
+    if (d[i] !== 0x47) continue;
+    var pid = ((d[i + 1] & 0x1f) << 8) | d[i + 2], afc = (d[i + 3] >> 4) & 3, start = d[i + 1] & 0x40;
+    var off = i + 4 + (afc & 2 ? 1 + d[i + 4] : 0);
+    if (!(afc & 1) || off >= i + 188) continue;
+    if (pid === 0 && pmt < 0 && start) {
+      var t = off + 1 + d[off], len = ((d[t + 1] & 0x0f) << 8) | d[t + 2];
+      for (var j = t + 8; j < t + 3 + len - 4; j += 4) if ((d[j] << 8 | d[j + 1])) { pmt = ((d[j + 2] & 0x1f) << 8) | d[j + 3]; break; }
+    } else if (pid === pmt && vpid < 0 && start) {
+      var t2 = off + 1 + d[off], end = t2 + 3 + (((d[t2 + 1] & 0x0f) << 8) | d[t2 + 2]) - 4;
+      var p = t2 + 12 + (((d[t2 + 10] & 0x0f) << 8) | d[t2 + 11]);
+      while (p + 5 <= end) {
+        var st = d[p], ep = ((d[p + 1] & 0x1f) << 8) | d[p + 2], il = ((d[p + 3] & 0x0f) << 8) | d[p + 4];
+        if (st === 0x1b || st === 0x24) { vpid = ep; vtype = st; break; }
+        p += 5 + il;
+      }
+    } else if (pid === vpid) {
+      var q = off;
+      if (start && d[q] === 0 && d[q + 1] === 0 && d[q + 2] === 1) q += 9 + d[q + 8];
+      for (; q < i + 188; q++) es.push(d[q]);
+    }
+  }
+  var e = new Uint8Array(es);
+  for (var x = 0; x + 4 < e.length; x++) {
+    if (e[x] !== 0 || e[x + 1] !== 0 || e[x + 2] !== 1) continue;
+    try {
+      if (vtype === 0x1b && (e[x + 3] & 0x1f) === 7) return h264Size(e.subarray(x + 3));
+      if (vtype === 0x24 && ((e[x + 3] >> 1) & 0x3f) === 33) return hevcSize(e.subarray(x + 3));
+    } catch (err) { /* keep looking */ }
+  }
+  return null;
 }
 
 // Specs line like the movie cards: real quality from the playlist, language from the channel's name
+// Measured quality wins over names: { h: real picture height (from the video's SPS), mbps } per address, from this
+// TV's speed test or the server's health check (guide sources carry h/mbps). "TNT 4K" that is really 720p says 720p.
+var MEASURED = {};
 function quality(url, detail) {
-  var h = LAST_HEIGHT[url] || 0;
+  var me = MEASURED[url] || {};
+  var h = me.h || LAST_HEIGHT[url] || 0;
   if (h >= 2000) return "4K";
   if (h >= 1000) return "1080p";
   if (h >= 700) return "720p";
   if (h > 0) return "SD";
   var d = /1080|fhd/i.test(detail) ? "1080p" : /720/.test(detail) ? "720p" : /\bhd\b/i.test(detail) ? "HD" : "";
   return d;
+}
+function mbpsOf(url) {
+  var me = MEASURED[url];
+  return me && me.mbps ? me.mbps.toFixed(1) + " Mbps" : "";
 }
 var LANGS = { english: "English", spanish: "Spanish", "español": "Spanish", french: "French", dutch: "Dutch",
   portuguese: "Portuguese", polish: "Polish", german: "German", italian: "Italian", arabic: "Arabic", turkish: "Turkish" };
@@ -274,7 +385,7 @@ function sourceOf(detail) {
   return m ? m[1].trim() : "";
 }
 function specs(url, label, detail, status) {
-  var top = [quality(url, detail), language(label, detail, url)].filter(Boolean).join(" · ");
+  var top = [quality(url, detail), mbpsOf(url), language(label, detail, url)].filter(Boolean).join(" · ");
   var src = sourceOf(detail);
   return [top, status, src ? "via " + src : ""].filter(Boolean).join("\n");
 }
@@ -392,7 +503,10 @@ async function getStreams(id, mediaType) {
   // ("STRMXHD · ESPN", "Sky Sports Main Event", "RTL HD") rather than a game feed only shows this game if the
   // game is on that channel; otherwise it shows whatever that channel carries (49ers–Seahawks -> soccer).
   var nets = (data && data.networks || []).map(function (n) { return String(n).toLowerCase(); });
-  links.forEach(function (l) { l._offChannel = offChannel(l.label, nets); });
+  links.forEach(function (l) {
+    l._offChannel = offChannel(l.label, nets);
+    if (l.h || l.mbps) MEASURED[l.url] = { h: l.h || 0, mbps: l.mbps || 0 };   // measured by the server's health check
+  });
   links.sort(function (a, b) { return order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
   CHECKS = {};
@@ -416,7 +530,7 @@ async function getStreams(id, mediaType) {
       var tP = Date.now(), vP = await check(pu, null, deadline);
       if (vP === "good") {
         working[label] = (working[label] || 0) + 1;
-        out.push({ off: l._offChannel, rank: 1, ms: Date.now() - tP, label: label, detail: detail, stream: { name: "✅ " + label,
+        out.push({ off: l._offChannel, chan: !!l.chan, rank: 1, ms: Date.now() - tP, label: label, detail: detail, stream: { name: "✅ " + label,
           title: specs(pu, label, detail, "Works on this TV · free channel"), url: pu, quality: "Live",
           headers: { "User-Agent": UA } } });
       }
@@ -430,7 +544,7 @@ async function getStreams(id, mediaType) {
       var tC = Date.now(), vC = await check(cu, CDNLIVE + "/", deadline);
       if (vC === "good") {
         working[label] = (working[label] || 0) + 1;
-        out.push({ off: l._offChannel, rank: 1, ms: Date.now() - tC, label: label, detail: detail, stream: { name: "✅ " + label,
+        out.push({ off: l._offChannel, chan: !!l.chan, rank: 1, ms: Date.now() - tC, label: label, detail: detail, stream: { name: "✅ " + label,
           title: specs(cu, label, detail, "Works on this TV · checked just now"), url: cu, quality: "Live",
           headers: headersFor(CDNLIVE + "/") } });
       }
@@ -503,7 +617,8 @@ async function getStreams(id, mediaType) {
     if (globalThis.IGUANI_DEBUG) console.log("  " + hostOf(l.page || l.url) + " -> " + (res ? "fresh " : "as given ") + hostOf(url) + " " + verdict + " check " + (Date.now() - t0) + " ms, total " + (Date.now() - started));
     if (verdict === "good") {
       working[label] = (working[label] || 0) + 1;
-      out.push({ off: l._offChannel, rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: specs(url, label, detail, "Works on this TV · checked just now"),
+      if (url !== l.url && MEASURED[l.url] && !MEASURED[url]) MEASURED[url] = MEASURED[l.url];
+      out.push({ off: l._offChannel, chan: !!l.chan, pp: !!l.pp, rank: 1, ms: Date.now() - t0, label: label, detail: detail, stream: { name: "✅ " + label, title: specs(url, label, detail, "Works on this TV · checked just now"),
         url: url, quality: "Live", headers: headersFor(page, l.ua) } });
     } else if (verdict === "slow") {
       slow.push({ rank: 3, stream: { name: "⏳ " + label, title: specs(l.url || url, label, detail, "Slow to answer · try it"),
@@ -521,7 +636,14 @@ async function getStreams(id, mediaType) {
   if (left > 1500) {
     await Promise.all(cands.map(function (o) {
       return speed(o.stream.url, o.stream.headers && o.stream.headers.Referer, o.stream.headers && o.stream.headers["User-Agent"], left)
-        .then(function (r) { o.ratio = r; }, function () { o.ratio = null; });
+        .then(function (r) {
+          o.ratio = r ? r.ratio : null;
+          if (r && (r.h || r.mbps)) {
+            var me = MEASURED[o.stream.url] || {};
+            MEASURED[o.stream.url] = { h: r.h || me.h || 0, mbps: r.mbps || me.mbps || 0 };
+            o.stream.title = specs(o.stream.url, o.label, o.detail, (o.stream.title.split("\n").filter(function (t) { return /on this TV|Works|Live stream|try it/.test(t); })[0]) || "");
+          }
+        }, function () { o.ratio = null; });
     }));
     cands.forEach(function (o) {
       if (o.ratio == null) return;
@@ -543,7 +665,8 @@ async function getStreams(id, mediaType) {
     var english = lg === "English" ? 2 : lg === "" ? 1 : 0;      // unknown language beats a known foreign one, never a known English one
     var hd = q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0;
     var smooth = o.ratio == null ? 1 : o.ratio < 0.8 ? 2 : 0;        // keeps up = good; then quality decides
-    var score = english * 10000 + smooth * 1000 + hd * 100 + Math.max(0, 99 - Math.floor((o.ms || 9900) / 100));
+    // a PenguPlay backup never beats one of our own links of the same language / smoothness / quality
+    var score = english * 10000 + smooth * 1000 + hd * 100 + (o.pp ? 0 : 1 + Math.max(0, 98 - Math.floor((o.ms || 9900) / 100)));
     if (score > bestScore) { bestScore = score; best = o; }
   });
   if (best) {
@@ -561,7 +684,7 @@ async function getStreams(id, mediaType) {
   // A channel this game isn't on shows something else (2026-12-01: Jazz–Warriors, on KJZZ/Jazz+, started on a
   // "beIN SPORTS FHD" feed). When the game has its own working links, leave such channel feeds out altogether.
   if (out.some(function (o) { return !o.off && o.rank <= 1; })) out = out.filter(function (o) { return !o.off; });
-  out.sort(function (a, b) { return a.rank - b.rank || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
+  out.sort(function (a, b) { return a.rank - b.rank || ((a.pp ? 1 : 0) - (b.pp ? 1 : 0)) || ((a.ratio == null ? 0.6 : a.ratio) - (b.ratio == null ? 0.6 : b.ratio)); });
   console.log("iGuani Live: " + out.length + " links for " + id + " in " + (Date.now() - started) + " ms (" + opened + " pages opened)");
   // The list never refreshes while it is open, so "just now" / "N min ago" go stale: show the clock time of the check.
   out.forEach(function (o) {

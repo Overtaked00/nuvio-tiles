@@ -200,6 +200,9 @@ def main():
         alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken")) and not (hs.get(src_key(s)) or {}).get("wrong")]
         srcs = [{**s, "score": score(hs.get(src_key(s))),
                  **({"emb": hs[src_key(s)]["emb"]} if s["t"] == "dlhd" and (hs.get(src_key(s)) or {}).get("emb") else {}),
+                 # measured by health.py from the video itself (real picture height, Mbps), not the name's "HD"/"4K"
+                 **({"h": hs[src_key(s)]["h"]} if (hs.get(src_key(s)) or {}).get("h") else {}),
+                 **({"mbps": hs[src_key(s)]["mbps"]} if (hs.get(src_key(s)) or {}).get("mbps") else {}),
                  **({"demoted": True} if src_key(s) in dem or (hs.get(src_key(s)) or {}).get("slate") else {})}
                 for s in (alive or srcs[:1])]
         h = hc.get(str(c["num"]), {})
