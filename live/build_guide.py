@@ -8,6 +8,8 @@ Usage: python3 live/build_guide.py [epg.pw.xml.gz|""] [out.json]
 """
 import concurrent.futures as cf, datetime, gzip, io, json, os, re, sys, urllib.parse, urllib.request
 from xml.etree import ElementTree as ET
+import socket
+socket.setdefaulttimeout(90)   # 2026-12-02 18:00 UTC run hung 10 min on a stalled download; normally the step takes ~8 s
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EPG_URL = "https://epg.pw/xmltv/epg_US.xml.gz"
@@ -33,7 +35,7 @@ def iso(d): return d.isoformat().replace("+00:00", "Z")
 def open_gz(src, url):
     if src:
         return gzip.open(src)
-    return gzip.GzipFile(fileobj=io.BytesIO(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300).read()))
+    return gzip.GzipFile(fileobj=io.BytesIO(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()))
 
 def read_programmes(fh, want_ids=None, want_names=None, lo=None, hi=None):
     """{key: [prog]}; key = channel id (want_ids) or display-name (want_names)."""
