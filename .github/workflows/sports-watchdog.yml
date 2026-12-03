@@ -1,0 +1,17 @@
+name: Sports watchdog
+# Every 15 min during US game hours: each live game on ESPN must show in iGuani's Sports rows with links.
+# A failed run (GitHub emails the owner) means a live game is hidden or has no links.
+on:
+  schedule:
+    - cron: "*/15 17-23 * * *"
+    - cron: "*/15 0-5 * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node live/watchdog/check_live.mjs
