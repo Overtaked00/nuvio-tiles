@@ -363,7 +363,9 @@ function mbpsOf(url) {
   return me && me.mbps ? me.mbps.toFixed(1) + " Mbps" : "";
 }
 var LANGS = { english: "English", spanish: "Spanish", "español": "Spanish", french: "French", dutch: "Dutch",
-  portuguese: "Portuguese", polish: "Polish", german: "German", italian: "Italian", arabic: "Arabic", turkish: "Turkish" };
+  portuguese: "Portuguese", polish: "Polish", german: "German", italian: "Italian", arabic: "Arabic", turkish: "Turkish",
+  croatian: "Croatian", serbian: "Serbian", greek: "Greek", bulgarian: "Bulgarian", czech: "Czech", hebrew: "Hebrew",
+  romanian: "Romanian", hungarian: "Hungarian", russian: "Russian", chinese: "Chinese" };
 // Hosts that carry Chinese-commentary feeds (heard on 2026-11-30: Ak47live "CH 2" on rtmpcdn.com was a Chinese
 // broadcast of Nuggets-Pistons; PlayZ/aisports "moviebox" is a Chinese sports app).
 var CHINESE_HOSTS = /(^|\.)(rtmpcdn\.com|aisports\.mobi|migu\.cn|[a-z0-9-]+\.cn)$/i;
@@ -377,6 +379,8 @@ function language(label, detail, url) {
   if (/french|français|\bfr\b|rmc|canal\+/.test(t)) return "French";
   if (/arabic|\bar\b|bein.*ar/.test(t)) return "Arabic";
   if (/portugu|\bbr\b|\bpt\b/.test(t)) return "Portuguese";
+  // foreign channels by country name (2026-12-02: "Sportklub 1 Croatia" was listed for Lakers-Pelicans)
+  if (/croatia|serbia|sportklub|arena sport|greece|nova sports|bulgaria|czech|israel|romania|hungary|poland|turkey|italy|germany|spain|france|mexico|argentina|brazil/.test(t)) return "Not English";
   if (/english|usa?\b|\buk\b|\bca\b|tsn|espn|fox|nfl|nba tv|sky sports|cbs|nbc|abc|multi.?aud/.test(t)) return "English";   // US multi-audio feeds carry English
   return "";
 }
@@ -675,11 +679,13 @@ async function getStreams(id, mediaType) {
   }
   out = out.concat(slow);
   out.forEach(function (o) { if (o.rank === 1 && o.ratio != null && o.ratio >= 0.8) o.rank = 2; });   // will-buffer links sink
-  out.forEach(function (o) { var lg = language(o.label, o.detail, o.stream.url); if (o.rank === 1 && lg && lg !== "English") o.rank = 2; });   // foreign commentary sinks
+  // foreign commentary sinks, also links the server already saw working (rank 0): 2026-12-02 a Chinese "CH 2" and a
+  // Croatian Sportklub feed sat 2nd/3rd for Lakers-Pelicans because only rank 1 was sunk
+  out.forEach(function (o) { var lg = language(o.label, o.detail, o.stream.url); if (o.rank >= 0 && o.rank <= 1 && lg && lg !== "English") o.rank = 2; });
   // Unknown-language links sink below working English ones too: on 2026-11-30 an unlabelled "SD SERVER" (LivXow) was a
   // Chinese broadcast of Lakers-Rockets and the TV started it because it downloaded fastest.
-  var enOk = out.some(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === "English"; });
-  if (enOk) out.forEach(function (o) { if (o.rank === 1 && language(o.label, o.detail, o.stream.url) === "") o.rank = 2; });
+  var enOk = out.some(function (o) { return o.rank <= 1 && o.rank >= -1 && language(o.label, o.detail, o.stream.url) === "English"; });
+  if (enOk) out.forEach(function (o) { if ((o.rank === 0 || o.rank === 1) && language(o.label, o.detail, o.stream.url) === "") o.rank = 2; });
   out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = "Channel feed · may show another event\n" + o.stream.title.replace(/^[^\n]*on this TV[^\n]*\n?/, ""); } });
   // A channel this game isn't on shows something else (2026-12-01: Jazz–Warriors, on KJZZ/Jazz+, started on a
   // "beIN SPORTS FHD" feed). When the game has its own working links, leave such channel feeds out altogether.
