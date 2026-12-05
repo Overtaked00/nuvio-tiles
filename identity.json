@@ -1,0 +1,1508 @@
+{
+ "updated": "2026-12-05T22:28:02.137061Z",
+ "links": {
+  "ns:nuvio_sport_dlv_ch_385_sec-network": {
+   "num": 205,
+   "slate": true,
+   "blank": true,
+   "png": "205_51013705.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8": {
+   "num": 205,
+   "slate": true,
+   "blank": true,
+   "png": "205_16627475.png"
+  },
+  "dlhd:385": {
+   "num": 205,
+   "slate": true,
+   "blank": true,
+   "png": "205_21751488.png"
+  },
+  "iptv:https://tvsen6.aynaott.com/nfl/index.m3u8": {
+   "num": 209,
+   "slate": true,
+   "blank": true,
+   "png": "209_74030835.png"
+  },
+  "iptv:https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ced7d5df64be98e07ed47b6/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=62dac4b1-1ed7-4313-b3f1-cc44c2514921&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=a543c584-f663-450e-9ec2-3d0a32912f7c&userId=&serverSideAds=true": {
+   "num": 209,
+   "slate": true,
+   "blank": true,
+   "png": "209_46674650.png"
+  },
+  "iptv:https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/6792c30abc03978b9b8bb832/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=c9821e3b-8123-458c-8e69-15550bde1f60&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=dee970a8-7a05-403c-ac1d-507f45a1c5ba&userId=&serverSideAds=true": {
+   "num": 211,
+   "slate": true,
+   "blank": true,
+   "png": "211_36419275.png"
+  },
+  "dlhd:318": {
+   "num": 216,
+   "slate": true,
+   "blank": true,
+   "png": "216_92731580.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a05s": {
+   "num": 216,
+   "slate": true,
+   "blank": true,
+   "png": "216_12715245.png"
+  },
+  "iptv:https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/6231ec4b62cd1f0007093c7b/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel": {
+   "num": 310,
+   "slate": true,
+   "blank": true,
+   "png": "310_10920522.png"
+  },
+  "iptv:https://c.mjh.nz/weather_in_90_seconds": {
+   "num": 312,
+   "slate": true,
+   "blank": true,
+   "png": "312_75014931.png"
+  },
+  "iptv:https://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8": {
+   "num": 321,
+   "slate": true,
+   "blank": true,
+   "png": "321_68665948.png"
+  },
+  "iptv:https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ca670f6593a5d78f0e85aed/master.m3u8?advertisingId=&appName=web&appStoreUrl=&appVersion=DNT&app_name=&architecture=&buildVersion=&deviceDNT=0&deviceId=5ca670f6593a5d78f0e85aed&deviceLat=&deviceLon=&deviceMake=web&deviceModel=web&deviceType=web&deviceVersion=DNT&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false&sid=174&terminate=false&userId=": {
+   "num": 330,
+   "slate": true,
+   "blank": true,
+   "png": "330_17117670.png"
+  },
+  "iptv:http://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/channel/5ca670f6593a5d78f0e85aed/master.m3u8?appName=web&appVersion=unknown&clientTime=0&deviceDNT=0&deviceId=6c271cb2-30d3-11ef-9cf5-e9ddff8ff496&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=unknown&includeExtendedEvents=false&serverSideAds=false&sid=9e4dfe90-0228-4bbb-b7cd-1e422a0e7cbb": {
+   "num": 330,
+   "slate": true,
+   "blank": true,
+   "png": "330_43059579.png"
+  },
+  "iptv:http://88.212.15.50/live/test_disney/playlist.m3u8": {
+   "num": 601,
+   "slate": true,
+   "blank": true,
+   "png": "601_41623062.png"
+  },
+  "iptv:http://181.224.255.210:8001/play/a0rf/index.m3u8": {
+   "num": 701,
+   "slate": true,
+   "blank": true,
+   "png": "701_185504.png"
+  },
+  "iptv:https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5f988934a507de00075d9ae7/master.m3u8?advertisingId=channel&appName=rokuchannel&appVersion=1.0&bmodel=bm1&channel_id=channel&content=channel&content_rating=ROKU_ADS_CONTENT_RATING&content_type=livefeed&coppa=false&deviceDNT=1&deviceId=channel&deviceMake=rokuChannel&deviceModel=web&deviceType=rokuChannel&deviceVersion=1.0&embedPartner=rokuChannel&genre=ROKU_ADS_CONTENT_GENRE&is_lat=1&platform=web&rdid=channel&studio_id=viacom&tags=ROKU_CONTENT_TAGS": {
+   "num": 707,
+   "slate": true,
+   "blank": true,
+   "png": "707_68384265.png"
+  },
+  "ns:nuvio_sport_dlv_ch_644_tcm": {
+   "num": 713,
+   "slate": true,
+   "blank": true,
+   "png": "713_94525963.png"
+  },
+  "iptv:https://nbcu-telemundoflorida-firetv.amagi.tv/playlist1080.m3u8": {
+   "num": 802,
+   "slate": true,
+   "blank": true,
+   "png": "802_50305531.png"
+  },
+  "iptv:https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8": {
+   "num": 310,
+   "hash": "293529a52987198f190f390f380b381b380bf88bf0cef0cef0ce598e4c9eee32",
+   "png": "310_57767603.png",
+   "looks_like": [
+    "CBS News 24/7"
+   ]
+  },
+  "ns:nuvio_sport_scorezone_ch_us-nbc-news": {
+   "num": 102,
+   "hash": "379c273e673e233a333a333a3332333e232e316e312e332e332c32bc321d2611",
+   "png": "102_85517179_8s.png"
+  },
+  "pluto:5df97894467dfa00091c873c": {
+   "num": 102,
+   "hash": "01e601e201ea01e601e635eec9eecdece5cca1cc01cc01ec01f201b201b201f2",
+   "png": "102_75939968.png"
+  },
+  "iptv:https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001": {
+   "num": 311,
+   "hash": "430f43076325c321c361c561c7f1cdf0ca70ee70e670ef98bcb0f3b5e1b5e1f1",
+   "png": "311_63288884.png",
+   "looks_like": [
+    "NBC News NOW"
+   ]
+  },
+  "iptv:https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003": {
+   "num": 311,
+   "hash": "430f43076325c321c361c561c7f1cdf0ca70ee70e670ef98bcb0f3b5e1b5e1f1",
+   "png": "311_66190503.png",
+   "looks_like": [
+    "NBC News NOW"
+   ]
+  },
+  "iptv:https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8": {
+   "num": 311,
+   "hash": "430f43076325c321c361c561c7f1cdf0ca70ee70e670ef98bcb0f3b5e1b5e1f1",
+   "png": "311_24617238.png",
+   "looks_like": [
+    "NBC News NOW"
+   ]
+  },
+  "iptv:https://pb-o6czxr182vtiv.akamaized.net/master.m3u8": {
+   "num": 102,
+   "hash": "a49d0295cbb183318315831583b5833583358314839403d720fe207d12f506ed",
+   "png": "102_20545819.png"
+  },
+  "iptv:https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8": {
+   "num": 102,
+   "hash": "a49d0295cbb183318315831583b5833583358314839403d720fe207d12f506ed",
+   "png": "102_20970492.png"
+  },
+  "ns:nuvio_sport_dlv_ch_345_cnn": {
+   "num": 103,
+   "hash": "c671cd89cda2cd0a8cac897c897ced78ab58f31ae3b313f05b725a5244e392c1",
+   "png": "103_91970127_8s.png"
+  },
+  "iptv:http://212.5.144.156:8080/cnn/index.m3u8": {
+   "num": 103,
+   "hash": "cb39d029d8bb8c6a4c6e4a36c71fd18e40aa51a1c13371316ad95a93455154e1",
+   "png": "103_35313300.png"
+  },
+  "iptv:https://tvsen6.aynaott.com/cnn/index.m3u8": {
+   "num": 103,
+   "hash": "6358705870185a981a58b11a4938795a711a713d49be4d9c1c990ca30c9fd198",
+   "png": "103_77621870.png"
+  },
+  "iptv:https://p13.usnlive.com/stream/cnn.m3u8": {
+   "num": 103,
+   "hash": "9013801333189256a646a6d23c622d631f599f20b7743344b3a4b2b486f88e78",
+   "png": "103_39737750.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_fox-news": {
+   "num": 104,
+   "hash": "53df5bcf4e4de669b64bb44b32693a2d1a4d06ce064b1bb61f5f256920f960bf",
+   "png": "104_32368539.png"
+  },
+  "iptv:http://247preview.foxnews.com/hls/live/2020027/fncv3preview/primary.m3u8": {
+   "num": 104,
+   "hash": "13df5bcf4e4de649b64bb64b30693a2d1a4d1ece064b17b75f376149256916bf",
+   "png": "104_65522554.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-ms-now": {
+   "num": 105,
+   "hash": "5377591343334693469346938693069b0e9a1f0e184f38c778464cd154f5b4c3",
+   "png": "105_85346502.png"
+  },
+  "iptv:https://tvsen6.aynaott.com/msnbc/index.m3u8": {
+   "num": 105,
+   "hash": "000f90569912c9338d334e2a4832c869ccc5cccc8c848cac0db4513954f138c1",
+   "png": "105_45539289.png"
+  },
+  "iptv:https://p13.usnlive.com/stream/msnbc.m3u8": {
+   "num": 105,
+   "hash": "000f90569992c93389334e3a4830cc79cce4cccc8c848ab414bc4cdb5cf130c1",
+   "png": "105_53739289.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_cnbc": {
+   "num": 106,
+   "hash": "9e969d0e9ca69c9c1ccc1cec54a6d165e171cd319472dc68596835687170b178",
+   "png": "106_60102661_8s.png"
+  },
+  "dlhd:309": {
+   "num": 106,
+   "hash": "c8f38a778a739ad99bc99ae99afb5a99d05881f887ec13f433b149cc4ddc89b0",
+   "png": "106_60324857.png"
+  },
+  "iptv:https://cnbc-live.akamaized.net/cnbc/master.m3u8": {
+   "num": 106,
+   "hash": "0c3f066f07cf278f20c70867ca4a0a4f0a471867b8ef39cf34ad226f6a2366bb",
+   "png": "106_52970945.png"
+  },
+  "iptv:https://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8": {
+   "num": 106,
+   "hash": "66e5564555b55534607548b540a765a743a74276673368d06851715433d42cd1",
+   "png": "106_94181522.png"
+  },
+  "iptv:https://tvsen6.aynaott.com/cnbc/index.m3u8?e=1784102539&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=79af8268c0330df2560ca626432a0d66": {
+   "num": 106,
+   "hash": "ff80ff80ffb0fff0fef9ce51dc6958ad39255d266c234e736dd97699fa8cfe86",
+   "png": "106_24671824.png"
+  },
+  "ns:nuvio_sport_dlv_ch_297_fox-business": {
+   "num": 107,
+   "hash": "0ac11dc11de11fe31ff17aa112c92dc325c732e35f4919829e00000280000001",
+   "png": "107_53855250_8s.png"
+  },
+  "iptv:https://tvsen6.aynaott.com/foxbusiness/index.m3u8": {
+   "num": 107,
+   "hash": "0397868324b164392439343930392639361d360f343e24de278e8a6b023346b3",
+   "png": "107_82891198.png"
+  },
+  "iptv:https://247preview.foxbusiness.com/hls/live/2020026/fbnv3preview/primary.m3u8": {
+   "num": 107,
+   "hash": "43c34357655ea55e255f7566567839551d5335583158327320792a6c223c80f8",
+   "png": "107_63195449.png"
+  },
+  "ns:nuvio_sport_dlv_ch_394_the-weather-channel": {
+   "num": 112,
+   "hash": "1cec3efc1cec2c6d3001708d7049703d62d542cb4cc7141f00ad03b0de9cdedc",
+   "png": "112_67008432_8s.png"
+  },
+  "iptv:https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8": {
+   "num": 112,
+   "hash": "99bf99be956327c627c625cc15d113d106d33cd33cd51dd519d533d333f3ccee",
+   "png": "112_43603533.png"
+  },
+  "iptv:https://a-cdn.klowdtv.com/live2/theweatherchannel_720p/playlist.m3u8": {
+   "num": 112,
+   "hash": "99bf99be95e307c627c625cc15d113d106d33cd33cd51dd519d533d333d38cee",
+   "png": "112_20881522.png"
+  },
+  "pluto:6508be683a0d700008c534e4": {
+   "num": 117,
+   "hash": "1c7f343f253da30c730e721e781cdc18dd98b65c32ec7a6c386daf2debac49ae",
+   "png": "117_39948195.png"
+  },
+  "iptv:https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8": {
+   "num": 117,
+   "hash": "1f9f1e8f1fcf1fcb1fcb1fcb1fcf1dcf2dcf4fcf5dcf0dcf0d0f0c4d8fcd803f",
+   "png": "117_51597811.png"
+  },
+  "pluto:63d025db4e83e700086eaa96": {
+   "num": 118,
+   "hash": "4067409b021b121f0c7f4733461b469346f34c738e7193171f26159728df0197",
+   "png": "118_50013859.png"
+  },
+  "iptv:https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8": {
+   "num": 118,
+   "hash": "4097431b021f125d0c1b461b469b469b46d14c698f291b291fa2179339af13a7",
+   "png": "118_87274414.png"
+  },
+  "iptv:https://pb-k5p02dtnr2162.akamaized.net/LiveNOW_from_FOX.m3u8": {
+   "num": 118,
+   "hash": "4097409b021d121f0d9b469b469b46dbc6e14ce18e691a671f76177728c701a7",
+   "png": "118_76720650.png"
+  },
+  "iptv:https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8": {
+   "num": 313,
+   "hash": "402d45060086219751cf9a469c469ce69c649c588ec827ca0f2c173528ef13a7",
+   "png": "313_79369340.png",
+   "looks_like": [
+    "LiveNOW from FOX"
+   ]
+  },
+  "ns:nuvio_sport_cdn_ch_xx_espn": {
+   "num": 201,
+   "hash": "4e070f07e07630f0c0f731b118e626cd878d1da399907242da96a76aed64fa84",
+   "png": "201_43855200.png"
+  },
+  "iptv:http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8": {
+   "num": 201,
+   "hash": "46c5c2b1db3338b338b332b232f170e179e1a445b04ca048a8c88f4acf6ae0fa",
+   "png": "201_22743400_8s.png"
+  },
+  "iptv:http://212.5.144.156:8080/espn/index.m3u8": {
+   "num": 201,
+   "hash": "56d994ef4cc958d958c5d946b246b24a94439c73d0f3935d124512261904a287",
+   "png": "201_38386744.png"
+  },
+  "iptv:http://205.235.6.29:8000/play/a0wl/index.m3u8": {
+   "num": 201,
+   "hash": "1b591e091a012508262ca3e0490b003e7e28c86d81610285f017801f00f20600",
+   "png": "201_17484109.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a05u/index.m3u8": {
+   "num": 201,
+   "hash": "5c195d59006749654174817e92b600be209b20fb22fb02ff007f4d2d56955696",
+   "png": "201_70599655.png"
+  },
+  "iptv:http://181.224.200.5:2277/play/a02g/index.m3u8": {
+   "num": 201,
+   "hash": "8d19971b1b0c0c8e0c921bca93ca13c497a6a62ca735ec95d9894b3b1e539e0c",
+   "png": "201_66074421.png"
+  },
+  "iptv:http://181.78.197.59:8000/play/a07z/index.m3u8": {
+   "num": 201,
+   "hash": "1f93479d478d6763477d401d4c19081b0819181b07db06db46c359d158cb9e67",
+   "png": "201_81998935.png"
+  },
+  "iptv:http://168.228.44.241:9997/play/a06p/index.m3u8": {
+   "num": 201,
+   "hash": "1f93479d478d6763477d401d4c19081b0819181b07db06db46c359d158cb9e67",
+   "png": "201_8672514.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_espn-2": {
+   "num": 202,
+   "hash": "c44270330736199b119bb0988cc8e0cd34dd641d4914a91e1d5f09488aac8d5c",
+   "png": "202_58687474.png"
+  },
+  "iptv:http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8": {
+   "num": 202,
+   "hash": "c7188318e01058100e10c790c330c330c724cf00cd90899991cc8388caa3c862",
+   "png": "202_28340305.png"
+  },
+  "dlhd:45": {
+   "num": 202,
+   "hash": "deb45b1e43598348c1cbe4c9e4c6ecc6cce7cc4fc71bae4eae4e2a6e3aa76b67",
+   "png": "202_72356999.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a05s/index.m3u8": {
+   "num": 202,
+   "hash": "1b734f315615169516975f050f99169713b756b747190f1d0f930f9f410fb006",
+   "png": "202_53092432.png"
+  },
+  "iptv:https://cdn-5.nxplay.com.br/ESPN_2/tracks-v2a1/mono.m3u8": {
+   "num": 202,
+   "hash": "84a38d13dd5bd9714b20a8aaa8beaff90db09b3ec9d3e2f367bdf1f5c0fdca2b",
+   "png": "202_63177538.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a02u/index.m3u8": {
+   "num": 202,
+   "hash": "e3f90cf9841a9c599a66903e9492981bbc2d9cdf8cdab91838f973f8c1f8e0f0",
+   "png": "202_78140761.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a03m": {
+   "num": 202,
+   "hash": "580b48291c2d54274627269f319f307f045f04cf104f3073307b707152eb8e87",
+   "png": "202_81261740.png"
+  },
+  "iptv:http://38.211.118.56:50002/play/a0fa/index.m3u8": {
+   "num": 202,
+   "hash": "4da845592651a6497a7176510659046167e5655347316705640568387d3a4038",
+   "png": "202_84998857_8s.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_espn-u": {
+   "num": 203,
+   "hash": "8d9b5495e29a6055cd3f39177396e58b72cb991db73b0d789d935bb368abaaa8",
+   "png": "203_59151409.png"
+  },
+  "iptv:http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8": {
+   "num": 203,
+   "hash": "a3217935791d9933b90d34662470642c74bc712db533b819584c64a7240f34ec",
+   "png": "203_37753315.png"
+  },
+  "dlhd:316": {
+   "num": 203,
+   "hash": "7bcd1947850398710479273d7d9e1dfe8cbf8c9e889e999f09df38db78eedaac",
+   "png": "203_44419752.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_fox-sports-1": {
+   "num": 207,
+   "hash": "6f036c95cdbd90c30701a325938191c2e2cae6c342c36fc36de29d88998d0bed",
+   "png": "207_78917396.png"
+  },
+  "iptv:http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8": {
+   "num": 207,
+   "hash": "2e036c99ccbd90bd02ba2229938191c2a2c2a6c362c166c36de29d8891c94ef1",
+   "png": "207_85735729.png"
+  },
+  "dlhd:39": {
+   "num": 207,
+   "hash": "a36d0f151a496268c46df33f1dbf2eb12f493da1f8c93939f8b8dce4dcec1d15",
+   "png": "207_12892138.png"
+  },
+  "iptv:http://stream.fs1.tv:8080/hls/webstream.m3u8": {
+   "num": 207,
+   "hash": "127a10da91f813b413ba13b893a711a711a797bf96de14fe24fe2cef2ced2ced",
+   "png": "207_68036219.png"
+  },
+  "ns:nuvio_sport_dlv_ch_405_nfl-network": {
+   "num": 209,
+   "hash": "a529906c466473a82d2c863ca68ca4ccc48c2788645812212261e263261f2299",
+   "png": "209_13957426.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_nba-tv": {
+   "num": 211,
+   "hash": "0ac11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "211_67589993_8s.png",
+   "slate": true
+  },
+  "iptv:https://amg00556-amg00556c3-firetv-us-6060.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 211,
+   "hash": "c20d84d90c4e1c41124233403b4239421842fd423d50315458563f422cc6b80e",
+   "png": "211_42910444.png"
+  },
+  "iptv:https://pb-5pdyic0cu7tri.akamaized.net/NBA.m3u8": {
+   "num": 211,
+   "hash": "c20d84d90c4e1c41124233403b4239421842fd423d50315458563f422cc6b80e",
+   "png": "211_38124521.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_NBA/index.m3u8": {
+   "num": 211,
+   "hash": "59a759a1339cf6d8e669c6792149c64dce816259465d041d9e27caa7c13ca9f4",
+   "png": "211_30352356.png"
+  },
+  "iptv:http://rezofoot.tv/NBATV/index.m3u8": {
+   "num": 211,
+   "hash": "6ad95ad91139158612a396e7c2f102f8a7efa60f62c760dbfa9bdeadd9ed28dc",
+   "png": "211_77822048.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-cbs-sports-network": {
+   "num": 214,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "214_83492442_8s.png",
+   "slate": true
+  },
+  "ns:nuvio_sport_dlv_ch_397_big-ten-network-btn": {
+   "num": 215,
+   "hash": "9b811e09474504626521272b2627936ca568e468f72037248b284aec48eccd24",
+   "png": "215_28683985.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-big-ten-network": {
+   "num": 215,
+   "hash": "aed13ca949ae0396263b307c08d819dbb8bd26bf26cf13cf39bfc8bbc8eddec3",
+   "png": "215_50622091.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_BTN/index.m3u8": {
+   "num": 215,
+   "hash": "9649d4d5a4cf86cf36bd317d937cd1dd529f1337936b99cf25bf69adc8eddfc9",
+   "png": "215_71415895.png"
+  },
+  "dlhd:397": {
+   "num": 215,
+   "hash": "90f98f1946981a8c82c9017e8126037e0a5800d98a19ba2c8c8308d948edcc4c",
+   "png": "215_99190365.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_golf-channel": {
+   "num": 216,
+   "hash": "1f344f78873384c463302d4739cd41be00f3299b06ec25cd16cc91ec46d63692",
+   "png": "216_78328610.png"
+  },
+  "iptv:https://tvsen6.aynaott.com/golfchannel/index.m3u8": {
+   "num": 216,
+   "hash": "00f3806c183c8cc9b00d682e5ae35a641be393696325c935d335c375f2737102",
+   "png": "216_3946236.png"
+  },
+  "iptv:https://dash4.antik.sk/live/test_golf_channel/playlist.m3u8": {
+   "num": 216,
+   "hash": "986b1c8f5dce83fcc13fe10f12178b31430e824e024e218c518c80cc66dd7c12",
+   "png": "216_53133182_8s.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a04q/index.m3u8": {
+   "num": 216,
+   "hash": "c00f8401c4249c27307d327333f203b20613c011ea0568e5c05dec25cc730e73",
+   "png": "216_1718167.png"
+  },
+  "iptv:http://45.228.234.62:8000/play/a03b/index.m3u8": {
+   "num": 216,
+   "hash": "c00f8401c4249c27307d327333f203b20613c011ea0568e5c05dec25cc730e73",
+   "png": "216_47894481.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-wjbk": {
+   "num": 302,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "302_39581736_8s.png",
+   "slate": true
+  },
+  "pluto:667f3779ca746800086fdc44": {
+   "num": 302,
+   "hash": "409b429b011f321f4d990c9b8c9b0c9b4cd14c698f392f2917aa169339971397",
+   "png": "302_31863772.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-wdiv": {
+   "num": 304,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "304_69602044_8s.png",
+   "slate": true
+  },
+  "iptv:https://pubads.g.doubleclick.net/ssai/event/-2ZiaXcPRBaDmq0dLLnpOQ/master.m3u8": {
+   "num": 304,
+   "hash": "40cf4307032703678767c6b7c5b7d5b3cc834c924d125d924cb28c95bc3d7737",
+   "png": "304_65520815.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-wxyz": {
+   "num": 307,
+   "hash": "1ac11fc11de11fe31ff15d216dc936c35a67597b3f8925c09f00000280000001",
+   "png": "307_63879699_8s.png",
+   "slate": true
+  },
+  "iptv:https://content.uplynk.com/channel/9c9e4e410b5a471391c116166d8c010e.m3u8": {
+   "num": 307,
+   "hash": "5f8349c196c06149e0427042ec486fc8f7c97fc84078406720e7a1e7be797ef8",
+   "png": "307_88809808_8s.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-wwj": {
+   "num": 362,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "362_13283313_8s.png",
+   "slate": true
+  },
+  "pluto:634f2610d5023700078f7dee": {
+   "num": 362,
+   "hash": "108391e230f2b1f2b17ab0e8f0f0d0f0c843c057e30fe607e01a4cad4c61112f",
+   "png": "362_1974243.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_cbs": {
+   "num": 310,
+   "hash": "f40be20ee201e205e20de20de60de60de60dc20de20dc24d920ce20c602d606f",
+   "png": "310_75936141.png"
+  },
+  "iptv:https://amg01438-amg01438c32-vizio-us-10898.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 310,
+   "hash": "ce308c328e1b8e1b8f428f128f928fb28f328f328c528cd20eca0b128a70ee70",
+   "png": "310_21977419.png"
+  },
+  "iptv:https://amg01438-amg01438c9-vizio-us-10858.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 310,
+   "hash": "40f147b389b399a389e88df49d7099748f7c1e1841d960f920d93dd929353bb1",
+   "png": "310_30859032.png"
+  },
+  "iptv:https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8": {
+   "num": 310,
+   "hash": "780078087838780c680e6e066e164f0b4b0b5b2b5b305b305b30531873187338",
+   "png": "310_9723386.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_nbc": {
+   "num": 311,
+   "hash": "f8f2380f1dbd9ef1bf793c2fb4b3bc333794879807a30f33070307cf07dbc024",
+   "png": "311_68026992.png"
+  },
+  "iptv:https://amg01438-amg01438c8-vizio-us-10941.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 311,
+   "hash": "3d173ec77e127a197c4d6e60c968c18ce6cca60ca63ee68ea65e665c6e546e76",
+   "png": "311_98588317.png"
+  },
+  "iptv:https://d368vp0qqzvkid.cloudfront.net/11603/88889711/hls/master.m3u8?ads.xumo_channelId=88889711a&ads.xumo_ifaType=&ads.xumo_providerId=3822&ads.xumo_providerName=NBCNBA": {
+   "num": 311,
+   "hash": "c0044e4c6ab821b003302030267120f0396139628c5eca5ccdcc70f028e1b161",
+   "png": "311_61813611.png"
+  },
+  "iptv:https://amg01438-amg01438c11-vizio-us-10928.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 311,
+   "hash": "cb61c33ca32ba32a929cb1ae81aac172d0f2e07a21be89acc8bc8878e4787e18",
+   "png": "311_25844446.png"
+  },
+  "iptv:https://content.uplynk.com/channel/e72660594b7a4182982af1690609683d.m3u8": {
+   "num": 311,
+   "hash": "64ec6d2cab3c1b38063c136689e6496439666ec654cf609f769e7efe6e297f39",
+   "png": "311_97338611.png"
+  },
+  "iptv:https://amg01438-amg01438c15-vizio-us-10864.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 311,
+   "hash": "03df03ff21bb136f026d075e0356186d087e07fe077e04df0cdf0cdf0cdf08df",
+   "png": "311_26044311.png"
+  },
+  "iptv:https://d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247&ads.asnw=169843&ads.afid=137704898&ads.sfid=16772607&ads.csid=xumo_[PLATFORM]_NBCNewsNOW_ssai_cro&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads._fw_did=[IFA]&ads._fw_vcid2=512116:[IFA]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_language=[content_language]&ads._fw_content_rating=[content_rating]&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads._fw_deviceType=3-Connected_TV&ads.appVersion=[APP_VERSION]&ads.appName=XumoPlay&ads.xumo_contentId=1828&ads.xumo_contentName=NBCNewsNOW&ads.xumo_providerId=1828&ads.xumo_providerName=NBCNewsNOW&ads.channelId=99991247&ads._fw_ifa_type=[IFA_TYPE]": {
+   "num": 311,
+   "hash": "430f43076325c321c361c561c7f1cdf0ca70ee70e670ef98bcb0f3b5e1b5e1f1",
+   "png": "311_78959376.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_abc": {
+   "num": 312,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "312_88654561_8s.png",
+   "slate": true
+  },
+  "iptv:https://amg01942-amg01942c6-stirr-us-10178.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 312,
+   "hash": "7e99f7a9a7a9e7a9e7c997d987f38df199f11acb3cdf0cf539e191edf0edf0f3",
+   "png": "312_44379702.png"
+  },
+  "iptv:https://amg01438-amg01438c4-vizio-us-10920.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 312,
+   "hash": "283e358d63c84b68660844668786898be889949d94c894f36b2b7a492c2b8093",
+   "png": "312_27886399.png"
+  },
+  "iptv:https://amg01438-amg01438c13-vizio-us-10921.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 312,
+   "hash": "0d9945b7803f81ff8cff61ff223d621d201d78194b8e49fa307eb66c3e577fd1",
+   "png": "312_44282750.png"
+  },
+  "iptv:https://amg01438-amg01438c6-vizio-us-10897.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 312,
+   "hash": "70c370cb48d3ccd3ccd18ca99c2d9c659c659c659c65986158615c2d3c653c67",
+   "png": "312_94973574.png"
+  },
+  "iptv:https://amg01438-amg01438c3-vizio-us-10813.playouts.now.amagi.tv/playlist.m3u8": {
+   "num": 312,
+   "hash": "59c95527983710379335193d173d973997355f334633624f2639ae313a967e94",
+   "png": "312_4758612.png"
+  },
+  "iptv:https://content.uplynk.com/channel/39919d3f7a074eefa8bf579214e952f9.m3u8": {
+   "num": 312,
+   "hash": "43b86b316a9cfad8bad48af40af84af08b4ec8c2d160c170c178617861786178",
+   "png": "312_68165963_8s.png"
+  },
+  "iptv:https://d4bq78o8d5tf5.cloudfront.net/ABC_2020.m3u8": {
+   "num": 312,
+   "hash": "03ff03ff01ff02ff03ff01bf00bf13fe137c133cc39cd99cd99c7a19631d239f",
+   "png": "312_54675096.png"
+  },
+  "iptv:https://stream.onecloudlive.in/foxtv/foxtv/index.m3u8": {
+   "num": 313,
+   "hash": "0000011b02ec0e7e0c5b0c730e730eca394f358370c9b9417047723789000000",
+   "png": "313_57577514.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a08a/index.m3u8": {
+   "num": 313,
+   "hash": "3a6879dd619d42ff967e19b39ec1d2d96bce78e31c111434871e4b43c181a0e2",
+   "png": "313_59588418.png"
+  },
+  "iptv:http://92.114.85.87:8015/play/a00a/index.m3u8": {
+   "num": 313,
+   "hash": "927c927e04ff833f1faf88dde1d1a69386c9ace026338798cb30ce6c61ca60eb",
+   "png": "313_21382346.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_tnt": {
+   "num": 320,
+   "hash": "c3f063b161b9c1b0cd8dcf8d498349131921326496765a760e4e5c854cc10fc0",
+   "png": "320_33092586.png"
+  },
+  "iptv:http://212.5.144.156/tnt/index.m3u8": {
+   "num": 320,
+   "hash": "83268c9600c06248437811795698c59c8f2ccf1c4e1e563a739a73bd666ce466",
+   "png": "320_8491512.png"
+  },
+  "iptv:https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8": {
+   "num": 320,
+   "hash": "c3f063b161b1c1b0cda9cf8d498d19b51a713272966a5a660e4f5e876e831fc1",
+   "png": "320_68110234.png"
+  },
+  "dlhd:338": {
+   "num": 320,
+   "hash": "e3f463b961b9c1f6cda6cf83c99b59b95838323996385a380e065cc54cc31fc3",
+   "png": "320_49970979.png"
+  },
+  "iptv:http://181.224.255.210:8001/play/a0oa/index.m3u8": {
+   "num": 320,
+   "hash": "0001200120002000a00080008000a01091004700134041fbc0fbd029688d6d21",
+   "png": "320_686728_8s.png"
+  },
+  "iptv:http://190.93.224.42/TNT-NOVELAS/index.m3u8": {
+   "num": 320,
+   "hash": "664b60c300a781b7019703930191019101b003b303b3833783739063d269926d",
+   "png": "320_6082715.png"
+  },
+  "iptv:https://cdn-5.nxplay.com.br/TNT_NOVELAS/tracks-v2a1/mono.m3u8": {
+   "num": 320,
+   "hash": "7b73db73dff3d6f3f4b3f4fbdcf8cf67c761867186f186710670867287338731",
+   "png": "320_96981220.png"
+  },
+  "iptv:http://45.171.64.30:6060/play/a03i/index.m3u8": {
+   "num": 320,
+   "hash": "d829da49f86838b838713cd19c938cb78735c3b4c7b045346c1e4c198c18ce9a",
+   "png": "320_29155919.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_tbs": {
+   "num": 321,
+   "hash": "a6e8a6e8a666ce66666ed0ced18f91ce134d9837bf27a574e632e232e3d1dbf4",
+   "png": "321_34379455_8s.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a0g9/index.m3u8": {
+   "num": 321,
+   "hash": "7fc77383b6c7ef47d9c79aa79ae75be732e73ae73aa73be73be63b243b016b42",
+   "png": "321_63917496.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a01a/index.m3u8": {
+   "num": 321,
+   "hash": "69cb43c305a7012781378d128d32851287b18db18db29db2d333db43e267e247",
+   "png": "321_18802617.png"
+  },
+  "iptv:http://45.228.234.62:8000/play/a02e/index.m3u8": {
+   "num": 321,
+   "hash": "6c4b69cb02e700a7019711935592479247924790459245b21b334b3368636263",
+   "png": "321_65270239.png"
+  },
+  "ns:nuvio_sport_dlv_ch_317_fx": {
+   "num": 322,
+   "hash": "0000012d102c600e4816cc36cc364c2e4c8e4c1e4c32c8366c3c467d10550001",
+   "png": "322_51439500_8s.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a006/index.m3u8": {
+   "num": 322,
+   "hash": "20f318131a820e031d151d91fc919d19dd199c011a40f8c947492668e9698d4a",
+   "png": "322_14450585.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a02d": {
+   "num": 322,
+   "hash": "42584624b0c528eaa4ecb6ed4f6b55a50022001040a92346275a29daa956b856",
+   "png": "322_93223866.png"
+  },
+  "iptv:http://45.228.234.62:8000/play/a03z/index.m3u8": {
+   "num": 322,
+   "hash": "4cc708cf60dd68dd68d968d9e0d9e8f18cf91af1a6398c338c71ace92c4b844b",
+   "png": "322_93659582.png"
+  },
+  "ns:nuvio_sport_dlv_ch_303_amc": {
+   "num": 324,
+   "hash": "c6668064c92688368036c4b6c436c617c21ac21ac24cd246d606c792e683e3c3",
+   "png": "324_24714975_8s.png"
+  },
+  "iptv:https://amc-amcpresents-1-us.lg.wurl.tv/playlist.m3u8": {
+   "num": 324,
+   "hash": "5e387390e790e790f310f390e398f849f898fc98789b7e9b7d9bfc9cfd9efffc",
+   "png": "324_38233644.png"
+  },
+  "iptv:https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951377/hls/playlist.m3u8?ads.xumo_channelId=99951377&ads.channelId=99951377&ads.csid=xumo_[PLATFORM]_AMCAMCThrillers_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads._fw_did=[IFA_TYPE]:[IFA]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4174&ads.xumo_contentName=AMCAMCThrillers&ads.xumo_providerId=4174&ads.xumo_providerName=AMCAMCThrillers&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads._fw_deviceType=3-Connected_TV&ads.xumo_platform=[PLATFORM]&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]": {
+   "num": 324,
+   "hash": "003d013d011f021f001d093f01df107f0237245a001b405d006d006e00660076",
+   "png": "324_12577409.png"
+  },
+  "ns:nuvio_sport_dlv_ch_310_comedy-central": {
+   "num": 326,
+   "hash": "401051e976757615751575157365733d413d899d998dfb8d73c7738772850000",
+   "png": "326_53438252_8s.png"
+  },
+  "iptv:http://23.237.104.27:8080/USA_COMEDY_CENTRAL/index.m3u8": {
+   "num": 326,
+   "hash": "7c98ed9169916d916c917c92bc923c93ec99a69186d11ad99a9f999c19999897",
+   "png": "326_66242833_8s.png"
+  },
+  "dlhd:310": {
+   "num": 326,
+   "hash": "b5149694f0c9cec89ecb7647ee43be4ab64a964c964c871186d186d966d96cd9",
+   "png": "326_59114928_8s.png"
+  },
+  "ns:nuvio_sport_dlv_ch_373_syfy": {
+   "num": 327,
+   "hash": "1fb31fb31d311b213b311b931fc32fc32f810f901d901d194f390e691edc9e59",
+   "png": "327_90451455.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_SYFY/index.m3u8": {
+   "num": 327,
+   "hash": "4b4fe03f035f19cf459b59db719b515b4c9f4c9f663f60bf79ef65b97a610b44",
+   "png": "327_55735552.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_E/index.m3u8": {
+   "num": 329,
+   "hash": "8f3e8d368ffeccdd384b0a182df045e339e2db0359cfce5d1b305965b4456301",
+   "png": "329_47705321.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_bet": {
+   "num": 330,
+   "hash": "638f638fe2cfa2c322c761a766270c670cb72c972e970e9b0e590e5b26732669",
+   "png": "330_88968182_8s.png"
+  },
+  "iptv:https://doumbtmvnsp0z.cloudfront.net/playlist.m3u8": {
+   "num": 330,
+   "hash": "1c0f1d371d333c23348724a70737073717370b3713771377636503610b690b29",
+   "png": "330_53927714_8s.png"
+  },
+  "iptv:https://d3vmpkkd3o2grv.cloudfront.net/playlist.m3u8": {
+   "num": 330,
+   "hash": "546754675a67526752655a61586958675a675969596159615960496149615961",
+   "png": "330_90426944.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_lifetime": {
+   "num": 333,
+   "hash": "cc4bcc5b8e1f9e0f9e4fce4fce4f4f0f8f0f0f0fcf0f9b0fca05c6c796cf8fc6",
+   "png": "333_38517559.png"
+  },
+  "iptv:http://138.121.15.230:9002/LIFETIME/index.m3u8": {
+   "num": 333,
+   "hash": "2f992f992f992d992eb92e792fb92ef82f7e2c7c2ebc2e343e3c362e3f07439c",
+   "png": "333_78111739.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a01a": {
+   "num": 333,
+   "hash": "0b180b7863606360236027d8a7d8c7c887c0e2c065c065c067c073e871e063e4",
+   "png": "333_57874870.png"
+  },
+  "iptv:https://streaming.onnethn.com/LIFETIME/index.m3u8": {
+   "num": 333,
+   "hash": "b39db19df59dd89dec9de48de09de09d6c9d748d340dbc1db90dbb0dfb15f927",
+   "png": "333_27315306.png"
+  },
+  "iptv:https://aenetworks.global.transmit.live/hls/68b7788c2bcf083f5d656232/v1/aenetworks_holidaymoviefavorites_1/lg_us/latest/main/hls/playlist.m3u8": {
+   "num": 333,
+   "hash": "03e348e0d0d911123192d396cb92c9dac4da86da67084708530a730b73033909",
+   "png": "333_20170185.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_hallmark-channel": {
+   "num": 334,
+   "hash": "03820342032023b013c80bc80be007e007b081b881b801f085f927392739073b",
+   "png": "334_34544780.png"
+  },
+  "ns:nuvio_sport_dlv_ch_307_bravo": {
+   "num": 401,
+   "hash": "00ff01ff017f00ff00be00be037e057e057e02ba015e015a026a005400490084",
+   "png": "401_96301064.png"
+  },
+  "iptv:http://41.205.93.154/BRAVO/index.m3u8": {
+   "num": 401,
+   "hash": "01bb039d8d9d1a9c0c9c7d9cf890f290b4d4d872797278fa58f27cf26ce96ce9",
+   "png": "401_46362394.png"
+  },
+  "iptv:https://d4whmvwm0rdvi.cloudfront.net/10007/99951242/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951242&ads.xumo_streamId=99951242&ads.channelId=99951242&ads.asnw=169843&ads.afid=380682251&ads.sfid=19194677&ads.csid=xumo_web_NBCUBravoVault_ssai_cro&ads._fw_coppa=0&ads.xumo_contentId=3934&ads.xumo_contentName=NBCUBravoVault&ads.xumo_providerId=3934&ads.xumo_providerName=NBCUBravoVault&ads.caid=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_did=bcbc6dd1-c448-4b27-abc5-437c8c4e7e70&ads._fw_vcid2=512116:bcbc6dd1-c448-4b27-abc5-437c8c4e7e70&ads._fw_app_bundle=&ads._fw_app_store_url=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads._fw_ifa_type=&ads.appName=XumoPlay&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=": {
+   "num": 401,
+   "hash": "29ad23eb23ed23dd639e23f723b323e6226e23b1b39b9387338f178f158f1d8d",
+   "png": "401_68356142.png"
+  },
+  "iptv:https://xumo-xumoent-vc-114-x0p7i.fast.nbcuni.com/live/master.m3u8": {
+   "num": 401,
+   "hash": "29ad23eb23ed23dd639e23f723b323e6226e23b1b39b9387338f178f158f1d8d",
+   "png": "401_34462707.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_tlc": {
+   "num": 402,
+   "hash": "78066007600f248d44dc04cf259f659d48dc4cdc8c4e8c030c030c0308030263",
+   "png": "402_57332321.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a0hh/index.m3u8": {
+   "num": 402,
+   "hash": "9a6fb30f379e65976f96cf2ede2e978eb78fbe477a667bd3fb93bd137e1ff603",
+   "png": "402_76759344.png"
+  },
+  "iptv:http://88.212.15.50/live/test_tlc_1200_atk/playlist.m3u8": {
+   "num": 402,
+   "hash": "13febe7ec65fc61fc63fc733c737c607c887c83fe31fe00760376067f207f87f",
+   "png": "402_67601155.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a010/index.m3u8": {
+   "num": 402,
+   "hash": "326f364e6d1b6d9bcf1bcf279f2736273f8f7dc37ec376d3f3b163a173a7e3cd",
+   "png": "402_55025645.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a03k": {
+   "num": 402,
+   "hash": "07ce07c60dcf09cf18cf18cf18cf1cef1cef19af18af3a6f3a273b273b273d27",
+   "png": "402_9055121.png"
+  },
+  "iptv:http://38.190.100.202:8000/play/a02k/index.m3u8": {
+   "num": 402,
+   "hash": "73bf678f676ec667af679be69bef37af370f6ccf7aef726767666f27cf27cfa7",
+   "png": "402_72745210.png"
+  },
+  "ns:nuvio_sport_dlv_ch_302_a-e": {
+   "num": 403,
+   "hash": "1ac11f411de11fe31ff15d216dc926c35a6759733f8925c29e00000280000001",
+   "png": "403_65070354.png",
+   "slate": true
+  },
+  "iptv:http://45.167.1.138:8000/play/a03g": {
+   "num": 403,
+   "hash": "196815614e8f878d91b95398c1b9c07ac39826c4d3e4e1e461e064e2c079343c",
+   "png": "403_85666015_8s.png"
+  },
+  "iptv:http://45.228.234.62:8000/play/a052/index.m3u8": {
+   "num": 403,
+   "hash": "19991391069305333d5e302e352e348e3488230c779f679d544bcc4f98cfbc4d",
+   "png": "403_40222848.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_history": {
+   "num": 404,
+   "hash": "2c562e372b372b5b2b1e219e001e000f001f04db067b0cbe066e33ce3f863886",
+   "png": "404_53228462.png"
+  },
+  "iptv:http://212.5.144.156:8080/history/index.m3u8": {
+   "num": 404,
+   "hash": "ead2e8d2d8d2dad0c8d4ca912a51ed44fc656cf4bce4b8e4b8e438f128f5a8b4",
+   "png": "404_78895177.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a0jp/index.m3u8": {
+   "num": 404,
+   "hash": "0000021e4a9d52dd32dd70f760e7e166d34783cf22cf049d143d363720370000",
+   "png": "404_86709521.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_discovery-channel": {
+   "num": 405,
+   "hash": "6a4bd8b3f717331d3b1b9b1b9d2f8c478c661523b5a32a7b287ba3715265d271",
+   "png": "405_67998097_8s.png"
+  },
+  "iptv:http://212.5.144.156:8080/discovery/index.m3u8": {
+   "num": 405,
+   "hash": "6292621660d667c723210f130b3f3b3f1b1d4b1d6e1d5c999338ee796e717670",
+   "png": "405_96894661_8s.png"
+  },
+  "iptv:http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8": {
+   "num": 405,
+   "hash": "077c04ec02cc02cc04cc04c406f405dc05d80308032c032c0704070407060766",
+   "png": "405_30722410_8s.png"
+  },
+  "iptv:https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DISCOVERYCHANNEL/CMAF/index.m3u8": {
+   "num": 405,
+   "hash": "12e62267a3688372867287349b33837ac3fed356ce4bce673f6698c239c13b20",
+   "png": "405_97914068.png"
+  },
+  "iptv:http://45.171.64.30:6060/play/a032/index.m3u8": {
+   "num": 405,
+   "hash": "8f0fcc0fd83e18bc5c7fdc5f00dc514c564f54f710ec06cc54cc55ef55fe646c",
+   "png": "405_15503744.png"
+  },
+  "iptv:http://88.212.15.50/live/test_discovery_hd_hevc/playlist.m3u8": {
+   "num": 405,
+   "hash": "c4cfc6c7cc97c9142d946d9d68894999ed9a6d9e0d9c091891181110315412f0",
+   "png": "405_21980928.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a0nf/index.m3u8": {
+   "num": 405,
+   "hash": "6f297e7b7cf266f465f060ea00fc019604be247f225f226d627fc13f837da3e4",
+   "png": "405_45759230.png"
+  },
+  "iptv:http://102.129.186.182:81/discovery/index.m3u8": {
+   "num": 405,
+   "hash": "20316333691b7407b427983398829800d858d8485e4878624c61da2872183670",
+   "png": "405_39394348.png"
+  },
+  "iptv:http://212.5.144.156:8080/id/index.m3u8": {
+   "num": 406,
+   "hash": "8bfc093c84fcc53f875f6f0e070f074c674c874e074f074f0b4f1b27833b839f",
+   "png": "406_56530239.png"
+  },
+  "iptv:http://88.212.15.50/live/test_id_hevc_atktv/playlist.m3u8": {
+   "num": 406,
+   "hash": "613b6629002c0c0c0e0b0e0b0cc68e8e8f4ecd4ecd4e472e66266607668727c7",
+   "png": "406_7126728.png"
+  },
+  "ns:nuvio_sport_dlv_ch_304_animal-planet": {
+   "num": 407,
+   "hash": "000063006300030006402640d6417e070e2e8e073c873e45ce45ce91c6910c05",
+   "png": "407_21370373.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8": {
+   "num": 407,
+   "hash": "1ecc2f4e3493338313061106330f730f320df6bf563f572fd62fd6871e0d171f",
+   "png": "407_65122680.png"
+  },
+  "iptv:http://88.212.15.50/live/test_animal_planet_hd_hevc/playlist.m3u8": {
+   "num": 407,
+   "hash": "8f6e9b4ece5d0add09cfcbdfc33f653d2d6ffcc3f7c3f580f0d0f4d1c790a738",
+   "png": "407_87018342.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a0ne/index.m3u8": {
+   "num": 407,
+   "hash": "31f913e9b3f9939b4c1f8cc7dcc7cc5f483f414f916d91eab1e630c738df38dc",
+   "png": "407_62410678.png"
+  },
+  "iptv:http://213.91.179.28:8000/play/a05r": {
+   "num": 407,
+   "hash": "007f00df187d187d007f007f007f27e323d302c30e070c130f39073f033b0019",
+   "png": "407_12657404.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_national-geographic": {
+   "num": 408,
+   "hash": "121b948b08e30cc319e411a4919b907390f387f38db143b147b047d10fd807c8",
+   "png": "408_71680564.png"
+  },
+  "iptv:http://212.5.144.156:8080/natgeo/index.m3u8": {
+   "num": 408,
+   "hash": "fdaff6ee566a7e6a61e307381e5cbe5a761a6c1c6c196e397e397239e7736777",
+   "png": "408_11429173.png"
+  },
+  "dlhd:328": {
+   "num": 408,
+   "hash": "c7c0c3f0c6f8c4d8c4d8c0d8c2d8c2d8c2d8c1d8c3d8c3d8c3d8e7d8d3d099f2",
+   "png": "408_7721461.png"
+  },
+  "iptv:http://92.114.85.87:8006/play/a00a/index.m3u8": {
+   "num": 408,
+   "hash": "e12060b070103818380f1c1f0cff0ff30fb30fa30ff302f306e706b786674627",
+   "png": "408_50636929.png"
+  },
+  "iptv:http://138.121.15.230:9002/NAT-GEO/index.m3u8": {
+   "num": 408,
+   "hash": "18731067923e8236c134503c713c312e383eac1e9c2e9a9830f2f8b2789871b4",
+   "png": "408_43397030.png"
+  },
+  "iptv:http://213.91.179.28:8000/play/a0ct": {
+   "num": 408,
+   "hash": "61f532d5365733691249324d164dc76d46cf43d7033903290329027101e10189",
+   "png": "408_32138443_8s.png"
+  },
+  "iptv:http://88.212.15.50/live/test_ngc/playlist.m3u8": {
+   "num": 408,
+   "hash": "500b461b065a4f1a4f974f134f13471393139b9b271b333f385f307f30ff30bf",
+   "png": "408_36270593_8s.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a0nh/index.m3u8": {
+   "num": 408,
+   "hash": "9d2de84ee84991660161914113c35312cb214368824ec2cec30be72be633e63d",
+   "png": "408_85725364.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_travel-channel": {
+   "num": 410,
+   "hash": "32e528c619d8c507f4cb574b6743474a17029386e303c303c781188d5aed071d",
+   "png": "410_87365178.png"
+  },
+  "iptv:http://92.114.85.87:8011/play/a00d/index.m3u8": {
+   "num": 410,
+   "hash": "444192434506298c6ae354716e734a774a4e4a5666d330c89180fe2059085c48",
+   "png": "410_37585738.png"
+  },
+  "iptv:http://88.212.15.50/live/test_travel_channel_hd_hevc/playlist.m3u8": {
+   "num": 410,
+   "hash": "ed86ed86b189b9c91937b2236728673d6bb42b944b904b99ca194e986f9b2d8b",
+   "png": "410_92852451.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_FOOD_NETWORK/index.m3u8": {
+   "num": 501,
+   "hash": "16b236b166b143b1333336333731bf33ac33ec73cc734c7648760c6704630403",
+   "png": "501_56381698.png"
+  },
+  "iptv:http://212.5.144.156:8080/foodnetwork/index.m3u8": {
+   "num": 501,
+   "hash": "1cfb1cfb0cdb1cfb18da38fe18cb18aac9c5e61a8d7a12ab156b014b501bdcac",
+   "png": "501_87825223.png"
+  },
+  "iptv:https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8": {
+   "num": 501,
+   "hash": "fc9dfc99fc9cff98ef1ced3cec3ce45cb49cf83c733c633c6218631ac318c31e",
+   "png": "501_89487579.png"
+  },
+  "iptv:http://88.212.15.50/live/test_food_network_atk_tv/playlist.m3u8": {
+   "num": 501,
+   "hash": "25b91db94cc968ca6cba49b949894bdd049d24d92c490dcd9e25d9a591d9c2cb",
+   "png": "501_69250114.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a04d": {
+   "num": 501,
+   "hash": "873ae71bef9b4f190ddb19cbd8cad1c202f406f206682e613ee07cb83d3c3d3c",
+   "png": "501_21924631.png"
+  },
+  "iptv:http://168.196.127.137:6001/play/a09v/index.m3u8": {
+   "num": 501,
+   "hash": "c3f9cb59463904b844d94478546f546776474a4742634e598c693898781c7844",
+   "png": "501_58451435_8s.png"
+  },
+  "iptv:http://38.190.100.202:8000/play/a09l/index.m3u8": {
+   "num": 501,
+   "hash": "c560c551c5d1c682e6608e308f6fc9cd87c47180f8c864ca6f0a6d9a378f3686",
+   "png": "501_96386578.png"
+  },
+  "ns:nuvio_sport_dlv_ch_382_hgtv": {
+   "num": 502,
+   "hash": "41b3c1b35184718a4196c496848f848f849b8c9b89b291a3820686068e068e26",
+   "png": "502_27733055.png"
+  },
+  "iptv:https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/HGTV/CMAF/index.m3u8": {
+   "num": 502,
+   "hash": "5200de001e0023008591fde2f622f401f4c0ecc0ec90e980f886e898e8e1c307",
+   "png": "502_67610599.png"
+  },
+  "iptv:http://205.235.6.29:8000/play/a0ym/index.m3u8": {
+   "num": 502,
+   "hash": "61396339cbf9cfee67ae73ee4eef8fff87fe87fe83f61bee9f839fb30ef11ef8",
+   "png": "502_86258405.png"
+  },
+  "iptv:http://88.212.15.50/live/test_hgtv_hevc_25p/playlist.m3u8": {
+   "num": 502,
+   "hash": "10891596d596c516024e366e2f5a0e584e1c0604ce649ec49c02bb129b123523",
+   "png": "502_34419786.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_disney-channel": {
+   "num": 601,
+   "hash": "d9982dc060d0529070c169c3499bc999c998a97803583347910300fd198182f4",
+   "png": "601_60728991.png"
+  },
+  "iptv:http://4.30.180.36:8420/disneychannel/index.m3u8?token=test": {
+   "num": 601,
+   "hash": "36d7365e3711367d34fa31323072317ab18ec31ae032185e235edb8edb8d2b88",
+   "png": "601_35983422.png"
+  },
+  "iptv:http://181.224.255.210:8001/play/a0oe/index.m3u8": {
+   "num": 601,
+   "hash": "0000128e0a8b219b92a91529158e119a959919d8217a21de856c253232320000",
+   "png": "601_17886158_8s.png"
+  },
+  "iptv:http://205.235.6.29:8000/play/a0zp/index.m3u8": {
+   "num": 601,
+   "hash": "00004d18dd19d519d729d341d3c1d351d355d15d915d917d913db13d31750000",
+   "png": "601_75105200_8s.png"
+  },
+  "iptv:http://138.121.15.230:9002/DISNEY-CHANNEL/index.m3u8": {
+   "num": 601,
+   "hash": "00009494871b4d1fca1f599f689398a3cca3c8a3c8f398f674783c7830b80000",
+   "png": "601_54776076_8s.png"
+  },
+  "iptv:http://181.78.8.199:8000/play/a0dn/index.m3u8": {
+   "num": 601,
+   "hash": "0000cd98ed89e489ed89eca7ccb68c341c2c1db83ca83fe41cc21cd233100000",
+   "png": "601_35951422_8s.png"
+  },
+  "ns:nuvio_sport_dlv_ch_652_disney-jr": {
+   "num": 602,
+   "hash": "01c401c414c408f018789a0c998cd987c3c3c64067016e2944dcc76c866f241f",
+   "png": "602_50451775.png"
+  },
+  "iptv:https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiI2NTIiLCJjaGFpbiI6InIyIiwidHMiOjE3OTQ4Njc4ODI0MDR9": {
+   "num": 602,
+   "hash": "72dc3679b669d6b299a6d764c77c0d8c0d481d680128027c42d0437513342370",
+   "png": "602_87356135.png"
+  },
+  "iptv:http://212.5.144.156/disneyjr/index.m3u8": {
+   "num": 602,
+   "hash": "01c601c603d6039603ad05a908f909f16de46c33aa6b84cdb9c153191f3ded3c",
+   "png": "602_81317761_8s.png"
+  },
+  "iptv:http://181.224.255.210:8001/play/a0ny/index.m3u8": {
+   "num": 602,
+   "hash": "117794f704ff067f475c44d806ba0b380afa08da14de027706770333e63b419f",
+   "png": "602_25299271.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a02s/index.m3u8": {
+   "num": 602,
+   "hash": "e07674f464ff66ff26fe475c057c0a7cc95ae9dbf5dfe5f7c4768736063a030e",
+   "png": "602_23505071.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a00z": {
+   "num": 602,
+   "hash": "20521053103900d100630933079301d7007b03770327029f629f3e673e773e77",
+   "png": "602_59730594.png"
+  },
+  "iptv:http://38.190.100.202:8000/play/a02h/index.m3u8": {
+   "num": 602,
+   "hash": "117794f704ff067f475c44d806ba0b380afa08da14de027706770333e63b419f",
+   "png": "602_4778044.png"
+  },
+  "iptv:http://181.224.200.5:2277/play/a0dm/index.m3u8": {
+   "num": 602,
+   "hash": "117794f704ff067f475c44d806ba0b380afa08da14de027706770333e63b419f",
+   "png": "602_4190249.png"
+  },
+  "ns:nuvio_sport_cdn_ch_xx_nickelodeon": {
+   "num": 604,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "604_9189810_8s.png",
+   "slate": true
+  },
+  "iptv:http://181.224.255.210:8001/play/a0ol/index.m3u8": {
+   "num": 604,
+   "hash": "12e364c720c623c399c7d9cfc83ce9f0e9c2cf18dc30f0b0c1bc03bd01394199",
+   "png": "604_41865802.png"
+  },
+  "iptv:http://92.114.85.87:8013/play/a005/index.m3u8": {
+   "num": 604,
+   "hash": "03bb03bb02bb10bb10db10eb10ed08fb09bb09bf21b533bd33bd293d317900d9",
+   "png": "604_64232673.png"
+  },
+  "iptv:http://88.212.15.50/live/test_nickelodeon_hevc_25p/playlist.m3u8": {
+   "num": 604,
+   "hash": "cd8ecb5d4b86cbc6c2b3ca8ecb0e499349878a9f9b571d7915bb651b1b2019b0",
+   "png": "604_6077476.png"
+  },
+  "ns:nuvio_sport_dlv_ch_339_cartoon-network": {
+   "num": 606,
+   "hash": "6cd8669b769f5577b4d6f29fe11d60166716e636e436ac16641658165c56d416",
+   "png": "606_68766300.png"
+  },
+  "iptv:http://212.5.144.156:8080/cartoon/index.m3u8": {
+   "num": 606,
+   "hash": "d2ff8c73e0f3f0d3b0d398c358e239b22cb1399819d498f490f090f098f098f0",
+   "png": "606_2942097.png"
+  },
+  "iptv:https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_3_1928000.m3u8": {
+   "num": 606,
+   "hash": "38003a4831b0723073b0f430e676e65ee7566da03d87324735673cd73a083800",
+   "png": "606_7139941.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a03a/index.m3u8": {
+   "num": 606,
+   "hash": "3f84b5c49d618f698761cf6d4165814d811d859dc44dcccdcd85c99cc9b6c337",
+   "png": "606_43092418.png"
+  },
+  "iptv:http://92.114.85.87:8007/play/a009": {
+   "num": 606,
+   "hash": "666d471360a1103b2b133715323336e3360d0e1f06475767229b2b4b132b0b1b",
+   "png": "606_10476975.png"
+  },
+  "iptv:http://45.132.87.69:8080/cartoon_network/index.m3u8": {
+   "num": 606,
+   "hash": "3e013e013e017a817b419a619859bcfb38b358b59925ac672c470c439cd31a5b",
+   "png": "606_60811869.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a00w": {
+   "num": 606,
+   "hash": "0000504660b0c190e59ae0dee1de8b460b4407261327278f638b638b618e0000",
+   "png": "606_70803123.png"
+  },
+  "ns:nuvio_sport_dlv_ch_321_hbo": {
+   "num": 701,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "701_19672315_8s.png",
+   "slate": true
+  },
+  "iptv:https://dbrb49pjoymg4.cloudfront.net/10001/99951469/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951469&ads.xumo_streamId=99951469&ads.channelId=99951469&ads.channelName=WBDHBOBoxing&ads.caid=WBDHBOBoxing&ads.csid=xumo_web_WBDHBOBoxing_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4315&ads.xumo_contentName=WBDHBOBoxing&ads.xumo_providerId=4315&ads.xumo_providerName=WBDHBOBoxing&ads.asnw=&ads.xumo_channelName=WBDHBOBoxing&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=0e64222a-5c59-4668-9e9e-e7d7854632a1&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo": {
+   "num": 701,
+   "hash": "1298c32366c3e65807cd8332a7258733b1d18c53accb8d588556483fca6f9c54",
+   "png": "701_49726456.png"
+  },
+  "iptv:http://88.212.15.50/live/test_hbo3_hd_hevc/playlist.m3u8": {
+   "num": 701,
+   "hash": "65dc673de69fe69fe6dfe4db6c5b6c5b6cd86cde6ccf3ccf78db7cb57c653844",
+   "png": "701_63538027.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a001/index.m3u8": {
+   "num": 701,
+   "hash": "96b296c296c31243069237b2337236d3364823486369e1e9f370e1f1c1f380f3",
+   "png": "701_42606280.png"
+  },
+  "iptv:http://185.227.34.179:8080/hbo-3-hd/index.m3u8": {
+   "num": 701,
+   "hash": "007e019f018f834e936f13ef13cf13cf130f139f038e07470c43193b13391029",
+   "png": "701_54649472.png"
+  },
+  "ns:nuvio_sport_dlv_ch_333_showtime": {
+   "num": 707,
+   "hash": "4b3a4b3b533771b373f172e0636273f8c1b8083c89ec092c0cfc34fa6078e11a",
+   "png": "707_58101443.png"
+  },
+  "iptv:http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/index.m3u8": {
+   "num": 707,
+   "hash": "000029163b36312c519c718c79da19ddb999398939893aceba4c2acc6a480000",
+   "png": "707_52398811_8s.png"
+  },
+  "ns:nuvio_sport_scorezone_ch_us-starz": {
+   "num": 710,
+   "hash": "0cc11ec11de11fe31ff176e129a919a3166726c31b892bc09e00000280000001",
+   "png": "710_78564835_8s.png",
+   "slate": true
+  },
+  "iptv:http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8": {
+   "num": 710,
+   "hash": "000034439ed2ded2ed4a6c824c92cc92cc9247120772071a07d20c9248000000",
+   "png": "710_32719124.png"
+  },
+  "iptv:https://turnerlive.warnermediacdn.com/hls/live/2023186/tcmeast/noslate/VIDEO_1_5128000.m3u8": {
+   "num": 713,
+   "hash": "3273187318cb18471467386f231f2b1f333f2b2f0bcf33473367316f136f125f",
+   "png": "713_14925599.png"
+  },
+  "iptv:https://live.tcm10.com.br/tcm10hd/stream.m3u8": {
+   "num": 713,
+   "hash": "e361831da31b333c279c3b9c3b1c3b1c271c4e8ccc8ccd0cdc0849ac64c15524",
+   "png": "713_97979742.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a0jw/index.m3u8": {
+   "num": 713,
+   "hash": "1b1f5b1d779d771b675b663d6639661d45dd41d9416d51ed53c576c97109530d",
+   "png": "713_55307210.png"
+  },
+  "iptv:http://45.171.64.30:6060/play/a014/index.m3u8": {
+   "num": 713,
+   "hash": "1b1f5b1d779d771b675b663d6639661d45dd41d9416d51ed53c576c97109530d",
+   "png": "713_54582818.png"
+  },
+  "iptv:http://158.172.217.18:8000/play/a038/index.m3u8": {
+   "num": 713,
+   "hash": "439163d1727162656223473f47194e711a713be13f653d0d791d581b221f2175",
+   "png": "713_62697549.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a02s": {
+   "num": 713,
+   "hash": "439363d166b166c562d3469b469942f118b133a13f853a8d7a0d7899121f233b",
+   "png": "713_53947416.png"
+  },
+  "iptv:https://streaming-live-fcdn.api.prd.univisionnow.com/unieast/unieast.isml/hls/unieast.m3u8": {
+   "num": 801,
+   "hash": "05db07e612f348fd407cc877887bd11ee11e838703d7036d03650375027d026d",
+   "png": "801_26052.png"
+  },
+  "iptv:http://168.228.44.241:9997/play/a09d/index.m3u8": {
+   "num": 801,
+   "hash": "9fe3fcee6cc96cdbc49fc09f43970313025326539653744f585db8c73887f386",
+   "png": "801_62889310.png"
+  },
+  "iptv:http://138.121.15.230:9002/UNIVISION/index.m3u8": {
+   "num": 801,
+   "hash": "a0f024f028f001bc089f0a9e0ecfab676b667753915932c97b8bd9503bc8a9e8",
+   "png": "801_26289892.png"
+  },
+  "iptv:http://45.167.1.138:8000/play/a06k": {
+   "num": 801,
+   "hash": "018003800680048004800d800d800d201da018c00ad00a500ad039d11a591b5a",
+   "png": "801_78461930.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a0kr/index.m3u8": {
+   "num": 801,
+   "hash": "0980078005800d800d800d800d000d211ca018800ad81aad1aa11ad11a411840",
+   "png": "801_57284693.png"
+  },
+  "ns:nuvio_sport_dlv_ch_131_telemundo": {
+   "num": 802,
+   "hash": "60c3c0c3c0c3c0d2e0dae0dae19acd9acd9ac59281d200cb004b004b004b000b",
+   "png": "802_80482362.png"
+  },
+  "iptv:http://190.60.46.156:8089/TELEMUNDO/index.m3u8": {
+   "num": 802,
+   "hash": "00ff017f007f20bb00bf008f0aaf09ef017f015f18e799e719e369635b371337",
+   "png": "802_77370851.png"
+  },
+  "iptv:http://138.121.15.230:9002/TELEMUNDO/index.m3u8": {
+   "num": 802,
+   "hash": "2e0d1e161e0a1a0d1e0e1e0e1e0f1b4f19ce11311033103111b1131313131313",
+   "png": "802_29560806.png"
+  },
+  "iptv:http://168.196.127.137:6001/play/a05t/index.m3u8": {
+   "num": 802,
+   "hash": "7b4f7b8719e708e30c7387f385e38963956385732df1ade1bde938c53ce55fb0",
+   "png": "802_11015984.png"
+  },
+  "iptv:http://190.93.224.42/TELEMUNDO/index.m3u8": {
+   "num": 802,
+   "hash": "2e0d1e161e0a1a0d1e0e1e0e1e0f1b4f19ce11311033103111b1131313131313",
+   "png": "802_88913354.png"
+  },
+  "iptv:https://cdnbarinas.tvzamora.com/telemundo/index.m3u8": {
+   "num": 802,
+   "hash": "007f017f00ff60fb00fb08af0aaf09ef017f015f18e799e719e3696353371337",
+   "png": "802_61625018.png"
+  },
+  "iptv:http://181.224.255.210:8001/play/a0ot/index.m3u8": {
+   "num": 802,
+   "hash": "9f219e619e2198e99079986998e19b61999991b9911b900b9c239f239d7399c3",
+   "png": "802_55826568_8s.png"
+  },
+  "iptv:http://181.119.215.61:8000/play/a055/index.m3u8": {
+   "num": 802,
+   "hash": "807f807cc05c40fe50ec52ad16d518e718a318f718a718a71aa16ce978e9332b",
+   "png": "802_82419346.png"
+  },
+  "iptv:http://181.224.200.5:2277/play/a01q/index.m3u8": {
+   "num": 802,
+   "hash": "167f1e771e670e6786777477746f243f3c3f1c8f1c0f1c9f0c1f041f001f001f",
+   "png": "802_38764529_8s.png"
+  }
+ },
+ "shared_upstream": {
+  "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8": [
+   "CBS",
+   "CBS News 24/7"
+  ],
+  "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8": [
+   "NBC",
+   "NBC News NOW"
+  ],
+  "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8": [
+   "NBC",
+   "NBC News NOW"
+  ],
+  "https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8": [
+   "NBC",
+   "NBC News NOW"
+  ],
+  "https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8": [
+   "FOX",
+   "LiveNOW from FOX"
+  ],
+  "https://stream.nuviosports.xyz/api/manifest": [
+   "AMC",
+   "Animal Planet",
+   "BET",
+   "Cartoon Network",
+   "Comedy Central",
+   "Disney Channel",
+   "Disney Junior",
+   "ESPN",
+   "FS1",
+   "History",
+   "Nat Geo",
+   "Syfy",
+   "TNT",
+   "Telemundo"
+  ]
+ },
+ "wrong": {
+  "CBS": [
+   [
+    "iptv:https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562de",
+    [
+     "CBS News 24/7"
+    ]
+   ]
+  ],
+  "NBC": [
+   [
+    "iptv:https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xu",
+    [
+     "NBC News NOW"
+    ]
+   ],
+   [
+    "iptv:https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99",
+    [
+     "NBC News NOW"
+    ]
+   ],
+   [
+    "iptv:https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8",
+    [
+     "NBC News NOW"
+    ]
+   ]
+  ],
+  "FOX": [
+   [
+    "iptv:https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8",
+    [
+     "LiveNOW from FOX"
+    ]
+   ]
+  ]
+ },
+ "slate": {
+  "SEC Network": [
+   "ns:nuvio_sport_dlv_ch_385_sec-network",
+   "iptv:http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8",
+   "dlhd:385"
+  ],
+  "NFL Network": [
+   "iptv:https://tvsen6.aynaott.com/nfl/index.m3u8",
+   "iptv:https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ced7d5df64be"
+  ],
+  "NBA TV": [
+   "iptv:https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/6792c30abc039",
+   "ns:nuvio_sport_cdn_ch_xx_nba-tv"
+  ],
+  "Golf Channel": [
+   "dlhd:318",
+   "iptv:http://45.167.1.138:8000/play/a05s"
+  ],
+  "CBS": [
+   "iptv:https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/6231"
+  ],
+  "ABC": [
+   "iptv:https://c.mjh.nz/weather_in_90_seconds",
+   "ns:nuvio_sport_cdn_ch_xx_abc"
+  ],
+  "TBS": [
+   "iptv:https://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_"
+  ],
+  "BET": [
+   "iptv:https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ca670f6593a5",
+   "iptv:http://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/chann"
+  ],
+  "Disney Channel": [
+   "iptv:http://88.212.15.50/live/test_disney/playlist.m3u8"
+  ],
+  "HBO": [
+   "iptv:http://181.224.255.210:8001/play/a0rf/index.m3u8",
+   "ns:nuvio_sport_dlv_ch_321_hbo"
+  ],
+  "Showtime": [
+   "iptv:https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5f98"
+  ],
+  "TCM": [
+   "ns:nuvio_sport_dlv_ch_644_tcm"
+  ],
+  "Telemundo": [
+   "iptv:https://nbcu-telemundoflorida-firetv.amagi.tv/playlist1080.m3u8"
+  ],
+  "CBS Sports Network": [
+   "ns:nuvio_sport_scorezone_ch_us-cbs-sports-network"
+  ],
+  "FOX 2 Detroit": [
+   "ns:nuvio_sport_scorezone_ch_us-wjbk"
+  ],
+  "NBC 4 Detroit": [
+   "ns:nuvio_sport_scorezone_ch_us-wdiv"
+  ],
+  "ABC 7 Detroit": [
+   "ns:nuvio_sport_scorezone_ch_us-wxyz"
+  ],
+  "CBS 62 Detroit": [
+   "ns:nuvio_sport_scorezone_ch_us-wwj"
+  ],
+  "A&E": [
+   "ns:nuvio_sport_dlv_ch_302_a-e"
+  ],
+  "Nickelodeon": [
+   "ns:nuvio_sport_cdn_ch_xx_nickelodeon"
+  ],
+  "Starz": [
+   "ns:nuvio_sport_scorezone_ch_us-starz"
+  ]
+ }
+}
