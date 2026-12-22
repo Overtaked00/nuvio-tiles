@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:23:21.121Z",
+ "updated": "2026-12-22T18:07:18.666Z",
  "lists": [
   {
    "id": "top10-netflix-shows",
@@ -184,44 +184,12 @@
    "source": "Disney+ official",
    "metas": [
     {
-     "id": "tt23112594",
-     "type": "series",
-     "name": "VisionQuest",
-     "poster": "https://image.tmdb.org/t/p/w342/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
-     "id": "tt14094206",
-     "type": "series",
-     "name": "Marvel Studios Assembled",
-     "poster": "https://image.tmdb.org/t/p/w342/v2BHRwtQVkt5fssLdo5MpFgHJPY.jpg",
-     "posterShape": "poster",
-     "rank": 2
-    },
-    {
-     "id": "tt0103584",
-     "type": "series",
-     "name": "X-Men",
-     "poster": "https://image.tmdb.org/t/p/w342/2OFwsFhAobczgJWnVdwd9oZAF2N.jpg",
-     "posterShape": "poster",
-     "rank": 3
-    },
-    {
-     "id": "tt9140554",
-     "type": "series",
-     "name": "Loki",
-     "poster": "https://image.tmdb.org/t/p/w342/oJdVHUYrjdS2IqiNztVIP4GPB1p.jpg",
-     "posterShape": "poster",
-     "rank": 4
-    },
-    {
      "id": "tt28069807",
      "type": "series",
      "name": "Disney Junior Ariel",
      "poster": "https://image.tmdb.org/t/p/w342/wJ1yJzicptseeCyCVYvk2Dz74b4.jpg",
      "posterShape": "poster",
-     "rank": 5
+     "rank": 1
     },
     {
      "id": "tt33241834",
@@ -229,7 +197,7 @@
      "name": "LEGO Pixar: BrickToons",
      "poster": "https://image.tmdb.org/t/p/w342/yFswYZNprs9CgzkhaqPpBQuwGya.jpg",
      "posterShape": "poster",
-     "rank": 6
+     "rank": 2
     },
     {
      "id": "tt16027014",
@@ -237,7 +205,7 @@
      "name": "Marvel Zombies",
      "poster": "https://image.tmdb.org/t/p/w342/mwKj9ERGFXsWot0nXgQ5yMQf9I7.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 3
     },
     {
      "id": "tt0458290",
@@ -245,7 +213,7 @@
      "name": "Star Wars: The Clone Wars",
      "poster": "https://image.tmdb.org/t/p/w342/e1nWfnnCVqxS2LeTO3dwGyAsG2V.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 4
     },
     {
      "id": "tt0146386",
@@ -253,13 +221,45 @@
      "name": "National Geographic Explorer",
      "poster": "https://image.tmdb.org/t/p/w342/fQFoJh5Jvj8FwCXyFDYtbJtIxSZ.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 5
     },
     {
      "id": "tmdb:331877",
      "type": "series",
      "name": "Disney+ Hulu Throwbacks Podcast",
      "poster": "https://image.tmdb.org/t/p/w342/b0shItpkSRFstofksn6WLLGsryn.jpg",
+     "posterShape": "poster",
+     "rank": 6
+    },
+    {
+     "id": "tt11691774",
+     "type": "series",
+     "name": "Only Murders in the Building",
+     "poster": "https://image.tmdb.org/t/p/w342/tvdmO28R440JQVdThrNPrOl5vBm.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt21248600",
+     "type": "series",
+     "name": "Chibiverse",
+     "poster": "https://image.tmdb.org/t/p/w342/n7yxY2PuaoqGURpQEApaCfclE6s.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt12324366",
+     "type": "series",
+     "name": "Percy Jackson and the Olympians",
+     "poster": "https://image.tmdb.org/t/p/w342/zofPiEpwCRYaezOncTlQwXebHFU.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt10862280",
+     "type": "series",
+     "name": "Spidey and His Amazing Friends",
+     "poster": "https://image.tmdb.org/t/p/w342/etO5jDS5WgR4Y1lTyXhQcilJ6u2.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -272,82 +272,81 @@
    "source": "Disney+ official",
    "metas": [
     {
-     "id": "tmdb:1823245",
+     "id": "tt43702934",
      "type": "movie",
-     "name": "VisionQuest Official Podcast",
-     "poster": "https://image.tmdb.org/t/p/w342/v8mc54LIdru1n2Apv5bOXKBxjqB.jpg",
+     "name": "Disney Worldbuilders",
+     "poster": "https://image.tmdb.org/t/p/w342/1fsmkl55ARzV72JixsEfhHCwCiv.jpg",
      "posterShape": "poster",
      "rank": 1
     },
     {
-     "id": "tt4154796",
+     "id": "tt1059955",
      "type": "movie",
-     "name": "Avengers: Endgame",
-     "poster": "https://image.tmdb.org/t/p/w342/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg",
+     "name": "The Pixar Story",
+     "poster": "https://image.tmdb.org/t/p/w342/vhK51wJybwZTRCPVUOkGpSI4auN.jpg",
      "posterShape": "poster",
      "rank": 2
     },
     {
-     "id": "tt10676052",
+     "id": "tt4154664",
      "type": "movie",
-     "name": "The Fantastic 4: First Steps",
-     "poster": "https://image.tmdb.org/t/p/w342/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
+     "name": "Captain Marvel",
+     "poster": "https://image.tmdb.org/t/p/w342/AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg",
      "posterShape": "poster",
      "rank": 3
     },
     {
-     "id": "tt20969586",
+     "id": "tt0076759",
      "type": "movie",
-     "name": "Thunderbolts*",
-     "poster": "https://image.tmdb.org/t/p/w342/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg",
+     "name": "Star Wars",
+     "poster": "https://image.tmdb.org/t/p/w342/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
      "posterShape": "poster",
      "rank": 4
     },
     {
-     "id": "tt14513804",
+     "id": "tmdb:924747",
      "type": "movie",
-     "name": "Captain America: Brave New World",
-     "poster": "https://image.tmdb.org/t/p/w342/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
+     "name": "National Geographic",
+     "poster": "https://image.tmdb.org/t/p/w342/nchfiIjOFn30sfJ5HHNJ3gnKN9z.jpg",
      "posterShape": "poster",
      "rank": 5
     },
     {
-     "id": "tt9114286",
+     "id": "tt13859564",
      "type": "movie",
-     "name": "Black Panther: Wakanda Forever",
-     "poster": "https://image.tmdb.org/t/p/w342/sv1xJUazXeYqALzczSZ3O6nkH75.jpg",
+     "name": "Zulu-Hulu",
      "posterShape": "poster",
      "rank": 6
     },
     {
-     "id": "tt9376612",
+     "id": "tt0064349",
      "type": "movie",
-     "name": "Shang-Chi and the Legend of the Ten Rings",
-     "poster": "https://image.tmdb.org/t/p/w342/9f2Q0U3IOsLgrI2HkvldwSABZy5.jpg",
+     "name": "Frosty the Snowman",
+     "poster": "https://image.tmdb.org/t/p/w342/gw7ie4W3iW8nefnZ4kuw8dgYNM2.jpg",
      "posterShape": "poster",
      "rank": 7
     },
     {
-     "id": "tt6263850",
+     "id": "tt2283362",
      "type": "movie",
-     "name": "Deadpool & Wolverine",
-     "poster": "https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+     "name": "Jumanji: Welcome to the Jungle",
+     "poster": "https://image.tmdb.org/t/p/w342/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg",
      "posterShape": "poster",
      "rank": 8
     },
     {
-     "id": "tt3385516",
+     "id": "tt21359036",
      "type": "movie",
-     "name": "X-Men: Apocalypse",
-     "poster": "https://image.tmdb.org/t/p/w342/ikA8UhYdTGpqbatFa93nIf6noSr.jpg",
+     "name": "Haul Out the Holly",
+     "poster": "https://image.tmdb.org/t/p/w342/naX9S52wyTpUJPR80FIWhgxzufb.jpg",
      "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt14957270",
+     "id": "tt31037863",
      "type": "movie",
-     "name": "The Good, the Bart, and the Loki",
-     "poster": "https://image.tmdb.org/t/p/w342/rtMdtzywcAGOrF6t8fbxJBqpdcq.jpg",
+     "name": "A Hero's Journey: The Making of Percy Jackson and the Olympians",
+     "poster": "https://image.tmdb.org/t/p/w342/mHbiXDWetNGTeWGJRXwSRJBDVqM.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -376,18 +375,18 @@
      "rank": 2
     },
     {
-     "id": "tt32357218",
-     "type": "movie",
-     "name": "Shelter",
-     "poster": "https://image.tmdb.org/t/p/w342/cv7DeQQ7TOozPoTCBdNJIvWKhU1.jpg",
-     "posterShape": "poster",
-     "rank": 3
-    },
-    {
      "id": "tt31812476",
      "type": "series",
      "name": "Beast Games",
      "poster": "https://image.tmdb.org/t/p/w342/pxuXTR0iyBm2bMVzP5U9W9JA1JF.jpg",
+     "posterShape": "poster",
+     "rank": 3
+    },
+    {
+     "id": "tt32357218",
+     "type": "movie",
+     "name": "Shelter",
+     "poster": "https://image.tmdb.org/t/p/w342/cv7DeQQ7TOozPoTCBdNJIvWKhU1.jpg",
      "posterShape": "poster",
      "rank": 4
     },
@@ -488,10 +487,10 @@
      "rank": 5
     },
     {
-     "id": "tt33332385",
+     "id": "tt10986410",
      "type": "series",
-     "name": "Widow's Bay",
-     "poster": "https://image.tmdb.org/t/p/w342/5lcxWLVAEICkFpuAiV1aMy7ZZj3.jpg",
+     "name": "Ted Lasso",
+     "poster": "https://image.tmdb.org/t/p/w342/uRHsiw1wLxPHFXkkv4Ix1s0O6f4.jpg",
      "posterShape": "poster",
      "rank": 6
     },
@@ -504,10 +503,10 @@
      "rank": 7
     },
     {
-     "id": "tt38504111",
+     "id": "tt31137273",
      "type": "series",
-     "name": "Small Prophets",
-     "poster": "https://image.tmdb.org/t/p/w342/39pC4gr8GTD7dDcuoGLbbyZSyTk.jpg",
+     "name": "Margo's Got Money Troubles",
+     "poster": "https://image.tmdb.org/t/p/w342/fRR0Ho2c1nFJQiXWg4LNIgRPbg0.jpg",
      "posterShape": "poster",
      "rank": 8
     },
@@ -520,10 +519,10 @@
      "rank": 9
     },
     {
-     "id": "tt10986410",
+     "id": "tt33332385",
      "type": "series",
-     "name": "Ted Lasso",
-     "poster": "https://image.tmdb.org/t/p/w342/uRHsiw1wLxPHFXkkv4Ix1s0O6f4.jpg",
+     "name": "Widow's Bay",
+     "poster": "https://image.tmdb.org/t/p/w342/5lcxWLVAEICkFpuAiV1aMy7ZZj3.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -544,20 +543,44 @@
      "rank": 1
     },
     {
+     "id": "tt47791876",
+     "type": "movie",
+     "name": "Snoopy Presents: 12 Days of Snoopy",
+     "poster": "https://image.tmdb.org/t/p/w342/9wZAvvAZgwp2Lxbhjkp9N6HHJBm.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt50901529",
+     "type": "movie",
+     "name": "Fraggle Rock: A Holiday Gift",
+     "poster": "https://image.tmdb.org/t/p/w342/5u4JvPjA7Uv4ArGtVQ5XiOGBAoq.jpg",
+     "posterShape": "poster",
+     "rank": 3
+    },
+    {
      "id": "tt10999120",
      "type": "movie",
      "name": "Spirited",
      "poster": "https://image.tmdb.org/t/p/w342/h3zAzTMs5EP3cKusOxFNGSFE1WI.jpg",
      "posterShape": "poster",
-     "rank": 2
+     "rank": 4
     },
     {
-     "id": "tt0816692",
+     "id": "tt27558577",
      "type": "movie",
-     "name": "Interstellar",
-     "poster": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+     "name": "Hannah Waddingham: Home for Christmas",
+     "poster": "https://image.tmdb.org/t/p/w342/oualRuwtrww3Gm6DH01NQQfvLkU.jpg",
      "posterShape": "poster",
-     "rank": 3
+     "rank": 5
+    },
+    {
+     "id": "tt32213169",
+     "type": "movie",
+     "name": "Way of the Warrior Kid",
+     "poster": "https://image.tmdb.org/t/p/w342/atI81xXKNVah7PJFBo3aXqQKtnG.jpg",
+     "posterShape": "poster",
+     "rank": 6
     },
     {
      "id": "tt3799694",
@@ -565,53 +588,29 @@
      "name": "The Nice Guys",
      "poster": "https://image.tmdb.org/t/p/w342/clq4So9spa9cXk3MZy2iMdqkxP2.jpg",
      "posterShape": "poster",
-     "rank": 4
+     "rank": 7
+    },
+    {
+     "id": "tt0118655",
+     "type": "movie",
+     "name": "Austin Powers: International Man of Mystery",
+     "poster": "https://image.tmdb.org/t/p/w342/5uD4dxNX8JKFjWKYMHyOsqhi5pN.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt0816692",
+     "type": "movie",
+     "name": "Interstellar",
+     "poster": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+     "posterShape": "poster",
+     "rank": 9
     },
     {
      "id": "tt1130884",
      "type": "movie",
      "name": "Shutter Island",
      "poster": "https://image.tmdb.org/t/p/w342/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg",
-     "posterShape": "poster",
-     "rank": 5
-    },
-    {
-     "id": "tt28014327",
-     "type": "movie",
-     "name": "Mayday",
-     "poster": "https://image.tmdb.org/t/p/w342/hVXjX1jLZ1ljFSNGXpjJfbTUOa7.jpg",
-     "posterShape": "poster",
-     "rank": 6
-    },
-    {
-     "id": "tt0118884",
-     "type": "movie",
-     "name": "Contact",
-     "poster": "https://image.tmdb.org/t/p/w342/bCpMIywuNZeWt3i5UMLEIc0VSwM.jpg",
-     "posterShape": "poster",
-     "rank": 7
-    },
-    {
-     "id": "tt6262770",
-     "type": "movie",
-     "name": "Tenzing",
-     "poster": "https://image.tmdb.org/t/p/w342/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg",
-     "posterShape": "poster",
-     "rank": 8
-    },
-    {
-     "id": "tt0104257",
-     "type": "movie",
-     "name": "A Few Good Men",
-     "poster": "https://image.tmdb.org/t/p/w342/rLOk4z9zL1tTukIYV56P94aZXKk.jpg",
-     "posterShape": "poster",
-     "rank": 9
-    },
-    {
-     "id": "tt32213169",
-     "type": "movie",
-     "name": "Way of the Warrior Kid",
-     "poster": "https://image.tmdb.org/t/p/w342/atI81xXKNVah7PJFBo3aXqQKtnG.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -680,10 +679,10 @@
      "rank": 7
     },
     {
-     "id": "tt7671070",
+     "id": "tt2356777",
      "type": "series",
-     "name": "Industry",
-     "poster": "https://image.tmdb.org/t/p/w342/mZ7YFEOxAKfjXJKWm0sYFXQ8n8A.jpg",
+     "name": "True Detective",
+     "poster": "https://image.tmdb.org/t/p/w342/cuV2O5ZyDLHSOWzg3nLVljp1ubw.jpg",
      "posterShape": "poster",
      "rank": 8
     },
@@ -768,26 +767,26 @@
      "rank": 7
     },
     {
-     "id": "tt0087363",
-     "type": "movie",
-     "name": "Gremlins",
-     "poster": "https://image.tmdb.org/t/p/w342/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
-     "posterShape": "poster",
-     "rank": 8
-    },
-    {
      "id": "tt0388419",
      "type": "movie",
      "name": "Christmas with the Kranks",
      "poster": "https://image.tmdb.org/t/p/w342/q866vL3KhAjbkZH1enT7AoxmRHx.jpg",
      "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt0087363",
+     "type": "movie",
+     "name": "Gremlins",
+     "poster": "https://image.tmdb.org/t/p/w342/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
+     "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt0369436",
+     "id": "tt14173636",
      "type": "movie",
-     "name": "Four Christmases",
-     "poster": "https://image.tmdb.org/t/p/w342/zixj44TC7rwzpxtJAG5OzFJnEqe.jpg",
+     "name": "The Invite",
+     "poster": "https://image.tmdb.org/t/p/w342/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -848,20 +847,12 @@
      "rank": 6
     },
     {
-     "id": "tt11379026",
-     "type": "series",
-     "name": "Ghosts",
-     "poster": "https://image.tmdb.org/t/p/w342/8yBQYa6AdvMY5H9CiAv0HkvF3UE.jpg",
-     "posterShape": "poster",
-     "rank": 7
-    },
-    {
      "id": "tt0052520",
      "type": "series",
      "name": "The Twilight Zone",
      "poster": "https://image.tmdb.org/t/p/w342/7uY4pCOxbEdv4M8jTE4uMPVoSIW.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 7
     },
     {
      "id": "tt0407362",
@@ -869,13 +860,21 @@
      "name": "Battlestar Galactica",
      "poster": "https://image.tmdb.org/t/p/w342/99PJSbcO2LeM10uOGWeFihNp77j.jpg",
      "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt35515227",
+     "type": "series",
+     "name": "CIA",
+     "poster": "https://image.tmdb.org/t/p/w342/uUyN1htiJZ2oACWtllIfskvco1N.jpg",
+     "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt16098700",
+     "id": "tt7491982",
      "type": "series",
-     "name": "Fire Country",
-     "poster": "https://image.tmdb.org/t/p/w342/6XnA02VRG4dhBpTZWGZuXQdYGDW.jpg",
+     "name": "FBI",
+     "poster": "https://image.tmdb.org/t/p/w342/br3xWBUu7W0dXsMev0XXVvoMxuE.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -928,34 +927,34 @@
      "rank": 5
     },
     {
-     "id": "tt33296751",
-     "type": "movie",
-     "name": "Tuner",
-     "poster": "https://image.tmdb.org/t/p/w342/5OvA3i9wZs5jHu0DCrfmXlzAM67.jpg",
-     "posterShape": "poster",
-     "rank": 6
-    },
-    {
      "id": "tt0064349",
      "type": "movie",
      "name": "Frosty the Snowman",
      "poster": "https://image.tmdb.org/t/p/w342/gw7ie4W3iW8nefnZ4kuw8dgYNM2.jpg",
      "posterShape": "poster",
-     "rank": 7
+     "rank": 6
     },
     {
-     "id": "tt1232829",
+     "id": "tt33296751",
      "type": "movie",
-     "name": "21 Jump Street",
-     "poster": "https://image.tmdb.org/t/p/w342/8v3Sqv9UcIUC4ebmpKWROqPBINZ.jpg",
+     "name": "Tuner",
+     "poster": "https://image.tmdb.org/t/p/w342/5OvA3i9wZs5jHu0DCrfmXlzAM67.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 7
     },
     {
      "id": "tt0086465",
      "type": "movie",
      "name": "Trading Places",
      "poster": "https://image.tmdb.org/t/p/w342/8mBuLCOcpWnmYtZc4aqtvDXslv6.jpg",
+     "posterShape": "poster",
+     "rank": 8
+    },
+    {
+     "id": "tt1232829",
+     "type": "movie",
+     "name": "21 Jump Street",
+     "poster": "https://image.tmdb.org/t/p/w342/8v3Sqv9UcIUC4ebmpKWROqPBINZ.jpg",
      "posterShape": "poster",
      "rank": 9
     },
@@ -1000,35 +999,11 @@
      "rank": 3
     },
     {
-     "id": "tt33049767",
-     "type": "series",
-     "name": "Adults",
-     "poster": "https://image.tmdb.org/t/p/w342/h8GrwttOjjQEoQJ72W9ugkyIVaB.jpg",
-     "posterShape": "poster",
-     "rank": 4
-    },
-    {
      "id": "tt7686464",
      "type": "series",
      "name": "A Christmas Carol",
      "posterShape": "poster",
-     "rank": 5
-    },
-    {
-     "id": "tt21376524",
-     "type": "series",
-     "name": "Animal Control",
-     "poster": "https://image.tmdb.org/t/p/w342/h2dXm0CXMkycA9LrZbXMUD8SuTL.jpg",
-     "posterShape": "poster",
-     "rank": 6
-    },
-    {
-     "id": "tt31289994",
-     "type": "series",
-     "name": "The Lowdown",
-     "poster": "https://image.tmdb.org/t/p/w342/jgfHT7oLJtBDlRABiTTEp2AEret.jpg",
-     "posterShape": "poster",
-     "rank": 7
+     "rank": 4
     },
     {
      "id": "tt36303968",
@@ -1036,7 +1011,23 @@
      "name": "Furious",
      "poster": "https://image.tmdb.org/t/p/w342/xnxxrEKtBaIcI1ewq50pLkOMU6u.jpg",
      "posterShape": "poster",
-     "rank": 8
+     "rank": 5
+    },
+    {
+     "id": "tt33049767",
+     "type": "series",
+     "name": "Adults",
+     "poster": "https://image.tmdb.org/t/p/w342/h8GrwttOjjQEoQJ72W9ugkyIVaB.jpg",
+     "posterShape": "poster",
+     "rank": 6
+    },
+    {
+     "id": "tt21376524",
+     "type": "series",
+     "name": "Animal Control",
+     "poster": "https://image.tmdb.org/t/p/w342/h2dXm0CXMkycA9LrZbXMUD8SuTL.jpg",
+     "posterShape": "poster",
+     "rank": 7
     },
     {
      "id": "tt1196946",
@@ -1044,13 +1035,21 @@
      "name": "The Mentalist",
      "poster": "https://image.tmdb.org/t/p/w342/k0kMdO52LpC5JWgd0uWEH7gqcCe.jpg",
      "posterShape": "poster",
-     "rank": 9
+     "rank": 8
     },
     {
      "id": "tt7587890",
      "type": "series",
      "name": "The Rookie",
      "poster": "https://image.tmdb.org/t/p/w342/70kTz0OmjjZe7zHvIDrq2iKW7PJ.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt31289994",
+     "type": "series",
+     "name": "The Lowdown",
+     "poster": "https://image.tmdb.org/t/p/w342/jgfHT7oLJtBDlRABiTTEp2AEret.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1063,26 +1062,26 @@
    "source": "JustWatch daily US chart for Hulu",
    "metas": [
     {
-     "id": "tt0457939",
-     "type": "movie",
-     "name": "The Holiday",
-     "poster": "https://image.tmdb.org/t/p/w342/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
      "id": "tt0097958",
      "type": "movie",
      "name": "National Lampoon's Christmas Vacation",
      "poster": "https://image.tmdb.org/t/p/w342/oat42hUw8XzKYUmfy0YLAxYd484.jpg",
      "posterShape": "poster",
-     "rank": 2
+     "rank": 1
     },
     {
      "id": "tt0095016",
      "type": "movie",
      "name": "Die Hard",
      "poster": "https://image.tmdb.org/t/p/w342/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
+     "posterShape": "poster",
+     "rank": 2
+    },
+    {
+     "id": "tt0457939",
+     "type": "movie",
+     "name": "The Holiday",
+     "poster": "https://image.tmdb.org/t/p/w342/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg",
      "posterShape": "poster",
      "rank": 3
     },
@@ -1111,18 +1110,18 @@
      "rank": 6
     },
     {
-     "id": "tt0356680",
-     "type": "movie",
-     "name": "The Family Stone",
-     "poster": "https://image.tmdb.org/t/p/w342/nlqw53HmTP7o3b2NDttYNOtsK4V.jpg",
-     "posterShape": "poster",
-     "rank": 7
-    },
-    {
      "id": "tt0369436",
      "type": "movie",
      "name": "Four Christmases",
      "poster": "https://image.tmdb.org/t/p/w342/zixj44TC7rwzpxtJAG5OzFJnEqe.jpg",
+     "posterShape": "poster",
+     "rank": 7
+    },
+    {
+     "id": "tt0356680",
+     "type": "movie",
+     "name": "The Family Stone",
+     "poster": "https://image.tmdb.org/t/p/w342/nlqw53HmTP7o3b2NDttYNOtsK4V.jpg",
      "posterShape": "poster",
      "rank": 8
     },
@@ -1135,10 +1134,10 @@
      "rank": 9
     },
     {
-     "id": "tt0104431",
+     "id": "tt0039628",
      "type": "movie",
-     "name": "Home Alone 2: Lost in New York",
-     "poster": "https://image.tmdb.org/t/p/w342/uuitWHpJwxD1wruFl2nZHIb4UGN.jpg",
+     "name": "Miracle on 34th Street",
+     "poster": "https://image.tmdb.org/t/p/w342/vehuIm3y6BeMI7mYjxzaA1H8M0k.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1151,34 +1150,34 @@
    "source": "JustWatch daily US chart for Peacock",
    "metas": [
     {
-     "id": "tt36843594",
-     "type": "series",
-     "name": "DIG",
-     "poster": "https://image.tmdb.org/t/p/w342/eyW6V0R0SzG3BqtYKhlZKGBaUCn.jpg",
-     "posterShape": "poster",
-     "rank": 1
-    },
-    {
      "id": "tt6151526",
      "type": "series",
      "name": "The Rainmaker",
      "poster": "https://image.tmdb.org/t/p/w342/tXN1uatHjXMHS3y3phXS5DDG0dd.jpg",
      "posterShape": "poster",
-     "rank": 2
+     "rank": 1
     },
     {
-     "id": "tt0071054",
+     "id": "tt36843594",
      "type": "series",
-     "name": "The Six Million Dollar Man",
-     "poster": "https://image.tmdb.org/t/p/w342/5pd6DayQgZxK9lQHdZZYZuXyaZ2.jpg",
+     "name": "DIG",
+     "poster": "https://image.tmdb.org/t/p/w342/eyW6V0R0SzG3BqtYKhlZKGBaUCn.jpg",
      "posterShape": "poster",
-     "rank": 3
+     "rank": 2
     },
     {
      "id": "tt36881756",
      "type": "series",
      "name": "ted: the animated series",
      "poster": "https://image.tmdb.org/t/p/w342/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg",
+     "posterShape": "poster",
+     "rank": 3
+    },
+    {
+     "id": "tt0071054",
+     "type": "series",
+     "name": "The Six Million Dollar Man",
+     "poster": "https://image.tmdb.org/t/p/w342/5pd6DayQgZxK9lQHdZZYZuXyaZ2.jpg",
      "posterShape": "poster",
      "rank": 4
     },
@@ -1215,18 +1214,18 @@
      "rank": 8
     },
     {
-     "id": "tt24053860",
-     "type": "series",
-     "name": "The Day of the Jackal",
-     "poster": "https://image.tmdb.org/t/p/w342/tYLecM3WSEjlkKhkGiH5G68Dprm.jpg",
-     "posterShape": "poster",
-     "rank": 9
-    },
-    {
      "id": "tt3647998",
      "type": "series",
      "name": "Taboo",
      "poster": "https://image.tmdb.org/t/p/w342/om1wVOuEtwH3krHutIWO9sJzkS5.jpg",
+     "posterShape": "poster",
+     "rank": 9
+    },
+    {
+     "id": "tt2467372",
+     "type": "series",
+     "name": "Brooklyn Nine-Nine",
+     "poster": "https://image.tmdb.org/t/p/w342/mpjlDzVjp7oyHUe2LaF9ltKe6f1.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1255,18 +1254,18 @@
      "rank": 2
     },
     {
-     "id": "tt14849194",
-     "type": "movie",
-     "name": "The Holdovers",
-     "poster": "https://image.tmdb.org/t/p/w342/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
-     "posterShape": "poster",
-     "rank": 3
-    },
-    {
      "id": "tt0060345",
      "type": "movie",
      "name": "How the Grinch Stole Christmas!",
      "poster": "https://image.tmdb.org/t/p/w342/7ir0iRuPK9OEuH569cp0nF5CJce.jpg",
+     "posterShape": "poster",
+     "rank": 3
+    },
+    {
+     "id": "tt14849194",
+     "type": "movie",
+     "name": "The Holdovers",
+     "poster": "https://image.tmdb.org/t/p/w342/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
      "posterShape": "poster",
      "rank": 4
     },
@@ -1279,18 +1278,18 @@
      "rank": 5
     },
     {
-     "id": "tt34508974",
+     "id": "tt3850590",
      "type": "movie",
-     "name": "Silent Night, Deadly Night",
-     "poster": "https://image.tmdb.org/t/p/w342/xCdSd7NnRdnL8DGLVhI95WhUNoi.jpg",
+     "name": "Krampus",
+     "poster": "https://image.tmdb.org/t/p/w342/mzPCU6xQ2XQmD76cDVZPm5PZAaS.jpg",
      "posterShape": "poster",
      "rank": 6
     },
     {
-     "id": "tt3850590",
+     "id": "tt34508974",
      "type": "movie",
-     "name": "Krampus",
-     "poster": "https://image.tmdb.org/t/p/w342/sAolMRD9rFSTU7tssfFuLEJJa7w.jpg",
+     "name": "Silent Night, Deadly Night",
+     "poster": "https://image.tmdb.org/t/p/w342/xCdSd7NnRdnL8DGLVhI95WhUNoi.jpg",
      "posterShape": "poster",
      "rank": 7
     },
@@ -1303,10 +1302,10 @@
      "rank": 8
     },
     {
-     "id": "tt0071222",
+     "id": "tt0086465",
      "type": "movie",
-     "name": "Black Christmas",
-     "poster": "https://image.tmdb.org/t/p/w342/ym0QcbrKNujzDyAU1IHGYUdRWub.jpg",
+     "name": "Trading Places",
+     "poster": "https://image.tmdb.org/t/p/w342/8mBuLCOcpWnmYtZc4aqtvDXslv6.jpg",
      "posterShape": "poster",
      "rank": 9
     },
@@ -1358,26 +1357,26 @@
      "rank": 4
     },
     {
-     "id": "tt39395275",
+     "id": "tt0213338",
      "type": "series",
-     "name": "Dragon Ball Super: Beerus",
-     "poster": "https://image.tmdb.org/t/p/w342/3brrJ6mSESdGh1uo2YON9tDVXXB.jpg",
+     "name": "Cowboy Bebop",
+     "poster": "https://image.tmdb.org/t/p/w342/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
      "posterShape": "poster",
      "rank": 5
-    },
-    {
-     "id": "tt21209876",
-     "type": "series",
-     "name": "Solo Leveling",
-     "poster": "https://image.tmdb.org/t/p/w342/geCRueV3ElhRTr0xtJuEWJt6dJ1.jpg",
-     "posterShape": "poster",
-     "rank": 6
     },
     {
      "id": "tt22248376",
      "type": "series",
      "name": "Frieren: Beyond Journey's End",
      "poster": "https://image.tmdb.org/t/p/w342/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
+     "posterShape": "poster",
+     "rank": 6
+    },
+    {
+     "id": "tt21209876",
+     "type": "series",
+     "name": "Solo Leveling",
+     "poster": "https://image.tmdb.org/t/p/w342/geCRueV3ElhRTr0xtJuEWJt6dJ1.jpg",
      "posterShape": "poster",
      "rank": 7
     },
@@ -1390,18 +1389,18 @@
      "rank": 8
     },
     {
-     "id": "tt0213338",
+     "id": "tt39395275",
      "type": "series",
-     "name": "Cowboy Bebop",
-     "poster": "https://image.tmdb.org/t/p/w342/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
+     "name": "Dragon Ball Super: Beerus",
+     "poster": "https://image.tmdb.org/t/p/w342/3brrJ6mSESdGh1uo2YON9tDVXXB.jpg",
      "posterShape": "poster",
      "rank": 9
     },
     {
-     "id": "tt2359704",
+     "id": "tt0214341",
      "type": "series",
-     "name": "JoJo's Bizarre Adventure",
-     "poster": "https://image.tmdb.org/t/p/w342/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg",
+     "name": "Dragon Ball Z",
+     "poster": "https://image.tmdb.org/t/p/w342/tusvRAKTvKseubkfepvYkNHx5xH.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1486,10 +1485,10 @@
      "rank": 9
     },
     {
-     "id": "tt13544716",
+     "id": "tt30472557",
      "type": "movie",
-     "name": "My Hero Academia: World Heroes' Mission",
-     "poster": "https://image.tmdb.org/t/p/w342/jzP5rPwwNqUGERlrUzKKljfyulf.jpg",
+     "name": "Chainsaw Man - The Movie: Reze Arc",
+     "poster": "https://image.tmdb.org/t/p/w342/crBfxNvvsQV3rATX12EuX4W9ECo.jpg",
      "posterShape": "poster",
      "rank": 10
     }
@@ -1506,8 +1505,8 @@
    "youtube": "https://www.youtube.com/watch?v=yT1ng2tiwLA"
   },
   "disney": {
-   "show": "VisionQuest",
-   "youtube": "https://www.youtube.com/watch?v=sXKnmgmbkoE"
+   "show": "Disney Junior Ariel",
+   "youtube": "https://www.youtube.com/watch?v=-yLmuNUd_CE"
   },
   "max": {
    "show": "The Gilded Age",
@@ -1526,8 +1525,8 @@
    "youtube": "https://www.youtube.com/watch?v=s3EPaBCzwXM"
   },
   "peacock": {
-   "show": "DIG",
-   "youtube": "https://www.youtube.com/watch?v=ir2zni8_tP4"
+   "show": "The Rainmaker",
+   "youtube": "https://www.youtube.com/watch?v=Lw0LV7iVX70"
   },
   "crunchyroll": {
    "show": "Kusuriya no hitorigoto",
@@ -1550,8 +1549,38 @@
    "type": "movie",
    "name": "Spider-Man: Brand New Day",
    "poster": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/dzeCorl61ZdxbzfnciUkrc8JSZj.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
    "description": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt33764258",
+   "type": "movie",
+   "name": "The Odyssey",
+   "poster": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
+   "description": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt38058097",
+   "type": "movie",
+   "name": "Club Kid",
+   "poster": "https://image.tmdb.org/t/p/w342/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
+   "description": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt2321555",
+   "type": "movie",
+   "name": "The Cat in the Hat",
+   "poster": "https://image.tmdb.org/t/p/w342/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/9QkFzfMS35nj21MMzqmLkfQq55a.jpg",
+   "description": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1562,16 +1591,6 @@
    "poster": "https://image.tmdb.org/t/p/w342/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
    "background": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
    "description": "A struggling actor with a partially paralyzed face and a speech impediment writes a script that a big movie studio wants to buy, but he refuses to sell it unless he gets to play the lead. Turning down an offer of life-changing money, he instead works for pennies to get the movie made with himself in the starring role.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt33764258",
-   "type": "movie",
-   "name": "The Odyssey",
-   "poster": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/CB00q3rBf09v8OC0FVNPlBtwmN.jpg",
-   "description": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1596,16 +1615,6 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt37593192",
-   "type": "movie",
-   "name": "Bad Day",
-   "poster": "https://image.tmdb.org/t/p/w342/73tLeWhmuXxpLvAIkhvy94h5HQ.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
-   "description": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
    "id": "tt34890576",
    "type": "movie",
    "name": "Clayface",
@@ -1626,22 +1635,22 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt36482679",
-   "type": "movie",
-   "name": "The Only Living Pickpocket in New York",
-   "poster": "https://image.tmdb.org/t/p/w342/zNh3rksFBTAGC426LBTwQlhehdB.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
-   "description": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
    "id": "tt35538033",
    "type": "movie",
    "name": "Resident Evil",
    "poster": "https://image.tmdb.org/t/p/w342/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
    "background": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
    "description": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt36482679",
+   "type": "movie",
+   "name": "The Only Living Pickpocket in New York",
+   "poster": "https://image.tmdb.org/t/p/w342/zNh3rksFBTAGC426LBTwQlhehdB.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
+   "description": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1656,52 +1665,12 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt38354266",
+   "id": "tt37593192",
    "type": "movie",
-   "name": "Chor Nikal Ke Bhaga 2",
-   "poster": "https://image.tmdb.org/t/p/w342/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/hflmFzOxsxxBrHifrGfMiohqJEw.jpg",
-   "description": "Cornered and on the run, master thief Neha faces vengeful enemies who blackmail her into pulling off an impossible cruise heist: swiping a royal crown.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt38807532",
-   "type": "movie",
-   "name": "Batman: Knightfall Part 2: Knightquest",
-   "poster": "https://image.tmdb.org/t/p/w342/rS1v2H1q78oW5Q4oyudbvFmTWxx.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
-   "description": "Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt27369017",
-   "type": "movie",
-   "name": "Hope",
-   "poster": "https://image.tmdb.org/t/p/w342/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
-   "description": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt38807532",
-   "type": "movie",
-   "name": "Batman: Knightfall Part 2: Knightquest",
-   "poster": "https://image.tmdb.org/t/p/w342/rS1v2H1q78oW5Q4oyudbvFmTWxx.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
-   "description": "Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt38884617",
-   "type": "movie",
-   "name": "Give Me Some Sugah",
-   "poster": "https://image.tmdb.org/t/p/w342/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
-   "description": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
+   "name": "Bad Day",
+   "poster": "https://image.tmdb.org/t/p/w342/73tLeWhmuXxpLvAIkhvy94h5HQ.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
+   "description": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1726,6 +1695,26 @@
    "posterShape": "poster"
   },
   {
+   "id": "tt38807532",
+   "type": "movie",
+   "name": "Batman: Knightfall Part 2: Knightquest",
+   "poster": "https://image.tmdb.org/t/p/w342/fCzWH8gImd5oAmT5d89fPw66IsA.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
+   "description": "Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt27369017",
+   "type": "movie",
+   "name": "Hope",
+   "poster": "https://image.tmdb.org/t/p/w342/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
+   "description": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
    "id": "tt16995302",
    "type": "movie",
    "name": "The Man with the Bag",
@@ -1736,32 +1725,32 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt34374553",
+   "id": "tt31349844",
    "type": "movie",
-   "name": "Victorian Psycho",
-   "poster": "https://image.tmdb.org/t/p/w342/9LHVZevgdsdbjJdkFr6bk9EwX7q.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/84Sh7J9uvMjqEqEyRsKXaiSBcjP.jpg",
-   "description": "When eccentric young governess Winifred Notty arrives at a remote Gothic manor, a string of unsettling events leads the household to suspect she isn't who she claims to be—but the truth may be far more dangerous than they imagine.",
+   "name": "Runner",
+   "poster": "https://image.tmdb.org/t/p/w342/vJk2TW1QZAmBiD7oj9ZF9EPTYY1.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/npXZNWjOEYrqdMDPQ11SGBrXqAG.jpg",
+   "description": "A former soldier is thrown into a brutal race against time when a critical medical delivery makes him and his unlikely partner the targets of a ruthless cartel. As the mission spirals into a deadly manhunt, every detour, delay, and bullet pushes them closer to failure. With betrayal closing in from every side, they must survive the chase and deliver their cargo to save the life of a little girl.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
   {
-   "id": "tt17055444",
+   "id": "tt9601292",
    "type": "movie",
-   "name": "Hershey",
-   "poster": "https://image.tmdb.org/t/p/w342/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
-   "description": "Based on the life of Milton Hershey, founder of the iconic Hershey chocolate company. Milton's grit and determination to conquer the world of candy-making propel him from bankruptcy to monumental success, and the love of his life, Kitty, helps him build a legacy sweeter than any candy bar. But when Kitty falls ill, Milton’s wild optimism teeters on the edge of destruction, and she sparks an even bolder dream: to leave their fortune in the hands of America’s children in need.",
+   "name": "The Fix",
+   "poster": "https://image.tmdb.org/t/p/w342/jlP8XDjZN89GrpM3je5Uf8Grqx8.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/dJTWIecL2vxsCRl5G0lRhPsfrhc.jpg",
+   "description": "Disillusioned by the end of the war in Afghanistan, a group of disgraced, war-torn ex-CIA operatives set out to Tehran to take down a life-changing score.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
   {
-   "id": "tt39379537",
+   "id": "tt38354266",
    "type": "movie",
-   "name": "Crappy Birthday to You",
-   "poster": "https://image.tmdb.org/t/p/w342/avegSVrGQvMyHlD4Bh0q3n10Yks.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/t5x49EhdIzWTn6VKZt94IFxYZd1.jpg",
-   "description": "Amid marital turmoil and a canceled birthday celebration, a couple faces unexpected guests, including a medium, who force everyone's secrets out.",
+   "name": "Chor Nikal Ke Bhaga 2",
+   "poster": "https://image.tmdb.org/t/p/w342/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/hflmFzOxsxxBrHifrGfMiohqJEw.jpg",
+   "description": "Cornered and on the run, master thief Neha faces vengeful enemies who blackmail her into pulling off an impossible cruise heist: swiping a royal crown.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1776,12 +1765,42 @@
    "posterShape": "poster"
   },
   {
+   "id": "tt38884617",
+   "type": "movie",
+   "name": "Give Me Some Sugah",
+   "poster": "https://image.tmdb.org/t/p/w342/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
+   "description": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt17055444",
+   "type": "movie",
+   "name": "Hershey",
+   "poster": "https://image.tmdb.org/t/p/w342/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
+   "description": "Based on the life of Milton Hershey, founder of the iconic Hershey chocolate company. Milton's grit and determination to conquer the world of candy-making propel him from bankruptcy to monumental success, and the love of his life, Kitty, helps him build a legacy sweeter than any candy bar. But when Kitty falls ill, Milton’s wild optimism teeters on the edge of destruction, and she sparks an even bolder dream: to leave their fortune in the hands of America’s children in need.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
    "id": "tt35866986",
    "type": "movie",
    "name": "How to Rob a Bank",
    "poster": "https://image.tmdb.org/t/p/w342/8sMzu56Nok5WlEXCRdflEgshYQO.jpg",
    "background": "https://image.tmdb.org/t/p/w1280/u8pxIGImNTfTFscsBuAxru7HMSF.jpg",
    "description": "A crew of social media-savvy bank robbers broadcasts their daring heists, unaware that their growing viral fame has put them in the crosshairs of a veteran FBI agent and a brilliant software engineer. Despite the unlikely duo closing in, the crime ring pushes past their limits, putting everything on the line for their most ambitious heist yet.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt26657236",
+   "type": "movie",
+   "name": "Backrooms",
+   "poster": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/QNE9Ihuas4duMHJYGQgAcuRtXz.jpg",
+   "description": "A strange doorway appears in the basement of a furniture showroom.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1796,42 +1815,12 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt1756855",
+   "id": "tt51000136",
    "type": "movie",
-   "name": "Coyote vs. Acme",
-   "poster": "https://image.tmdb.org/t/p/w342/kYDCl2y0VPvhT5eYWbMRInPoB03.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/rueyXwlewVPAP5NkqCUJx4RjhqB.jpg",
-   "description": "After Acme products fail him one too many times in his dogged pursuit of the Roadrunner, Wile E. Coyote decides to hire a billboard lawyer to sue the Acme Corporation.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt37803364",
-   "type": "movie",
-   "name": "Possible Love",
-   "poster": "https://image.tmdb.org/t/p/w342/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
-   "description": "A laid-off worker and his wife cross paths with a documentary filmmaker and her spouse and confront their hidden desires.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt39385923",
-   "type": "movie",
-   "name": "The Champs",
-   "poster": "https://image.tmdb.org/t/p/w342/dD3xCuVLUOTF1vy1PvZK3AsgZIX.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
-   "description": "A stubborn and hotheaded minor league basketball coach is forced to train a Special Olympics team when he is sentenced to community service.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt39396318",
-   "type": "movie",
-   "name": "Permafrost",
-   "poster": "https://image.tmdb.org/t/p/w342/7ZDnX56F1UcXxNJCwbM9o45zkaa.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
-   "description": "When a deadly virus falls into the wrong hands, two hopelessly mismatched cops must partner up to stop an attack during Stockholm's Nobel Prize ceremony.",
+   "name": "The Chosen: The Three Kings",
+   "poster": "https://image.tmdb.org/t/p/w342/pNqSTOACufAVr8GPLz0qXmxAYNs.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/g1usV1NkXUuq6gasZkxn0RzAFTx.jpg",
+   "description": "An impossible bright light over the tiny town of Bethlehem astonishes even distant lands. But for three kings, it fulfills a prophecy signaling the birth of a new ruler. Terrified of regime change or even death, they set out on a high-stakes journey to pay tribute to the newborn king. But when they arrive, their shocking discovery changes their lives, and the entire world, forever.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1846,22 +1835,92 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt26657236",
+   "id": "tt34374553",
    "type": "movie",
-   "name": "Backrooms",
-   "poster": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/QNE9Ihuas4duMHJYGQgAcuRtXz.jpg",
-   "description": "A strange doorway appears in the basement of a furniture showroom.",
+   "name": "Victorian Psycho",
+   "poster": "https://image.tmdb.org/t/p/w342/9LHVZevgdsdbjJdkFr6bk9EwX7q.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/84Sh7J9uvMjqEqEyRsKXaiSBcjP.jpg",
+   "description": "When eccentric young governess Winifred Notty arrives at a remote Gothic manor, a string of unsettling events leads the household to suspect she isn't who she claims to be—but the truth may be far more dangerous than they imagine.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
   {
-   "id": "tt51000136",
+   "id": "tt39379537",
    "type": "movie",
-   "name": "The Chosen: The Three Kings",
-   "poster": "https://image.tmdb.org/t/p/w342/pNqSTOACufAVr8GPLz0qXmxAYNs.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/g1usV1NkXUuq6gasZkxn0RzAFTx.jpg",
-   "description": "An impossible bright light over the tiny town of Bethlehem astonishes even distant lands. But for three kings, it fulfills a prophecy signaling the birth of a new ruler. Terrified of regime change or even death, they set out on a high-stakes journey to pay tribute to the newborn king. But when they arrive, their shocking discovery changes their lives, and the entire world, forever.",
+   "name": "Crappy Birthday to You",
+   "poster": "https://image.tmdb.org/t/p/w342/avegSVrGQvMyHlD4Bh0q3n10Yks.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/t5x49EhdIzWTn6VKZt94IFxYZd1.jpg",
+   "description": "Amid marital turmoil and a canceled birthday celebration, a couple faces unexpected guests, including a medium, who force everyone's secrets out.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt28535715",
+   "type": "movie",
+   "name": "Whalefall",
+   "poster": "https://image.tmdb.org/t/p/w342/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
+   "description": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt34206385",
+   "type": "movie",
+   "name": "Primetime",
+   "poster": "https://image.tmdb.org/t/p/w342/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/4E5RVsSUG1A4Adwbqupu5w6kofZ.jpg",
+   "description": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt35410859",
+   "type": "movie",
+   "name": "Fjord",
+   "poster": "https://image.tmdb.org/t/p/w342/3PPPIeSdeivjUn3O9RahGiaJ9b8.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/rCYzSP07jCA1HuFvrwgaEAPHitT.jpg",
+   "description": "Following the deaths of Mihai's parents, Mihai and Lisbet Gheorghiu leave their life behind in Romania and move with their children to a remote village in Norway, hoping to rebuild their lives near Lisbet's family. There, they grow close to their neighbors, the Halbergs, whose warmth gives them hope for a fresh start. But the fragile peace begins to unravel when the Gheorghiu family’s young daughter, Elia, arrives at school covered in bruises.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt38192494",
+   "type": "movie",
+   "name": "Scene",
+   "poster": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg",
+   "description": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and unpredictable ride.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt39385923",
+   "type": "movie",
+   "name": "The Champs",
+   "poster": "https://image.tmdb.org/t/p/w342/dD3xCuVLUOTF1vy1PvZK3AsgZIX.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
+   "description": "A stubborn and hotheaded minor league basketball coach is forced to train a Special Olympics team when he is sentenced to community service.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt37803364",
+   "type": "movie",
+   "name": "Possible Love",
+   "poster": "https://image.tmdb.org/t/p/w342/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
+   "description": "A laid-off worker and his wife cross paths with a documentary filmmaker and her spouse and confront their hidden desires.",
+   "releaseInfo": "2026",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt36586020",
+   "type": "movie",
+   "name": "Other Mommy",
+   "poster": "https://image.tmdb.org/t/p/w342/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg",
+   "background": "https://image.tmdb.org/t/p/w1280/smZ8BT4Vzw4iCEppTLCnN8jNYtn.jpg",
+   "description": "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying and increasingly dark world.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   },
@@ -1872,66 +1931,6 @@
    "poster": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
    "background": "https://image.tmdb.org/t/p/w1280/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
    "description": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs become exponentially harder when they have to go head to head with the all-new threat to playtime.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt32261958",
-   "type": "movie",
-   "name": "Verity",
-   "poster": "https://image.tmdb.org/t/p/w342/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/cKetrF2dAnQ0AMV5i4BMOs41I5P.jpg",
-   "description": "Lowen Ashleigh, hired to ghostwrite for best-selling author Verity Crawford, uncovers Verity's autobiographical notes, and becomes involved in what may prove to be a lethal conspiracy.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt30057115",
-   "type": "movie",
-   "name": "Killing Castro",
-   "poster": "https://image.tmdb.org/t/p/w342/pxiUYMlevGn56mnfPqfADdvo9ab.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/nsmQDtAYtpICyaTR7cglWXHL4eZ.jpg",
-   "description": "In 1960, Fidel Castro comes to America to speak at the UN. He is invited by Malcolm X to stay in Harlem at the famous Hotel Theresa. Unsure of his intentions, the FBI, CIA and the Mafia, all attempt to eliminate him by any means necessary.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt7526136",
-   "type": "movie",
-   "name": "Heart of the Beast",
-   "poster": "https://image.tmdb.org/t/p/w342/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
-   "description": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt32588798",
-   "type": "movie",
-   "name": "Practical Magic 2",
-   "poster": "https://image.tmdb.org/t/p/w342/ogwQOLbCfncjvBhFb5l0OmQH8KC.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/oIglj0Jy9duG4LnrRUpH8n001Pk.jpg",
-   "description": "The Owens sisters must confront the dark curse that threatens to unravel their family once and for all.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt32338669",
-   "type": "movie",
-   "name": "Mutiny",
-   "poster": "https://image.tmdb.org/t/p/w342/pu2VxGlpGwffOx292w18b1tv96j.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/qDa0fqDqIBCovRp975RvtGPcuN3.jpg",
-   "description": "After witnessing his billionaire boss' murder and being framed for the crime, Cole Reed boards a cargo ship on a one-man crusade to avenge his boss' death only to discover an international conspiracy.",
-   "releaseInfo": "2026",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt9601292",
-   "type": "movie",
-   "name": "The Fix",
-   "poster": "https://image.tmdb.org/t/p/w342/jlP8XDjZN89GrpM3je5Uf8Grqx8.jpg",
-   "background": "https://image.tmdb.org/t/p/w1280/dJTWIecL2vxsCRl5G0lRhPsfrhc.jpg",
-   "description": "Disillusioned by the end of the war in Afghanistan, a group of disgraced, war-torn ex-CIA operatives set out to Tehran to take down a life-changing score.",
    "releaseInfo": "2026",
    "posterShape": "poster"
   }
