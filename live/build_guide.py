@@ -115,7 +115,7 @@ def score(h):
     hist = (h or {}).get("hist") or []
     return round(sum(hist) / len(hist), 2) if hist else 0.5
 
-from health import src_key, foreign
+from health import src_key, foreign, spanish_ok
 from lineup import DEMOTE, FOREIGN
 
 def validate(g, prev_count):
@@ -178,7 +178,11 @@ def main():
     # individual links found to be non-English (live/linklang.py): direct ones are dropped here, ns ones by the worker
     lp = os.path.join(HERE, "linklang.json")
     ll = json.load(open(lp)) if os.path.exists(lp) else {}
-    bad = sorted(k for k, v in ll.items() if foreign(v.get("tags"), v.get("spoken")))
+    # links of the channels in Spanish, heard in Spanish: right there (the list is shared by link, so leave them out of it)
+    split = lambda u: (lambda p: f"{p.scheme}://{p.netloc}{p.path}")(urllib.parse.urlsplit(u))
+    es_links = {split(s["url"]) for c in chans if c["cat"] == "Spanish" for s in c["sources"] if s["t"] == "iptv"}
+    bad = sorted(k for k, v in ll.items() if foreign(v.get("tags"), v.get("spoken"))
+                 and not (k in es_links and spanish_ok(v.get("tags"), v.get("spoken"))))
     # plus links caught playing another country's version of the channel (live/feedcheck.py)
     fp = os.path.join(HERE, "feedcheck.json")
     fc = json.load(open(fp)).get("links", {}) if os.path.exists(fp) else {}
@@ -199,7 +203,8 @@ def main():
         alive = [s for s in alive if not (s["t"] == "iptv" and lkey(s["url"]) in badset)]
         if c["name"] in FOREIGN:
             alive = [s for s in alive if src_key(s) not in dem] or alive
-        alive = [s for s in alive if not foreign((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken")) and not (hs.get(src_key(s)) or {}).get("wrong")]
+        alive = [s for s in alive if (not foreign((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken"))
+                 or c["cat"] == "Spanish" and spanish_ok((hs.get(src_key(s)) or {}).get("lang"), (hs.get(src_key(s)) or {}).get("spoken"))) and not (hs.get(src_key(s)) or {}).get("wrong")]
         srcs = [{**s, "score": score(hs.get(src_key(s))),
                  **({"emb": hs[src_key(s)]["emb"]} if s["t"] == "dlhd" and (hs.get(src_key(s)) or {}).get("emb") else {}),
                  # measured by health.py from the video itself (real picture height, Mbps), not the name's "HD"/"4K"

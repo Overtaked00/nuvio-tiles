@@ -70,10 +70,16 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python live/build_guide.py /tmp/epg.xml.gz live/guide.json
+      - name: Channels from Ecuador, México, Colombia, Chile... (iGuani in Spanish only)
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          git show origin/live-data:latino.json > /tmp/la.json 2>/dev/null && [ -s /tmp/la.json ] && cp /tmp/la.json live/latino.json || true
+          python live/build_latino.py
       - name: Publish to the live-data branch
         run: |
           set -e
-          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && (cp live/identity.json /tmp/pub/ 2>/dev/null || true) && (cp live/linklang.json /tmp/pub/ 2>/dev/null || true) && (cp live/feedcheck.json /tmp/pub/ 2>/dev/null || true) && cd /tmp/pub
+          mkdir -p /tmp/pub && cp live/guide.json live/health.json live/title_images.json live/channels.json /tmp/pub/ && (cp live/identity.json /tmp/pub/ 2>/dev/null || true) && (cp live/linklang.json /tmp/pub/ 2>/dev/null || true) && (cp live/feedcheck.json /tmp/pub/ 2>/dev/null || true) && (cp live/latino.json /tmp/pub/ 2>/dev/null || true) && cd /tmp/pub
           git init -q -b live-data
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"

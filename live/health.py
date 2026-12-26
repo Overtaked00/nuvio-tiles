@@ -340,6 +340,12 @@ def audio_langs(url, headers):
     except Exception:
         return None
 
+def spanish_ok(langs, spoken=None):
+    """For the channels in Spanish (Univision, ESPN Deportes...): Spanish audio is right, not "foreign"."""
+    if langs and any(l in ("spa", "es", "esp", "es-419", "es-mx", "es-us") for l in langs):
+        return True
+    return bool(spoken) and spoken.get("lang") == "es"
+
 def foreign(langs, spoken=None):
     """True when every audio track is tagged with a non-English language, or the tags say nothing useful
     (untagged/und) and listening to it found another language (see spoken_lang)."""
@@ -428,7 +434,8 @@ def main():
     chan = {}
     for c in chans:
         ks = [src_key(s) for s in c["sources"]]
-        working = [k for k in ks if results.get(k, (False,))[0] and not foreign(srcs.get(k, {}).get("lang"), srcs.get(k, {}).get("spoken"))
+        working = [k for k in ks if results.get(k, (False,))[0] and (not foreign(srcs.get(k, {}).get("lang"), srcs.get(k, {}).get("spoken"))
+                        or c["cat"] == "Spanish" and spanish_ok(srcs.get(k, {}).get("lang"), srcs.get(k, {}).get("spoken")))
                    and not srcs.get(k, {}).get("wrong") and not srcs.get(k, {}).get("slate")]
         hs = [srcs[k].get("h", 0) for k in working]
         hmax = max(hs) if hs else 0
