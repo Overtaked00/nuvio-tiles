@@ -522,15 +522,7 @@ async function getStreams(id, mediaType) {
   links.sort(function (a, b) { return wanted(a) - wanted(b) || order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
   CHECKS = {};
-  if (SPANISH && !isChannel) {
-    links.forEach(function (l) {   // the Spanish channels' own playlists, all at once
-      if (!l.direct || wanted(l) !== 0 || !/^https?:/.test(l.url || "") || isDirect(l.url)) return;
-      var page = l.page || null, again = function () { return check(l.url, page, Math.min(deadline, Date.now() + 4000), l.ua); };
-      // one hiccup must not cost the Spanish broadcast: a second try before giving up
-      CHECKS[l.url + "|" + (page || "")] = again().then(function (v) { return v === "good" ? v : again(); });
-    });
-  }
-  var loopAt = Date.now();
+  var loopAt = Date.now(), secondTry = false;
   if (isChannel) {
     // A channel's direct links (iptv-org, usa-tv-next, TVNow…) are checked all at once, not one after another,
     // so a single dead server can't hold up the rest.
@@ -544,9 +536,20 @@ async function getStreams(id, mediaType) {
     if (isChannel && out.length >= 4) break;           // a TV channel: the best few working links are plenty
     if (SPANISH && !isChannel) {
       var spanishOk = out.filter(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === WANT; }).length;
-      if (wanted(l) === 0 && (spanishOk >= 2 || Date.now() - loopAt > 11000)) continue;   // enough, or enough time spent
+      // The TV's runtime makes one request at a time, so every slow link is waited for: stop at two working Spanish
+      // links, or at one after 5 s; a channel that needs over 2.6 s to answer is left for a second try.
+      var spent = Date.now() - loopAt, direct = l.direct && /^https?:/.test(l.url || "") && !isDirect(l.url);
+      if (wanted(l) === 0) {
+        if (spanishOk >= 2 || (spanishOk && spent > 5000) || spent > 14000) continue;
+        if (direct && !secondTry) checkOnce(l.url, l.page || null, Math.min(deadline, Date.now() + 2600), l.ua);
+      } else if (!spanishOk && !secondTry) {
+        secondTry = true;
+        var again = links.filter(function (x) { return wanted(x) === 0 && x.direct; });
+        again.forEach(function (x) { delete CHECKS[x.url + "|" + (x.page || "")]; delete seenUrl[x.url]; });
+        if (again.length) { links = links.slice(0, i).concat(again, links.slice(i)); i--; continue; }
+      }
       // Backups in other languages only cost time now, except the ones the server has already seen working.
-      if (wanted(l) !== 0 && spanishOk >= 1 && (out.length >= 3 || l.checked !== "good")) continue;
+      if (wanted(l) !== 0 && spanishOk && (out.length >= 3 || l.checked !== "good")) continue;
     }
     var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
     var detail = String(l.detail || "").split("\n").pop();
@@ -659,7 +662,9 @@ async function getStreams(id, mediaType) {
   var cands = out.filter(function (o) { return o.rank === 1; }).sort(function (a, b) {
     return (enOf(b) - enOf(a)) || (hdOf(b) - hdOf(a));          // test the English HD ones first
   }).slice(0, 6);
-  var left = Math.min(isChannel ? 3000 : SPANISH ? 4000 : 7000, Math.max(0, started + 45000 - Date.now()));   // channels: zap fast
+  // The app measures the first links itself before it starts one, so in Spanish that is not done twice.
+  var spanishReady = SPANISH && !isChannel && out.some(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === WANT; });
+  var left = spanishReady ? 0 : Math.min(isChannel ? 3000 : SPANISH ? 4000 : 7000, Math.max(0, started + 45000 - Date.now()));   // channels: zap fast
   if (left > 1500) {
     await Promise.all(cands.map(function (o) {
       return speed(o.stream.url, o.stream.headers && o.stream.headers.Referer, o.stream.headers && o.stream.headers["User-Agent"], left)
