@@ -15,6 +15,9 @@
 
 var WORKER = "https://nuvio-sports.nuvio-cw.workers.dev";
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36";
+// The commentary to look for first: Spanish when the app is in Spanish (it says so in the plugin settings), else English.
+var SPANISH = (typeof SCRAPER_SETTINGS === "object" && SCRAPER_SETTINGS && SCRAPER_SETTINGS.iguani_language) === "es";
+var WANT = SPANISH ? "Spanish" : "English";
 var BUDGET_MS = 25000;      // the stream screen waits up to 45 s for plugins; links should show well before that
 var PAGE_MS = 5000;         // one player page
 var CHECK_MS = 4500;        // one playlist check (a dead channel's server can hold ~10 s before saying 404)
@@ -379,6 +382,7 @@ function language(label, detail, url) {
   if (/french|français|\bfr\b|rmc|canal\+/.test(t)) return "French";
   if (/arabic|\bar\b|bein.*ar/.test(t)) return "Arabic";
   if (/portugu|\bbr\b|\bpt\b/.test(t)) return "Portuguese";
+  if (SPANISH && /mexico|argentina|spain|chile|colombia|per[uú]\b|ecuador|uruguay|\bmx\b/.test(t)) return "Spanish";
   // foreign channels by country name (2026-12-02: "Sportklub 1 Croatia" was listed for Lakers-Pelicans)
   if (/croatia|serbia|sportklub|arena sport|greece|nova sports|bulgaria|czech|israel|romania|hungary|poland|turkey|italy|germany|spain|france|mexico|argentina|brazil/.test(t)) return "Not English";
   if (/english|usa?\b|\buk\b|\bca\b|tsn|espn|fox|nfl|nba tv|sky sports|cbs|nbc|abc|multi.?aud/.test(t)) return "English";   // US multi-audio feeds carry English
@@ -497,7 +501,7 @@ async function getStreams(id, mediaType) {
   var data = null;
   try {
     // games are usually ready at once (saved every 5 min); channels come from a slower upstream source
-    var r = await fetch(WORKER + "/embeds/" + encodeURIComponent(id), { headers: { "User-Agent": UA }, timeout: isChannel ? 20000 : 12000 });
+    var r = await fetch(WORKER + "/embeds/" + encodeURIComponent(id) + (SPANISH ? "?lang=es" : ""), { headers: { "User-Agent": UA }, timeout: isChannel ? 20000 : 12000 });
     data = await r.json();
   } catch (e) { data = null; }
   // checking time starts once the list is here; the app waits 45 s for plugins in all
@@ -511,7 +515,9 @@ async function getStreams(id, mediaType) {
     l._offChannel = offChannel(l.label, nets);
     if (l.h || l.mbps) MEASURED[l.url] = { h: l.h || 0, mbps: l.mbps || 0 };   // measured by the server's health check
   });
-  links.sort(function (a, b) { return order(a) - order(b) || a._i - b._i; });
+  // In Spanish, its links are opened first: only MAX_RESOLVE pages are tried in a run.
+  function wanted(l) { return SPANISH && language(l.label, l.detail, l.url) === WANT ? 0 : 1; }
+  links.sort(function (a, b) { return wanted(a) - wanted(b) || order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
   CHECKS = {};
   if (isChannel) {
@@ -632,7 +638,7 @@ async function getStreams(id, mediaType) {
   }
   // Speed-test the best few candidates at the same time (English first), on this TV's connection.
   function hdOf(o) { var q = quality(o.stream.url, o.detail); return q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0; }
-  function enOf(o) { return language(o.label, o.detail, o.stream.url) === "English" ? 1 : 0; }
+  function enOf(o) { var lg = language(o.label, o.detail, o.stream.url); return lg === WANT ? 2 : lg === "English" ? 1 : 0; }
   var cands = out.filter(function (o) { return o.rank === 1; }).sort(function (a, b) {
     return (enOf(b) - enOf(a)) || (hdOf(b) - hdOf(a));          // test the English HD ones first
   }).slice(0, 6);
@@ -661,12 +667,13 @@ async function getStreams(id, mediaType) {
   var best = null, bestScore = -1;
   // A whole-channel feed added because ESPN says the game is on that network (o.chan) is a backup: it is never
   // RECOMMENDED while a game-specific English link works.
-  var gameEn = out.some(function (o) { return o.rank <= 1 && !o.off && !o.chan && language(o.label, o.detail, o.stream.url) === "English"; });
+  var gameEn = out.some(function (o) { return o.rank <= 1 && !o.off && !o.chan && language(o.label, o.detail, o.stream.url) === WANT; });
   out.forEach(function (o) {
+    // In Spanish the game is nearly always on a whole channel (Universo, TUDN), so a Spanish one may lead.
     if (o.rank > 1 || o.off || (o.chan && gameEn)) return;      // ✅ only, and never a channel this game isn't on
     var q = quality(o.stream.url, o.detail);
     var lg = language(o.label, o.detail, o.stream.url);
-    var english = lg === "English" ? 2 : lg === "" ? 1 : 0;      // unknown language beats a known foreign one, never a known English one
+    var english = lg === WANT ? 3 : lg === "English" ? 2 : lg === "" ? 1 : 0;      // unknown language beats a known foreign one, never a known English one
     var hd = q === "1080p" || q === "4K" ? 2 : q === "720p" || q === "HD" ? 1 : 0;
     var smooth = o.ratio == null ? 1 : o.ratio < 0.8 ? 2 : 0;        // keeps up = good; then quality decides
     // a PenguPlay backup never beats one of our own links of the same language / smoothness / quality
@@ -681,11 +688,15 @@ async function getStreams(id, mediaType) {
   out.forEach(function (o) { if (o.rank === 1 && o.ratio != null && o.ratio >= 0.8) o.rank = 2; });   // will-buffer links sink
   // foreign commentary sinks, also links the server already saw working (rank 0): 2026-12-02 a Chinese "CH 2" and a
   // Croatian Sportklub feed sat 2nd/3rd for Lakers-Pelicans because only rank 1 was sunk
-  out.forEach(function (o) { var lg = language(o.label, o.detail, o.stream.url); if (o.rank >= 0 && o.rank <= 1 && lg && lg !== "English") o.rank = 2; });
+  out.forEach(function (o) { var lg = language(o.label, o.detail, o.stream.url); if (o.rank >= 0 && o.rank <= 1 && lg && lg !== WANT && lg !== "English") o.rank = 2; });
   // Unknown-language links sink below working English ones too: on 2026-11-30 an unlabelled "SD SERVER" (LivXow) was a
   // Chinese broadcast of Lakers-Rockets and the TV started it because it downloaded fastest.
   var enOk = out.some(function (o) { return o.rank <= 1 && o.rank >= -1 && language(o.label, o.detail, o.stream.url) === "English"; });
   if (enOk) out.forEach(function (o) { if ((o.rank === 0 || o.rank === 1) && language(o.label, o.detail, o.stream.url) === "") o.rank = 2; });
+  // In Spanish everything else, English too, waits behind a working Spanish link.
+  if (SPANISH && out.some(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === WANT; })) {
+    out.forEach(function (o) { if ((o.rank === 0 || o.rank === 1) && language(o.label, o.detail, o.stream.url) !== WANT) o.rank = 2; });
+  }
   out.forEach(function (o) { if (o.off) { o.rank = 4; o.stream.title = "Channel feed · may show another event\n" + o.stream.title.replace(/^[^\n]*on this TV[^\n]*\n?/, ""); } });
   // A channel this game isn't on shows something else (2026-12-01: Jazz–Warriors, on KJZZ/Jazz+, started on a
   // "beIN SPORTS FHD" feed). When the game has its own working links, leave such channel feeds out altogether.
