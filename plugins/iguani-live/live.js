@@ -524,7 +524,10 @@ async function getStreams(id, mediaType) {
   CHECKS = {};
   if (SPANISH && !isChannel) {
     links.forEach(function (l) {   // the Spanish channels' own playlists, all at once
-      if (l.direct && wanted(l) === 0 && /^https?:/.test(l.url || "") && !isDirect(l.url)) checkOnce(l.url, l.page || null, Math.min(deadline, Date.now() + 4000), l.ua);
+      if (!l.direct || wanted(l) !== 0 || !/^https?:/.test(l.url || "") || isDirect(l.url)) return;
+      var page = l.page || null, again = function () { return check(l.url, page, Math.min(deadline, Date.now() + 4000), l.ua); };
+      // one hiccup must not cost the Spanish broadcast: a second try before giving up
+      CHECKS[l.url + "|" + (page || "")] = again().then(function (v) { return v === "good" ? v : again(); });
     });
   }
   var loopAt = Date.now();
@@ -542,7 +545,8 @@ async function getStreams(id, mediaType) {
     if (SPANISH && !isChannel) {
       var spanishOk = out.filter(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === WANT; }).length;
       if (wanted(l) === 0 && (spanishOk >= 2 || Date.now() - loopAt > 11000)) continue;   // enough, or enough time spent
-      if (wanted(l) !== 0 && spanishOk >= 1 && out.length >= 3) break;                      // plus a backup or two
+      // Backups in other languages only cost time now, except the ones the server has already seen working.
+      if (wanted(l) !== 0 && spanishOk >= 1 && (out.length >= 3 || l.checked !== "good")) continue;
     }
     var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
     var detail = String(l.detail || "").split("\n").pop();
