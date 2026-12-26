@@ -505,7 +505,9 @@ async function getStreams(id, mediaType) {
     data = await r.json();
   } catch (e) { data = null; }
   // checking time starts once the list is here; the app waits 45 s for plugins in all
-  var deadline = Math.min(started + 40000, Date.now() + (isChannel ? 18000 : BUDGET_MS));
+  // In Spanish the TV also opens the slower whole-channel feeds, so it stops earlier: on a stick the 45 s ran out and
+  // every link found was lost (2026-12-26, Hull-Liverpool).
+  var deadline = Math.min(started + (SPANISH && !isChannel ? 26000 : 40000), Date.now() + (isChannel ? 18000 : BUDGET_MS));
   var links = ((data && data.links) || []).map(function (l, i) { l._i = i; return l; });
   // The game's TV networks (from the server's ESPN match, e.g. ["fox"]). A link that is a whole TV CHANNEL
   // ("STRMXHD · ESPN", "Sky Sports Main Event", "RTL HD") rather than a game feed only shows this game if the
@@ -520,6 +522,12 @@ async function getStreams(id, mediaType) {
   links.sort(function (a, b) { return wanted(a) - wanted(b) || order(a) - order(b) || a._i - b._i; });
   var out = [], seenPage = {}, seenUrl = {}, opened = 0, slow = [], working = {};
   CHECKS = {};
+  if (SPANISH && !isChannel) {
+    links.forEach(function (l) {   // the Spanish channels' own playlists, all at once
+      if (l.direct && wanted(l) === 0 && /^https?:/.test(l.url || "") && !isDirect(l.url)) checkOnce(l.url, l.page || null, Math.min(deadline, Date.now() + 4000), l.ua);
+    });
+  }
+  var loopAt = Date.now();
   if (isChannel) {
     // A channel's direct links (iptv-org, usa-tv-next, TVNow…) are checked all at once, not one after another,
     // so a single dead server can't hold up the rest.
@@ -531,6 +539,11 @@ async function getStreams(id, mediaType) {
   for (var i = 0; i < links.length; i++) {
     var l = links[i];
     if (isChannel && out.length >= 4) break;           // a TV channel: the best few working links are plenty
+    if (SPANISH && !isChannel) {
+      var spanishOk = out.filter(function (o) { return o.rank <= 1 && language(o.label, o.detail, o.stream.url) === WANT; }).length;
+      if (wanted(l) === 0 && (spanishOk >= 2 || Date.now() - loopAt > 11000)) continue;   // enough, or enough time spent
+      if (wanted(l) !== 0 && spanishOk >= 1 && out.length >= 3) break;                      // plus a backup or two
+    }
     var label = String(l.label || "Stream").replace(/\s*\(backup\)$/, "");
     var detail = String(l.detail || "").split("\n").pop();
     if (/^pluto:/.test(l.url || "")) {
@@ -562,7 +575,7 @@ async function getStreams(id, mediaType) {
     }
     if (/^dlhd:/.test(l.url || "")) {
       if ((working[label] || 0) >= MAX_PER || Date.now() > deadline - 3000) continue;
-      var du = await dlhdUrl(l.url, deadline);
+      var du = await dlhdUrl(l.url, SPANISH && !isChannel ? Math.min(deadline, Date.now() + 7000) : deadline);
       if (!du || seenUrl[du.url]) continue;
       seenUrl[du.url] = 1;
       var tD = Date.now(), vD = await check(du.url, du.page, deadline, DL_UA);
@@ -642,7 +655,7 @@ async function getStreams(id, mediaType) {
   var cands = out.filter(function (o) { return o.rank === 1; }).sort(function (a, b) {
     return (enOf(b) - enOf(a)) || (hdOf(b) - hdOf(a));          // test the English HD ones first
   }).slice(0, 6);
-  var left = Math.min(isChannel ? 3000 : 7000, Math.max(0, started + 45000 - Date.now()));   // channels: zap fast
+  var left = Math.min(isChannel ? 3000 : SPANISH ? 4000 : 7000, Math.max(0, started + 45000 - Date.now()));   // channels: zap fast
   if (left > 1500) {
     await Promise.all(cands.map(function (o) {
       return speed(o.stream.url, o.stream.headers && o.stream.headers.Referer, o.stream.headers && o.stream.headers["User-Agent"], left)
