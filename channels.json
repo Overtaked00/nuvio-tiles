@@ -1,0 +1,6839 @@
+{
+"channels": [
+{
+"num": 101,
+"name": "CBS News 24/7",
+"cat": "News",
+"id": "nuvio_sport_moviebox_tv_6957019157594891296",
+"ids": [
+"nuvio_sport_moviebox_tv_6957019157594891296"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_moviebox_tv_6957019157594891296"
+},
+{
+"t": "pluto",
+"id": "5a6b92f6e22a617379789618",
+"name": "CBS News 24/7"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CBSNews247.us"
+},
+{
+"t": "iptv",
+"url": "https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CBSNews247.us"
+},
+{
+"t": "iptv",
+"url": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CBSNews247.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cbs-news-24-7-us.png",
+"epg": "464941",
+"pluto": "CBS News 24/7"
+},
+{
+"num": 102,
+"name": "NBC News NOW",
+"cat": "News",
+"id": "iguani-102",
+"ids": [],
+"sources": [
+{
+"t": "pluto",
+"id": "5df97894467dfa00091c873c",
+"name": "NBC News NOW"
+},
+{
+"t": "iptv",
+"url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBCNewsNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBCNewsNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBCNewsNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://pb-o6czxr182vtiv.akamaized.net/master.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBCNewsNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBCNewsNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5df97894467dfa00091c873c.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NBCNewsNOW.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nbc-news-now-us.png",
+"epg": null,
+"pluto": "NBC News NOW"
+},
+{
+"num": 103,
+"name": "CNN",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_345_cnn",
+"ids": [
+"nuvio_sport_dlv_ch_345_cnn"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_345_cnn"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/cnn/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CNN.us"
+},
+{
+"t": "iptv",
+"url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CNN.us"
+},
+{
+"t": "iptv",
+"url": "https://turnerlive.warnermediacdn.com/hls/live/2023181/toonwest/noslate/VIDEO_1_5128000.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CNN.us"
+},
+{
+"t": "iptv",
+"url": "https://p13.usnlive.com/stream/cnn.m3u8",
+"q": null,
+"ref": "https://usnewson.com",
+"ua": null,
+"ch": "CNN.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/10tr3ye0l4mbxk0oyaz10/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cnn"
+},
+{
+"t": "iptv",
+"url": "https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951387/hls/playlist.m3u8?ads.xumo_channelId=99951387&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=WBDCNNOriginals&ads.csid=xumo_[PLATFORM]_WBDCNNOriginals_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4194&ads.xumo_contentName=WBDCNNOriginals&ads.xumo_providerId=4194&ads.xumo_providerName=WBDCNNOriginals&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951387&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-66c45c274f25dd00092739ee.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://85.117.61.84/cnnturk/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01448-samsungin-cnnnow-samsungin-4npqg.amagi.tv/playlist/amg01448-samsungin-cnnnow-samsungin/playlist.m3u8?wowzasessionid=@iprtlk",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cnn-us.png",
+"epg": "464857",
+"pluto": null
+},
+{
+"num": 104,
+"name": "FOX News",
+"cat": "News",
+"id": "nuvio_sport_cdn_ch_xx_fox-news",
+"ids": [
+"nuvio_sport_cdn_ch_xx_fox-news"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_fox-news"
+},
+{
+"t": "iptv",
+"url": "https://p14.usnlive.com/stream/foxnews.m3u8",
+"q": null,
+"ref": "https://usnewson.com",
+"ua": null,
+"ch": "FoxNewsChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1hyr3ho1afszw40vjunml/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox-news"
+},
+{
+"t": "cdnlive",
+"id": "FOX NEWS UHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://247preview.foxnews.com/hls/live/2020027/fncv3preview/primary.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-news-us.png",
+"epg": "465372",
+"pluto": null
+},
+{
+"num": 105,
+"name": "MSNBC",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_327_ms-now",
+"ids": [
+"nuvio_sport_dlv_ch_327_ms-now"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_327_ms-now"
+},
+{
+"t": "iptv",
+"url": "https://tvsen6.aynaott.com/msnbc/index.m3u8",
+"q": "432p",
+"ref": null,
+"ua": null,
+"ch": "MSNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://p13.usnlive.com/stream/msnbc.m3u8",
+"q": null,
+"ref": "https://usnewson.com/",
+"ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) Gecko/20100101 Firefox/158.0",
+"ch": "MSNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0jxl0fq1oaazry1n0b9xq/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "msnbc"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/msnbc-hz-us.png",
+"epg": "465087",
+"pluto": null
+},
+{
+"num": 106,
+"name": "CNBC",
+"cat": "News",
+"id": "nuvio_sport_cdn_ch_xx_cnbc",
+"ids": [
+"nuvio_sport_cdn_ch_xx_cnbc"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_cnbc"
+},
+{
+"t": "dlhd",
+"id": 309,
+"emb": "https://waterera.net/e/nesxpwl110ul1"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0f06lpb0ljqelj0qrw1ol/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cnbc"
+},
+{
+"t": "cdnlive",
+"id": "CNBC US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://cnbc-live.akamaized.net/cnbc/master.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/stvp-GBBD3600001NO",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01079-nbcuuk-amg01079c2-lg-gb-2030.playouts.now.amagi.tv/playlist/amg01079-nbcuukfast-cnbcuk-lggb/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cnbc-us.png",
+"epg": "464791",
+"pluto": null
+},
+{
+"num": 107,
+"name": "FOX Business",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_297_fox-business",
+"ids": [
+"nuvio_sport_dlv_ch_297_fox-business"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_297_fox-business"
+},
+{
+"t": "iptv",
+"url": "https://tvsen6.aynaott.com/foxbusiness/index.m3u8",
+"q": "576p",
+"ref": null,
+"ua": null,
+"ch": "FoxBusinessNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://247preview.foxbusiness.com/hls/live/2020026/fbnv3preview/primary.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "FoxBusinessNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1535tij0zqfx3l1yko1qw/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox-business"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-business-us.png",
+"epg": "464766",
+"pluto": null
+},
+{
+"num": 108,
+"name": "HLN",
+"cat": "News",
+"id": "iguani-108",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_HLN/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "HLN.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/hln/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "HLN.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1delxfp04f1juf102j4k6/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hln"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hln-us.png",
+"epg": "465044",
+"pluto": null
+},
+{
+"num": 109,
+"name": "NewsNation",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_292_newsnation",
+"ids": [
+"nuvio_sport_dlv_ch_292_newsnation"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_292_newsnation"
+},
+{
+"t": "dlhd",
+"id": 292,
+"emb": "https://waterera.net/e/mbfro5vjxd3kk"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1p9okc609o1gm607y3qdf/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "newsnation"
+}
+],
+"logo": "https://thehill.com/wp-content/uploads/sites/2/2025/08/NN-Stacked-Logo_Blue_1400x787.png",
+"epg": "465039",
+"pluto": null
+},
+{
+"num": 110,
+"name": "Newsmax",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_613_newsmax",
+"ids": [
+"nuvio_sport_dlv_ch_613_newsmax"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_613_newsmax"
+},
+{
+"t": "iptv",
+"url": "https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NewsmaxTV.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00217-newsmax-amg00217c2-zeasn-us-2412.playouts.now.amagi.tv/playlist/amg00217-newsmaxmediafast-newsmaxn1-zeasnus/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NewsmaxTV.us"
+},
+{
+"t": "iptv",
+"url": "https://a-cdn.klowdtv.com/live2/newsmax_720p/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NewsmaxTV.us"
+},
+{
+"t": "iptv",
+"url": "https://dash3.antik.sk/live/test_newsmax_avc/playlist.m3u8",
+"q": null,
+"ref": null,
+"ua": null,
+"ch": "NewsmaxTV.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0ftgr5g1rv3l3a1bzfked/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "newsmax"
+},
+{
+"t": "iptv",
+"url": "https://amg00217-newsmax-newsmax-zeasn-022k9.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg00217-newsmax-amg00217c3-lg-us-4270.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://2-fss-2.streamhoster.com/pl_120/206858-4404556-1/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991194/hls/index.m3u8?ads.xumo_channelId=99991194&ads._fw_ifa_type=&ads._fw_did=41efaa4a-0bcd-46de-a1c5-2941a42fd29c&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=Newsmax&ads.csid=xumo_web_Newsmax_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=141&ads.xumo_contentName=Newsmax&ads.xumo_providerId=141&ads.xumo_providerName=Newsmax&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991194&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/rok-28844a800a4e54909eec9695aa3762b2.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/newsmax-tv-us.png",
+"epg": "464863",
+"pluto": null
+},
+{
+"num": 111,
+"name": "Scripps News",
+"cat": "News",
+"id": "iguani-111",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://aka-live1050.delivery.roku.com/a48b72c9-5755-4ede-9dac-9e51e4ca5cc8/t2-origin/out/v1/live.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ScrippsNews.us"
+},
+{
+"t": "iptv",
+"url": "https://c58daada.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fU2NyaXBwc05ld3NfSExT/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ScrippsNews.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5459795fc9f133a519bc0bef.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ScrippsNews.us"
+},
+{
+"t": "iptv",
+"url": "https://pb-syzbb4sicfx4g.akamaized.net/ScrippsNews_US.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ScrippsNews.us"
+},
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ScrippsNews.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/scripps-news-us.png",
+"epg": "464874",
+"pluto": null
+},
+{
+"num": 112,
+"name": "The Weather Channel",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_394_the-weather-channel",
+"ids": [
+"nuvio_sport_dlv_ch_394_the-weather-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_394_the-weather-channel"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/cw_hd/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TheWeatherChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TheWeatherChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://a-cdn.klowdtv.com/live2/theweatherchannel_720p/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TheWeatherChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1cv5p151mn95pv0j0kebn/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "the-weather-channel"
+},
+{
+"t": "iptv",
+"url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01442-pelmorexcorp-theweathernetwork-lgca/playlist.m3u8?wowzasessionid=@iprtlk",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/weather-channel-us.png",
+"epg": "465272",
+"pluto": null
+},
+{
+"num": 113,
+"name": "FOX Weather",
+"cat": "News",
+"id": "nuvio_sport_dlv_ch_775_fox-weather-channel",
+"ids": [
+"nuvio_sport_dlv_ch_775_fox-weather-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_775_fox-weather-channel"
+},
+{
+"t": "pluto",
+"id": "640a68880e884c0009979cc2",
+"name": "FOX Weather"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-fox2sanfranciscoktvu-vizious-cshim.amagi.tv/playlist/amg00488-foxdigital-fox2sanfranciscoktvu-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxWeather.us"
+},
+{
+"t": "iptv",
+"url": "https://aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxWeather.us"
+},
+{
+"t": "iptv",
+"url": "https://pb-hum8cczphcrpf.akamaized.net/FOX_Weather.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxWeather.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01542-foxweatherllc-weather-vizious-exojt.amagi.tv/playlist/amg01542-foxweatherllc-weather-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxWeather.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-amg00488c4-vizio-us-900.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxWeather.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-fox35orlandowofl-vizious-i7zzw.amagi.tv/playlist/amg00488-foxdigital-fox35orlandowofl-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxWeather.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0ptflzo1lf4q7s1e3jky5/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox-weather"
+},
+{
+"t": "iptv",
+"url": "https://247wlive.foxweather.com/stream/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://s11host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config13/index.m3u8?ads.cdnhost=s11host2.localnow.api.cms.amdvids.com&ads.playbackid=CAB0F794-ACFE-48BE-A0F9-C1598B82BD67&ads.n1=rule_id&ads.v1=CA34390D-452C-4830-B084-998E2DB1A079-1755113457&ads.n3=qp_content_id&ads.v3=CAB0F794-ACFE-48BE-A0F9-C1598B82BD67&ads.n4=content_name&ads.v4=FOX%20Weather&ads.n21=w&ads.v21=1920&ads.n22=channel_genre&ads.v22=News&ads.n23=gpp&ads.v23=&ads.n24=channel_id&ads.v24=CAB0F794-ACFE-48BE-A0F9-C1598B82BD67&ads.n25=device_make&ads.v25=&ads.n26=channel_rating&ads.v26=TV-PG&ads.n27=channel_corp&ads.v27=Fox%20News%20Network&ads.n28=ifa_type&ads.v28=&ads.n29=network_name&ads.v29=fox-weather&ads.n30=content_custom_2_param&ads.v30=AMDB013654&ads.n31=ip&ads.v31=187.14.239.54&ads.n32=channel_title&ads.v32=FOX%20Weather&ads.n33=device_model&ads.v33=&ads.n34=url&ads.v34=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n35=content_custom_3_param&ads.v35=channel&ads.n36=us_privacy&ads.v36=1YNY&ads.n37=pos&ads.v37=midroll&ads.n38=app_version&ads.v38=0.0.0&ads.n39=channel_language&ads.v39=en&ads.n40=content_custom_1_param&ads.v40=CAB0F794-ACFE-48BE-A0F9-C1598B82BD67&ads.n41=cust_devicename&ads.v41=desktop_web&ads.n42=content_type&ads.v42=channel&ads.n43=channel_ext_id&ads.v43=&ads.n44=h&ads.v44=1080&ads.n45=dnt&ads.v45=&ads.n46=content_livestream&ads.v46=1&ads.n47=device_type&ads.v47=&ads.n48=app_bundle&ads.v48=&ads.n49=ua&ads.v49=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n50=did&ads.v50=&ads.n51=content_producer_name&ads.v51=Fox%20News%20Network&ads.n52=app_store_url&ads.v52=&ads.n53=channel_brand_id&ads.v53=AMDB013654&ads.n54=gpp_sid&ads.v54=&ads.n55=channel_company_id&ads.v55=AMDP500565&ads.n56=channel_name&ads.v56=FOX%20Weather&ads.n57=content_provider&ads.v57=fox-weather&ads.n58=app_name&ads.v58=",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991694/hls/playlist.m3u8?ads.xumo_channelId=99991694&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=516429&ads.afid=436342382&ads.caid=FoxWeather&ads.csid=xumo_[PLATFORM]_FoxWeather_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3440&ads.xumo_contentName=FoxWeather&ads.xumo_providerId=3440&ads.xumo_providerName=FoxWeather&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99991694&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-640a68880e884c0009979cc2.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/640a68880e884c0009979cc2/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=b147b770-6f7a-49c0-9b5a-e9d9a8519288&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=c124c1dc-f375-436a-84c4-ba4a1c06bd4d&userId=&serverSideAds=true",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-weather-us.png",
+"epg": null,
+"pluto": "FOX Weather"
+},
+{
+"num": 114,
+"name": "C-SPAN",
+"cat": "News",
+"id": "iguani-114",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1fa02mz0k6oeg703x2j1p/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "c-span"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/c-span-1-us.png",
+"epg": "464835",
+"pluto": null
+},
+{
+"num": 115,
+"name": "C-SPAN 2",
+"cat": "News",
+"id": "nuvio_sport_scorezone_ch_us-c-span-2",
+"ids": [
+"nuvio_sport_scorezone_ch_us-c-span-2"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_scorezone_ch_us-c-span-2"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/c-span-2-us.png",
+"epg": "465243",
+"pluto": null
+},
+{
+"num": 116,
+"name": "AccuWeather",
+"cat": "News",
+"id": "nuvio_sport_moviebox_tv_7507038042524734168",
+"ids": [
+"nuvio_sport_moviebox_tv_7507038042524734168"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_moviebox_tv_7507038042524734168"
+},
+{
+"t": "iptv",
+"url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "AccuWeatherNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00684-accuweather-accuweather-rokuus-0endj.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "AccuWeatherNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://d1gldweznovt26.cloudfront.net/Accuweather.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "AccuWeatherNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00684-amg00684c1-vizio-us-7303.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "AccuWeatherNOW.us"
+},
+{
+"t": "iptv",
+"url": "https://accuweather-xumo.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "AccuWeatherNOW.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/accuweather-us.png",
+"epg": "465193",
+"pluto": null
+},
+{
+"num": 117,
+"name": "ABC News Live",
+"cat": "News",
+"id": "iguani-117",
+"ids": [],
+"sources": [
+{
+"t": "pluto",
+"id": "6508be683a0d700008c534e4",
+"name": "ABC News Live"
+},
+{
+"t": "iptv",
+"url": "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ABCNewsLive.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6508be683a0d700008c534e4.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ABCNewsLive.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/abc-news-us.png",
+"epg": "465150",
+"pluto": "ABC News Live"
+},
+{
+"num": 118,
+"name": "LiveNOW from FOX",
+"cat": "News",
+"id": "iguani-118",
+"ids": [],
+"sources": [
+{
+"t": "pluto",
+"id": "63d025db4e83e700086eaa96",
+"name": "LiveNOW from FOX"
+},
+{
+"t": "iptv",
+"url": "https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "LiveNOWfromFOX.us"
+},
+{
+"t": "iptv",
+"url": "https://pb-k5p02dtnr2162.akamaized.net/LiveNOW_from_FOX.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "LiveNOWfromFOX.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "LiveNOWfromFOX.us"
+},
+{
+"t": "iptv",
+"url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "LiveNOWfromFOX.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-63d025db4e83e700086eaa96.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "LiveNOWfromFOX.us"
+},
+{
+"t": "iptv",
+"url": "https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "LiveNOWfromFOX.us"
+}
+],
+"logo": "https://i.imgur.com/1JnyzHv.png",
+"epg": null,
+"pluto": "LiveNOW from FOX"
+},
+{
+"num": 201,
+"name": "ESPN",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_espn",
+"ids": [
+"nuvio_sport_cdn_ch_xx_espn"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_espn"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_ESPN1/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ESPN.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/espn/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ESPN.us"
+},
+{
+"t": "iptv",
+"url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ESPN.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/espn/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ESPN.us"
+},
+{
+"t": "dlhd",
+"id": 44,
+"emb": "https://waterera.net/e/b1kyb8bmdgqb1"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0xq7oyj0dzt67w1immdya/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "espn"
+},
+{
+"t": "cdnlive",
+"id": "ESPN HD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a06a",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a05r/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a028/index.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.200.5:2277/play/a02k/index.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://205.235.6.29:8000/play/a11h/index.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/espn-us.png",
+"epg": "465198",
+"pluto": null
+},
+{
+"num": 202,
+"name": "ESPN2",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_espn-2",
+"ids": [
+"nuvio_sport_cdn_ch_xx_espn-2"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_espn-2"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_ESPN2/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ESPN2.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/espn2/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ESPN2.us"
+},
+{
+"t": "iptv",
+"url": "http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ESPN2.us"
+},
+{
+"t": "dlhd",
+"id": 45,
+"emb": "https://waterera.net/e/vg4jvha2yz7rw"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0fjvbl4193dbmc17croez/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "espn2"
+},
+{
+"t": "cdnlive",
+"id": "ESPN 2 FHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://cdn-5.nxplay.com.br/ESPN_2/tracks-v2a1/mono.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/espn-2-us.png",
+"epg": "465373",
+"pluto": null
+},
+{
+"num": 203,
+"name": "ESPNU",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_espn-u",
+"ids": [
+"nuvio_sport_cdn_ch_xx_espn-u"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_espn-u"
+},
+{
+"t": "iptv",
+"url": "http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ESPNU.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/espnu/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ESPNU.us"
+},
+{
+"t": "dlhd",
+"id": 316,
+"emb": "https://waterera.net/e/86xman0guksmz"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/06v3tia18z5r1q1bygsyq/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "espnu"
+},
+{
+"t": "cdnlive",
+"id": "ESPN U FHD US",
+"code": ""
+}
+],
+"logo": "https://i.imgur.com/HiBrysh.png",
+"epg": "465108",
+"pluto": null
+},
+{
+"num": 204,
+"name": "ESPN News",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_288_espnews",
+"ids": [
+"nuvio_sport_dlv_ch_288_espnews",
+"nuvio_sport_cdn_ch_xx_espn-news"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_288_espnews"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_espn-news"
+},
+{
+"t": "dlhd",
+"id": 288,
+"emb": "https://waterera.net/e/2vrpu00d3dciz"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1dsqkhk11imr810f285zy/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "espnews"
+},
+{
+"t": "cdnlive",
+"id": "ESPN News FHD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/espnews-us.png",
+"epg": "465410",
+"pluto": null
+},
+{
+"num": 205,
+"name": "SEC Network",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_385_sec-network",
+"ids": [
+"nuvio_sport_dlv_ch_385_sec-network",
+"nuvio_sport_cdn_ch_xx_espn-sec-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_385_sec-network"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_espn-sec-network"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "SECNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/sec_network/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "SECNetwork.us"
+},
+{
+"t": "dlhd",
+"id": 385,
+"emb": "https://waterera.net/e/hojd7qd3cy2cf"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0wvobh902biwzw08m7trv/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "sec-network"
+},
+{
+"t": "cdnlive",
+"id": "ESPN SEC Network US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/sec-network-us.png",
+"epg": "465266",
+"pluto": null
+},
+{
+"num": 206,
+"name": "ACC Network",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_acc-network",
+"ids": [
+"nuvio_sport_cdn_ch_xx_acc-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_acc-network"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_ACCN/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ACCNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/acc_network/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "ACCNetwork.us"
+},
+{
+"t": "dlhd",
+"id": 664,
+"emb": "https://waterera.net/e/k5aipbjfjnpfb"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0xq54zb1c24z9k1lvm90r/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "acc-network"
+},
+{
+"t": "cdnlive",
+"id": "ACC Network US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/acc-network-us.png",
+"epg": "464879",
+"pluto": null
+},
+{
+"num": 207,
+"name": "FS1",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_fox-sports-1",
+"ids": [
+"nuvio_sport_cdn_ch_xx_fox-sports-1"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_fox-sports-1"
+},
+{
+"t": "iptv",
+"url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FoxSports1.us"
+},
+{
+"t": "dlhd",
+"id": 39,
+"emb": "https://waterera.net/e/yxtfy1745anb9"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/05aface108ill80oiq61q/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox-sports-1"
+},
+{
+"t": "cdnlive",
+"id": "Fox Sports 1 FHD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-sports-1-us.png",
+"epg": "465248",
+"pluto": null
+},
+{
+"num": 208,
+"name": "FS2",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_fox-sports-2",
+"ids": [
+"nuvio_sport_cdn_ch_xx_fox-sports-2"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_fox-sports-2"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_FS1/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "FoxSports2.us"
+},
+{
+"t": "dlhd",
+"id": 758,
+"emb": "https://waterera.net/e/twou8o4ihhpxu"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/13r6cob1fh05tc1261qhx/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox-sports-2"
+},
+{
+"t": "cdnlive",
+"id": "Fox Sports 2 FHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/awxnrqkbo5/out/v1/716529a4091947b0877e6cb80dbd6ccb/cenc.mpd",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-sports-2-us.png",
+"epg": "465280",
+"pluto": null
+},
+{
+"num": 209,
+"name": "NFL Network",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_405_nfl-network",
+"ids": [
+"nuvio_sport_dlv_ch_405_nfl-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_405_nfl-network"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_NFL_NETWORK/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NFLNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/nfl_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NFLNetwork.us"
+},
+{
+"t": "dlhd",
+"id": 405,
+"emb": "https://waterera.net/e/acgheutl8kp7b"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0auxff509zda3k1x9tqd3/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nfl-network"
+},
+{
+"t": "cdnlive",
+"id": "NFL Network HD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ced7d5df64be98e07ed47b6/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=62dac4b1-1ed7-4313-b3f1-cc44c2514921&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=a543c584-f663-450e-9ec2-3d0a32912f7c&userId=&serverSideAds=true",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nfl-network-us.png",
+"epg": "465311",
+"pluto": null
+},
+{
+"num": 210,
+"name": "NFL RedZone",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_667_nfl-redzone",
+"ids": [
+"nuvio_sport_dlv_ch_667_nfl-redzone"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_667_nfl-redzone"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/nfl_redzone/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NFLRedZone.us"
+},
+{
+"t": "dlhd",
+"id": 667,
+"emb": "https://waterera.net/e/jme6thbq9altv"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1cbg6qo1qp8wpc0vuu0v1/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nfl-redzone"
+}
+],
+"logo": "https://i.imgur.com/5lPqQj5.png",
+"epg": "465401",
+"pluto": null
+},
+{
+"num": 211,
+"name": "NBA TV",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_nba-tv",
+"ids": [
+"nuvio_sport_cdn_ch_xx_nba-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_nba-tv"
+},
+{
+"t": "iptv",
+"url": "https://amg00556-amg00556c3-firetv-us-6060.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBATV.us"
+},
+{
+"t": "iptv",
+"url": "https://pb-5pdyic0cu7tri.akamaized.net/NBA.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBATV.us"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_NBA/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NBATV.us"
+},
+{
+"t": "iptv",
+"url": "http://rezofoot.tv/NBATV/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NBATV.us"
+},
+{
+"t": "dlhd",
+"id": 404,
+"emb": "https://waterera.net/e/5sctmf9kbslni"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0urww831mcu7290iaifzl/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nba-tv"
+},
+{
+"t": "cdnlive",
+"id": "NBA TV FHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/6792c30abc03978b9b8bb832/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=c9821e3b-8123-458c-8e69-15550bde1f60&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=dee970a8-7a05-403c-ac1d-507f45a1c5ba&userId=&serverSideAds=true",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nba-tv-us.png",
+"epg": "464912",
+"pluto": null
+},
+{
+"num": 212,
+"name": "MLB Network",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_mlb-network",
+"ids": [
+"nuvio_sport_cdn_ch_xx_mlb-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_mlb-network"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/mlb_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "MLBNetwork.us"
+},
+{
+"t": "dlhd",
+"id": 399,
+"emb": "https://waterera.net/e/vg4qug82yslxf"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0s8stho175fs0z1w0nugo/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "mlb-network"
+},
+{
+"t": "cdnlive",
+"id": "MLB Network HD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5e66968a70f34c0007d050be/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=6811aa13-c3a5-4315-8523-a647fb95bc83&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=69203ac2-dc62-410b-9c2b-717ba0f62e2e&userId=&serverSideAds=true",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/mlb-network-us.png",
+"epg": "465239",
+"pluto": null
+},
+{
+"num": 213,
+"name": "NHL Network",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_663_nhl-network",
+"ids": [
+"nuvio_sport_dlv_ch_663_nhl-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_663_nhl-network"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/nhl_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NHLNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://nhl-firetv.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NHLNetwork.us"
+},
+{
+"t": "dlhd",
+"id": 663,
+"emb": "https://waterera.net/e/03par7hwsk8v9"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0nkruul0d8pahi1pz4sjc/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nhl-network"
+},
+{
+"t": "cdnlive",
+"id": "NHL Network HD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nhl-network-us.png",
+"epg": "465348",
+"pluto": null
+},
+{
+"num": 214,
+"name": "CBS Sports Network",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_308_cbs-sports-network-cbssn",
+"ids": [
+"nuvio_sport_dlv_ch_308_cbs-sports-network-cbssn"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_308_cbs-sports-network-cbssn"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/cbs_sports_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBSSportsNetworkUSA.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1ht5wwv045ffdr1yt1h5m/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cbs-sports-network"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cbs-sports-network-us.png",
+"epg": "464937",
+"pluto": null
+},
+{
+"num": 215,
+"name": "Big Ten Network",
+"cat": "Sports",
+"id": "nuvio_sport_dlv_ch_397_big-ten-network-btn",
+"ids": [
+"nuvio_sport_dlv_ch_397_big-ten-network-btn"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_397_big-ten-network-btn"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/big_ten_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "BigTenNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_BTN/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "BigTenNetwork.us"
+},
+{
+"t": "dlhd",
+"id": 397,
+"emb": "https://waterera.net/e/qjn80jvpa6576"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/12ttivn0fhm14f0yr8ber/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "big-ten-network"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/big-ten-network-us.png",
+"epg": "465073",
+"pluto": null
+},
+{
+"num": 216,
+"name": "Golf Channel",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_golf-channel",
+"ids": [
+"nuvio_sport_cdn_ch_xx_golf-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_golf-channel"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/golf_channel/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "GolfChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://tvsen6.aynaott.com/golfchannel/index.m3u8",
+"q": "576p",
+"ref": null,
+"ua": null,
+"ch": "GolfChannel.us"
+},
+{
+"t": "dlhd",
+"id": 318,
+"emb": "https://waterera.net/e/cd8okpfary33y"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1t1q5wx0wl1glf139azsq/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "golf-channel"
+},
+{
+"t": "cdnlive",
+"id": "Golf Channel FHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a04q/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a03b/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://186.33.57.100:8000/play/a1ax/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.78.106.127:5000/play/a0ps/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nbc-golf-channel-us.png",
+"epg": "464783",
+"pluto": null
+},
+{
+"num": 217,
+"name": "Tennis Channel",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_tennis-channel",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tennis-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tennis-channel"
+},
+{
+"t": "iptv",
+"url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TennisChannel.us"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_TENNIS/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TennisChannel.us"
+},
+{
+"t": "iptv",
+"url": "http://138.59.177.78:9999/play/a0gl/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TennisChannel.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/tennis_channel/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TennisChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TennisChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-681109b688b9d85d0938c6ba.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TennisChannel.us"
+},
+{
+"t": "dlhd",
+"id": 40,
+"emb": "https://waterera.net/e/yxtfyb64xhvbm"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0ta3qoy04cq9oj0onuywq/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "tennis-channel"
+},
+{
+"t": "cdnlive",
+"id": "Tennis Channel HD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://mumbai-edge.smartplaytv.in/Tennis2/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://s11host4.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/playlist.m3u8?ads.cdnhost=s11host4.localnow.api.cms.amdvids.com&ads.playbackid=7382296F-97F6-4450-B77B-8FE331FC04F6&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=7382296F-97F6-4450-B77B-8FE331FC04F6&ads.n4=content_name&ads.v4=Tennis%20Channel%202&ads.n21=device_model&ads.v21=&ads.n22=channel_language&ads.v22=en&ads.n23=h&ads.v23=1080&ads.n24=ifa_type&ads.v24=&ads.n25=app_version&ads.v25=0.0.0&ads.n26=cust_devicename&ads.v26=desktop_web&ads.n27=channel_brand_id&ads.v27=AMDB013498&ads.n28=content_custom_3_param&ads.v28=channel&ads.n29=channel_ext_id&ads.v29=&ads.n30=content_provider&ads.v30=the-tennis-channel&ads.n31=app_bundle&ads.v31=&ads.n32=dnt&ads.v32=&ads.n33=ip&ads.v33=187.14.239.54&ads.n34=channel_id&ads.v34=7382296F-97F6-4450-B77B-8FE331FC04F6&ads.n35=channel_genre&ads.v35=Sports&ads.n36=content_livestream&ads.v36=1&ads.n37=did&ads.v37=&ads.n38=content_custom_1_param&ads.v38=7382296F-97F6-4450-B77B-8FE331FC04F6&ads.n39=channel_corp&ads.v39=The%20Tennis%20Channel%20LLC&ads.n40=gpp_sid&ads.v40=&ads.n41=w&ads.v41=1920&ads.n42=device_make&ads.v42=&ads.n43=content_custom_2_param&ads.v43=AMDB013498&ads.n44=pos&ads.v44=midroll&ads.n45=channel_company_id&ads.v45=AMDP500547&ads.n46=network_name&ads.v46=the-tennis-channel&ads.n47=ua&ads.v47=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n48=app_name&ads.v48=&ads.n49=app_store_url&ads.v49=&ads.n50=device_type&ads.v50=&ads.n51=url&ads.v51=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n52=channel_name&ads.v52=Tennis%20Channel%202&ads.n53=us_privacy&ads.v53=1NYY&ads.n54=gpp&ads.v54=&ads.n55=channel_rating&ads.v55=TV-PG&ads.n56=channel_title&ads.v56=Tennis%20Channel%202&ads.n57=content_type&ads.v57=channel&ads.n58=content_producer_name&ads.v58=The%20Tennis%20Channel%20LLC",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://rakutenaa-tennischannel-international-uk-pt951.amagi.tv/playlist/rakutenAA-tennischannel-international-uk/playlist.m3u8?ads_amagi_channel_id=737&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB17&ads_content_genre=sports&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=51.89.194.151&ads_market=uk&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=7&ads_rtv_channel_name=tennis-channel-en_uk&ads_rtv_content_id=3278&ads_rtv_content_language=en&ads_rtvid=271858&ads_streaming_id=b8b1c8e6-ccd3-4e47-8675-0772bf334d94&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01444-amg01444c5-vidaa-us-8213.playouts.now.amagi.tv/playlist/amg01444-tennischannelfast-tennischanneldeutschland-vidaaus/playlist.m3u8?ads.dnt=REPLACEME&ads.app_bundle=REPLACEME&ads.brand_name=REPLACEME&ads.ifa=REPLACEME&ads.ifa_type=REPLACEME&ads.vauth=REPLACEME&ads.device_type=REPLACEME&ads.device_country=REPLACEME&ads.device_language=REPLACEME&ads.device_osv=REPLACEME&ads.app_name=REPLACEME&ads.app_store_url=REPLACEME&ads.us_privacy=REPLACEME&ads.gdpr=REPLACEME&ads.gdpr_consent=REPLACEME&ads.w=REPLACEME&ads.h=REPLACEME&ads.vidaa_ads_param=1190602996&ads.vidaa_ads_contentType=600007&ads.vidaa_ads_contentId=8701",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tennis-channel-us.png",
+"epg": "465236",
+"pluto": null
+},
+{
+"num": 218,
+"name": "beIN Sports",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_bein-sports",
+"ids": [
+"nuvio_sport_cdn_ch_xx_bein-sports"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_bein-sports"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/bein_sports/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "beINSportsUSA.us"
+},
+{
+"t": "dlhd",
+"id": 425,
+"emb": "https://waterera.net/e/ul201b6sd6s6q"
+},
+{
+"t": "cdnlive",
+"id": "beIN Sports HD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/bein-sports-us.png",
+"epg": "464754",
+"pluto": null
+},
+{
+"num": 219,
+"name": "FanDuel Sports",
+"cat": "Sports",
+"id": "iguani-219",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/fox_sports_racing/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FanDuelTV.us"
+}
+],
+"logo": "https://i.imgur.com/YPHrFU0.png",
+"epg": null,
+"pluto": null
+},
+{
+"num": 220,
+"name": "WWE Network",
+"cat": "Sports",
+"id": "nuvio_sport_cdn_ch_xx_wwe-network",
+"ids": [
+"nuvio_sport_cdn_ch_xx_wwe-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_wwe-network"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/wwe_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "WWENetwork.us"
+},
+{
+"t": "cdnlive",
+"id": "WWE Network FHD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/wwe-us.png",
+"epg": "570162",
+"pluto": null
+},
+{
+"num": 302,
+"name": "FOX 2 Detroit",
+"cat": "Entertainment",
+"id": "iguani-302",
+"ids": [],
+"sources": [
+{
+"t": "pluto",
+"id": "667f3779ca746800086fdc44",
+"name": "FOX LOCAL Detroit"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-us.png",
+"epg": "468599",
+"pluto": "FOX LOCAL Detroit"
+},
+{
+"num": 304,
+"name": "NBC 4 Detroit",
+"cat": "Entertainment",
+"id": "iguani-304",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://pubads.g.doubleclick.net/ssai/event/-2ZiaXcPRBaDmq0dLLnpOQ/master.m3u8",
+"via": "official",
+"q": "Local 4+ (clickondetroit.com)"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nbc-us.png",
+"epg": "465919",
+"pluto": null
+},
+{
+"num": 307,
+"name": "ABC 7 Detroit",
+"cat": "Entertainment",
+"id": "iguani-307",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/9c9e4e410b5a471391c116166d8c010e.m3u8",
+"via": "official",
+"q": "7 News Detroit (wxyz.com)"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/abc-us.png",
+"epg": "470253",
+"pluto": null
+},
+{
+"num": 362,
+"name": "CBS 62 Detroit",
+"cat": "Entertainment",
+"id": "iguani-362",
+"ids": [],
+"sources": [
+{
+"t": "pluto",
+"id": "634f2610d5023700078f7dee",
+"name": "CBS News Detroit"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cbs-news-detroit-us.png",
+"epg": "467812",
+"pluto": "CBS News Detroit"
+},
+{
+"num": 310,
+"name": "CBS",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_767_cbsny",
+"ids": [
+"nuvio_sport_dlv_ch_767_cbsny",
+"nuvio_sport_cdn_ch_xx_cbs"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_767_cbsny"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_cbs"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c32-vizio-us-10898.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBS.us"
+},
+{
+"t": "iptv",
+"url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-kirobreaking-ono/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBS.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00327-coxmediagroup-kirobreakingnews-vizious-vumic.amagi.tv/playlist/amg00327-coxmediagroup-kirobreakingnews-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBS.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00312-amg00312c44-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c44-amgplt0022/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBS.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c9-vizio-us-10858.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBS.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00312-amg00312c49-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c49-amgplt0022/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CBS.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/18zia8u0v5w85l09aee8c/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cbs"
+},
+{
+"t": "cdnlive",
+"id": "CBS US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/d1f868588ae5476dadaeff450170a183.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c14-vizio-us-10931.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c27-vizio-us-10895.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://lineup.cbsivideo.com/playout/8877a7d5-b094-4ac8-bc72-75a5fed68e5b/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cbs-logo-white-us.png",
+"epg": "468311",
+"pluto": null
+},
+{
+"num": 311,
+"name": "NBC",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_769_nbcny",
+"ids": [
+"nuvio_sport_dlv_ch_769_nbcny",
+"nuvio_sport_cdn_ch_xx_nbc"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_769_nbcny"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_nbc"
+},
+{
+"t": "iptv",
+"url": "http://stream.cammonitorplus.net/1785/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c8-vizio-us-10941.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBC.us"
+},
+{
+"t": "iptv",
+"url": "https://d368vp0qqzvkid.cloudfront.net/11603/88889711/hls/master.m3u8?ads.xumo_channelId=88889711a&ads.xumo_ifaType=&ads.xumo_providerId=3822&ads.xumo_providerName=NBCNBA",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c11-vizio-us-10928.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBC.us"
+},
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/e72660594b7a4182982af1690609683d.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c15-vizio-us-10864.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NBC.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0vbsvzw1x1ldxx1921sbe/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nbc"
+},
+{
+"t": "cdnlive",
+"id": "NBC US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c26-vizio-us-10902.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c2-vizio-us-10862.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c35-vizio-us-10899.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nbc-us.png",
+"epg": "467015",
+"pluto": null
+},
+{
+"num": 312,
+"name": "ABC",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_766_abc-ny",
+"ids": [
+"nuvio_sport_dlv_ch_766_abc-ny",
+"nuvio_sport_cdn_ch_xx_abc"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_766_abc-ny"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_abc"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/01qdodh1lghijw0ls22qa/master.m3u8",
+"q": "1080p",
+"ref": "https://tvnow.st",
+"ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246",
+"ch": "ABC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01942-amg01942c6-stirr-us-10178.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ABC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c4-vizio-us-10920.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ABC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c13-vizio-us-10921.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ABC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c6-vizio-us-10897.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ABC.us"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c3-vizio-us-10813.playouts.now.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ABC.us"
+},
+{
+"t": "cdnlive",
+"id": "ABC US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://townnews.g-mana.live/media/027a05c7-43b6-49eb-ad10-a0c0f10a0754/main.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c28-vizio-us-10893.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c22-vizio-us-10908.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c38-vizio-us-10917.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amg01438-amg01438c5-vizio-us-10929.playouts.now.amagi.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/abc-us.png",
+"epg": "467679",
+"pluto": null
+},
+{
+"num": 313,
+"name": "FOX",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_768_foxny",
+"ids": [
+"nuvio_sport_dlv_ch_768_foxny",
+"nuvio_sport_cdn_ch_xx_fox"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_768_foxny"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_fox"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_FOX/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Fox.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-fox13seattlekcpq-vizious-a31ok.amagi.tv/playlist/amg00488-foxdigital-fox13seattlekcpq-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Fox.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-fox4dallaskdfw-vizious-g5zvc.amagi.tv/playlist/amg00488-foxdigital-fox4dallaskdfw-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Fox.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-amg00488c8-vizio-us-904.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox9minneapoliskmsp-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Fox.us"
+},
+{
+"t": "iptv",
+"url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-kriv-lgus/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Fox.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00488-foxdigital-amg00488c1-vizio-us-892.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox26houstonkriv-vizious/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Fox.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0f86wxt0oczenz0g0iep9/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox"
+},
+{
+"t": "cdnlive",
+"id": "FOX US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://townnews.g-mana.live/media/c8c354e0-672f-4368-a17d-a862ee98af4a/main.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/8975f81e6efd4e609873c3e8e25c7756.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://live.field59.com/kbsi/kbsi1/playlist.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://s11host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config13/playlist.m3u8?ads.cdnhost=s11host2.localnow.api.cms.amdvids.com&ads.playbackid=4B4E8CD0-637B-4CC8-A407-59A26CC06775&ads.n1=rule_id&ads.v1=CA34390D-452C-4830-B084-998E2DB1A079-1755113457&ads.n3=qp_content_id&ads.v3=4B4E8CD0-637B-4CC8-A407-59A26CC06775&ads.n4=content_name&ads.v4=FOX%20Soul&ads.n21=content_custom_2_param&ads.v21=AMDB013652&ads.n22=dnt&ads.v22=&ads.n23=ifa_type&ads.v23=&ads.n24=content_livestream&ads.v24=1&ads.n25=app_name&ads.v25=&ads.n26=channel_ext_id&ads.v26=&ads.n27=gpp&ads.v27=&ads.n28=app_version&ads.v28=0.0.0&ads.n29=content_custom_1_param&ads.v29=4B4E8CD0-637B-4CC8-A407-59A26CC06775&ads.n30=h&ads.v30=1080&ads.n31=content_provider&ads.v31=fox-soul&ads.n32=channel_genre&ads.v32=Entertainment&ads.n33=url&ads.v33=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n34=channel_title&ads.v34=FOX%20Soul&ads.n35=network_name&ads.v35=fox-soul&ads.n36=us_privacy&ads.v36=1YNY&ads.n37=w&ads.v37=1920&ads.n38=channel_name&ads.v38=FOX%20Soul&ads.n39=content_producer_name&ads.v39=Fox%20News%20Network&ads.n40=content_type&ads.v40=channel&ads.n41=content_custom_3_param&ads.v41=channel&ads.n42=channel_company_id&ads.v42=AMDP500565&ads.n43=device_make&ads.v43=&ads.n44=channel_rating&ads.v44=TV-PG&ads.n45=channel_corp&ads.v45=Fox%20News%20Network&ads.n46=ip&ads.v46=187.14.239.54&ads.n47=app_store_url&ads.v47=&ads.n48=channel_id&ads.v48=4B4E8CD0-637B-4CC8-A407-59A26CC06775&ads.n49=pos&ads.v49=midroll&ads.n50=ua&ads.v50=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n51=device_model&ads.v51=&ads.n52=channel_brand_id&ads.v52=AMDB013652&ads.n53=cust_devicename&ads.v53=desktop_web&ads.n54=app_bundle&ads.v54=&ads.n55=did&ads.v55=&ads.n56=channel_language&ads.v56=en&ads.n57=device_type&ads.v57=&ads.n58=gpp_sid&ads.v58=",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-667f2c7b22acab0008b7072b.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fox-us.png",
+"epg": "468913",
+"pluto": null
+},
+{
+"num": 314,
+"name": "The CW",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_300_cw",
+"ids": [
+"nuvio_sport_dlv_ch_300_cw",
+"nuvio_sport_dlv_ch_280_cw-pix-11"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_300_cw"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_280_cw-pix-11"
+},
+{
+"t": "iptv",
+"url": "https://amg00312-amg00312c39-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c39-amgplt0022/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TheCW.us"
+},
+{
+"t": "iptv",
+"url": "https://amg00312-amg00312c35-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c35-amgplt0022/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TheCW.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0c2fgsg0gmriej15bkubi/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cw"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/the-cw-us.png",
+"epg": "466511",
+"pluto": null
+},
+{
+"num": 315,
+"name": "PBS",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_210_pbs",
+"ids": [
+"nuvio_sport_dlv_ch_210_pbs"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_210_pbs"
+},
+{
+"t": "iptv",
+"url": "https://pbs.lls.cdn.pbs.org/est/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "PBS.us"
+},
+{
+"t": "iptv",
+"url": "https://khetdt.lls.pbs.org/out/v1/7ec7903413294b72bb64f83963d8ea9b/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "PBS.us"
+},
+{
+"t": "iptv",
+"url": "https://hls-kmosdt.lls.cdn.pbs.org/hls/live/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "PBS.us"
+},
+{
+"t": "iptv",
+"url": "https://kqeddt2.lls.pbs.org/kqeddt2-hls.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "PBS.us"
+},
+{
+"t": "iptv",
+"url": "https://kuondt.lls.pbs.org/out/v1/91d8b5ffc5c1453c8a621508a07749a6/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "PBS.us"
+},
+{
+"t": "iptv",
+"url": "https://kviedt2.lls.pbs.org/kviedt2-hls.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "PBS.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/07hws1h0jki5eq12jtf2w/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "pbs"
+},
+{
+"t": "iptv",
+"url": "https://wedqdt4.lls.pbs.org/wedqdt4-hls.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://kcetdt.lls.pbs.org/kcetdt-hls_720p.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://2-fss-2.streamhoster.com/pl_138/amlst:201814-1291584/playlist.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://2-fss-1.streamhoster.com/pl_122/amlst:201814-2122456/playlist.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d2irko5f9gt1c5.cloudfront.net/10008/99951206/hls/playlist.m3u8?ads.xumo_channelId=99951206&ads.csid=xumo_[PLATFORM]_PBSAntiquesRoadshowUS_ssai&ads._fw_app_bundle=[app_bundle]&ads.ifa_type=[IFA_TYPE]&ads.did=[IFA]&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads._fw_app_store_url=[app_store_url]&ads._fw_content_category=[IAB_content_category]&ads.xumo_contentName=PBSAntiquesRoadshowUS&ads.xumo_providerName=[PROVIDER_NAME]&ads._fw_content_language=[content_language]&ads.assetId=[ASSET_ID]&ads._fw_content_genre=[content_genre]&ads.xumo_providerId=[PROVIDER_ID]&ads._fw_content_rating=[content_rating]&ads.channelId=99951206&ads.xumo_platform=[PLATFORM]&ads.site_id=22453",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/pbs-us.png",
+"epg": "465245",
+"pluto": null
+},
+{
+"num": 316,
+"name": "ION",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_325_ion",
+"ids": [
+"nuvio_sport_dlv_ch_325_ion"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_325_ion"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/04jk16r103poov0piy1sl/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "ion"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_ION/index.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://s11host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/playlist.m3u8?ads.cdnhost=s11host3.localnow.api.cms.amdvids.com&ads.playbackid=DFA77213-D191-4A0D-993A-54AB336FB0C3&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=DFA77213-D191-4A0D-993A-54AB336FB0C3&ads.n4=content_name&ads.v4=ION%20Television&ads.n21=channel_rating&ads.v21=TV-PG&ads.n22=app_version&ads.v22=0.0.0&ads.n23=gpp_sid&ads.v23=&ads.n24=did&ads.v24=&ads.n25=channel_name&ads.v25=ION%20Television&ads.n26=app_bundle&ads.v26=&ads.n27=channel_company_id&ads.v27=AMDP500574&ads.n28=dnt&ads.v28=&ads.n29=content_livestream&ads.v29=1&ads.n30=content_producer_name&ads.v30=ION%20Media%20Networks&ads.n31=channel_ext_id&ads.v31=&ads.n32=device_make&ads.v32=&ads.n33=content_custom_2_param&ads.v33=AMDB013702&ads.n34=device_type&ads.v34=&ads.n35=content_provider&ads.v35=ion-television&ads.n36=ua&ads.v36=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n37=pos&ads.v37=midroll&ads.n38=app_store_url&ads.v38=&ads.n39=app_name&ads.v39=&ads.n40=content_type&ads.v40=channel&ads.n41=gpp&ads.v41=&ads.n42=device_model&ads.v42=&ads.n43=channel_genre&ads.v43=Entertainment&ads.n44=content_custom_1_param&ads.v44=DFA77213-D191-4A0D-993A-54AB336FB0C3&ads.n45=h&ads.v45=1080&ads.n46=url&ads.v46=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n47=ifa_type&ads.v47=&ads.n48=channel_title&ads.v48=ION%20Television&ads.n49=channel_id&ads.v49=DFA77213-D191-4A0D-993A-54AB336FB0C3&ads.n50=channel_language&ads.v50=en&ads.n51=channel_corp&ads.v51=ION%20Media%20Networks&ads.n52=channel_brand_id&ads.v52=AMDB013702&ads.n53=cust_devicename&ads.v53=desktop_web&ads.n54=us_privacy&ads.v54=1NYY&ads.n55=network_name&ads.v55=ion-television&ads.n56=w&ads.v56=1920&ads.n57=content_custom_3_param&ads.v57=channel&ads.n58=ip&ads.v58=187.14.239.54",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951158/hls/playlist.m3u8?ads.xumo_channelId=99951158&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=ScrippsION&ads.csid=xumo_[PLATFORM]_ScrippsION_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Action,Drama,GD,GV,Entertainment&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Action,Drama,GD,GV,Entertainment&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3766&ads.xumo_contentName=ScrippsION&ads.xumo_providerId=3766&ads.xumo_providerName=ScrippsION&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951158&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://wurlewscripps.global.transmit.live/hls/68b9b0338cacd6fc468c222c/v1/scripps_ion_1/vizio_us/latest/main/hls/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-65453f30085df200085883d8.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/ion-plus-us.png",
+"epg": "465354",
+"pluto": null
+},
+{
+"num": 317,
+"name": "MyNetworkTV",
+"cat": "Entertainment",
+"id": "nuvio_sport_scorezone_ch_us-mynetworktv",
+"ids": [
+"nuvio_sport_scorezone_ch_us-mynetworktv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_scorezone_ch_us-mynetworktv"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/my-network-tv-us.png",
+"epg": "569848",
+"pluto": null
+},
+{
+"num": 320,
+"name": "TNT",
+"cat": "Entertainment",
+"id": "nuvio_sport_cdn_ch_xx_tnt",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tnt"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tnt"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156/tnt/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TNT.us"
+},
+{
+"t": "iptv",
+"url": "https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TNT.us"
+},
+{
+"t": "dlhd",
+"id": 338,
+"emb": "https://waterera.net/e/k5aimxqfjo5t4"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0oascgx0j3zukz0ua9nb9/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "tnt"
+},
+{
+"t": "cdnlive",
+"id": "TNT US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://rezofoot.tv/TNT-HD/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a01g",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0hu/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a02l/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.78.106.127:5000/play/a0pc/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tnt-us.png",
+"epg": "465114",
+"pluto": null
+},
+{
+"num": 321,
+"name": "TBS",
+"cat": "Entertainment",
+"id": "nuvio_sport_cdn_ch_xx_tbs",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tbs"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tbs"
+},
+{
+"t": "iptv",
+"url": "https://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TBS.us"
+},
+{
+"t": "dlhd",
+"id": 336,
+"emb": "https://waterera.net/e/b1k4o6dmy6b1u"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1406oga174wt0m0nvvq9q/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "tbs"
+},
+{
+"t": "cdnlive",
+"id": "TBS UHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://rezofoot.tv/TBS/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tbs-us.png",
+"epg": "465285",
+"pluto": null
+},
+{
+"num": 322,
+"name": "FX",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_317_fx",
+"ids": [
+"nuvio_sport_dlv_ch_317_fx"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_317_fx"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_FX/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FX.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/00l0xp41smdo1b07fldzv/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fx"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a02d",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a006/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a03z/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.78.106.127:5000/play/ca075/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fx-us.png",
+"epg": "464813",
+"pluto": null
+},
+{
+"num": 323,
+"name": "FXX",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_298_fxx",
+"ids": [
+"nuvio_sport_dlv_ch_298_fxx"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_298_fxx"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_FXX/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FXX.us"
+},
+{
+"t": "dlhd",
+"id": 298,
+"emb": "https://waterera.net/e/3hqc7p70dn94"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/110fynw1a68kro18sxusr/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fxx"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/fxx-us.png",
+"epg": "465357",
+"pluto": null
+},
+{
+"num": 324,
+"name": "AMC",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_303_amc",
+"ids": [
+"nuvio_sport_dlv_ch_303_amc"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_303_amc"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0o5darq1spb8040ytc566/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "amc"
+},
+{
+"t": "iptv",
+"url": "https://amc-absolutereality-1-us.lg.wurl.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951377/hls/playlist.m3u8?ads.xumo_channelId=99951377&ads.channelId=99951377&ads.csid=xumo_[PLATFORM]_AMCAMCThrillers_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads._fw_did=[IFA_TYPE]:[IFA]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4174&ads.xumo_contentName=AMCAMCThrillers&ads.xumo_providerId=4174&ads.xumo_providerName=AMCAMCThrillers&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads._fw_deviceType=3-Connected_TV&ads.xumo_platform=[PLATFORM]&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://amc-amcpresents-1-us.lg.wurl.tv/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-682456eb31bbd3e002d8c06b.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/amc-us.png",
+"epg": "465032",
+"pluto": null
+},
+{
+"num": 325,
+"name": "Paramount Network",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_334_paramount-network",
+"ids": [
+"nuvio_sport_dlv_ch_334_paramount-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_334_paramount-network"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ParamountNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0r9jahn11f021b1cu0vrx/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "paramount-network"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/paramount-network-us.png",
+"epg": "464882",
+"pluto": null
+},
+{
+"num": 326,
+"name": "Comedy Central",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_310_comedy-central",
+"ids": [
+"nuvio_sport_dlv_ch_310_comedy-central"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_310_comedy-central"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_COMEDY_CENTRAL/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ComedyCentral.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/comedy_central/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ComedyCentral.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-64f8a408bd341e000818fcda.m3u8",
+"q": null,
+"ref": null,
+"ua": null,
+"ch": "ComedyCentral.us"
+},
+{
+"t": "dlhd",
+"id": 310,
+"emb": "https://waterera.net/e/d2695mac448xt"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/14rw4rg1p40gaj1jl7u0v/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "comedy-central"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/comedy-central-us.png",
+"epg": "464922",
+"pluto": null
+},
+{
+"num": 327,
+"name": "Syfy",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_373_syfy",
+"ids": [
+"nuvio_sport_dlv_ch_373_syfy"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_373_syfy"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/syfy/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "SYFY.us"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_SYFY/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "SYFY.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/06m7tg91wuqton1f5z85r/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "syfy"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/syfy-us.png",
+"epg": "465053",
+"pluto": null
+},
+{
+"num": 328,
+"name": "Freeform",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_301_freeform",
+"ids": [
+"nuvio_sport_dlv_ch_301_freeform"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_301_freeform"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/freeform/index.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "Freeform.us"
+},
+{
+"t": "dlhd",
+"id": 301,
+"emb": "https://waterera.net/e/86xma57g4vd1q"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1mf2ifp0pj7j7u0c383rl/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "freeform"
+},
+{
+"t": "iptv",
+"url": "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiIzMDEiLCJjaGFpbiI6InIyIiwidHMiOjE3OTUzODk4NjYzODB9",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/freeform-us.png",
+"epg": "465331",
+"pluto": null
+},
+{
+"num": 329,
+"name": "E!",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_315_e-entertainment-television",
+"ids": [
+"nuvio_sport_dlv_ch_315_e-entertainment-television"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_315_e-entertainment-television"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_E/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "E.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/e/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "E.us"
+},
+{
+"t": "dlhd",
+"id": 315,
+"emb": "https://waterera.net/e/vg4qubq2zhk56"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/e-entertainment-us.png",
+"epg": "464832",
+"pluto": null
+},
+{
+"num": 330,
+"name": "BET",
+"cat": "Entertainment",
+"id": "nuvio_sport_cdn_ch_xx_bet",
+"ids": [
+"nuvio_sport_cdn_ch_xx_bet"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_bet"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/bet_hd/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "BET.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1a3of01189opd41qnda9f/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "bet"
+},
+{
+"t": "cdnlive",
+"id": "BET UHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-58af4c093a41ca9d4ecabe96.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5ca670f6593a5d78f0e85aed/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/channel/5ca670f6593a5d78f0e85aed/master.m3u8?appName=web&appVersion=unknown&clientTime=0&deviceDNT=0&deviceId=6c271cb2-30d3-11ef-9cf5-e9ddff8ff496&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=unknown&includeExtendedEvents=false&serverSideAds=false&sid=9e4dfe90-0228-4bbb-b7cd-1e422a0e7cbb",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://doumbtmvnsp0z.cloudfront.net/playlist.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d3vmpkkd3o2grv.cloudfront.net/playlist.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/bet-us.png",
+"epg": "464968",
+"pluto": null
+},
+{
+"num": 331,
+"name": "VH1",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_344_vh-1",
+"ids": [
+"nuvio_sport_dlv_ch_344_vh-1"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_344_vh-1"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_VH1/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "VH1.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1v77otl0wo8koj06kidpm/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "vh1"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-66abefe5d2d50d00082c7d12.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5d71561df6f2e6d0b6493bf5/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/vh1-us.png",
+"epg": "465206",
+"pluto": null
+},
+{
+"num": 332,
+"name": "MTV",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_367_mtv",
+"ids": [
+"nuvio_sport_dlv_ch_367_mtv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_367_mtv"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_MTV/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "MTV.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/mtv/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "MTV.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1kw1oox1t08w0l0hedg35/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "mtv"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ca672f515a62078d2ec0ad2/master.m3u8?advertisingId=&appName=web&appStoreUrl=&appVersion=DNT&app_name=&architecture=&buildVersion=&deviceDNT=0&deviceId=5ca672f515a62078d2ec0ad2&deviceLat=&deviceLon=&deviceMake=web&deviceModel=web&deviceType=web&deviceVersion=DNT&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false&sid=178&terminate=false&userId=",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5d14fd1a252d35decbc4080c.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/channel/5ca672f515a62078d2ec0ad2/master.m3u8?appName=web&appVersion=unknown&clientTime=0&deviceDNT=0&deviceId=6c2a29f2-30d3-11ef-9cf5-e9ddff8ff496&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=unknown&includeExtendedEvents=false&serverSideAds=false&sid=21f0e654-cec9-4722-a81b-dd17d02581d3",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a033/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://stream.ashokadigital.net/mtvlive/mtvlive/index.m3u8?origin=github.com/amazeyourself",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/mtv-us.png",
+"epg": "465080",
+"pluto": null
+},
+{
+"num": 333,
+"name": "Lifetime",
+"cat": "Entertainment",
+"id": "nuvio_sport_cdn_ch_xx_lifetime",
+"ids": [
+"nuvio_sport_cdn_ch_xx_lifetime"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_lifetime"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/lifetime/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Lifetime.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1088tkt05pl6j00dxxvfn/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "lifetime"
+},
+{
+"t": "cdnlive",
+"id": "Lifetime UHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://amg00276-amg00276c28-vidaa-us-11223.playouts.now.amagi.tv/ts-us-w2-n1/playlist/amg00276-aetelevisionnetworksfast-lifetimemovieslovedrama-vidaaus/playlist.m3u8?ads.dnt=REPLACEME&ads.app_bundle=REPLACEME&ads.brand_name=REPLACEME&ads.ifa=REPLACEME&ads.ifa_type=REPLACEME&ads.vauth=REPLACEME&ads.device_type=REPLACEME&ads.device_country=REPLACEME&ads.device_language=REPLACEME&ads.device_osv=REPLACEME&ads.app_name=REPLACEME&ads.app_store_url=REPLACEME&ads.us_privacy=REPLACEME&ads.gdpr=REPLACEME&ads.gdpr_consent=REPLACEME&ads.w=REPLACEME&ads.h=REPLACEME&ads.vidaa_ads_param=1190602996&ads.vidaa_ads_contentType=600007&ads.vidaa_ads_contentId=10692",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://f76aa9ad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/VmlkYWEtdXNfSG9saWRheU1vdmllRmF2b3JpdGVzYnlMaWZldGltZV9ITFM/playlist.m3u8?ads.wurl_channel=999&ads.wurl_name=HolidayMovieFavoritesbyLifetime&ads.coppa=0&ads.ifa=&ads.dnt=&ads.us_privacy=&ads.gdpr=&ads.gdpr_consent=&ads.app_name=&ads.app_bundle=&ads.app_store_url=&ads.ifa_type=&ads.custom=&ads.device_make=&ads.device_model=&ads.vidaa_ads_param=1190406319&ads.vauth=&ads.device_type=&ads.brand_name=&ads.device_osv=&ads.device_language=&ads.language=&ads.rating=&ads.ic=&ads.channel_name=&ads.content_producer_name=&ads.content_genre=&ads.client_section=&ads.vidaa_ads_contentType=600007&ads.vidaa_ads_contentId=10590",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-63335b193583440007c859fb.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://aenetworks.global.transmit.live/hls/68b7788c2bcf083f5d656232/v1/aenetworks_holidaymoviefavorites_1/lg_us/latest/main/hls/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a09i/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/lifetime-us.png",
+"epg": "465290",
+"pluto": null
+},
+{
+"num": 334,
+"name": "Hallmark Channel",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_320_the-hallmark-channel",
+"ids": [
+"nuvio_sport_dlv_ch_320_the-hallmark-channel",
+"nuvio_sport_cdn_ch_xx_hallmark-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_320_the-hallmark-channel"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_hallmark-channel"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_HALLMARK/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "HallmarkChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/01azwpa0kuthhd0dqgs1l/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hallmark"
+},
+{
+"t": "cdnlive",
+"id": "Hallmark Channel US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hallmark-channel-us.png",
+"epg": "465241",
+"pluto": null
+},
+{
+"num": 335,
+"name": "Hallmark Mystery",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_296_hallmark-movies-mysterie",
+"ids": [
+"nuvio_sport_dlv_ch_296_hallmark-movies-mysterie"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_296_hallmark-movies-mysterie"
+},
+{
+"t": "iptv",
+"url": "http://41.205.93.154/HALLMARK/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "HallmarkMystery.us"
+},
+{
+"t": "dlhd",
+"id": 296,
+"emb": "https://waterera.net/e/9pbvw1soe996y"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/06cs2qs180xxhr0ebtptz/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hallmark-mystery"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hallmark-mystery-us.png",
+"epg": "465167",
+"pluto": null
+},
+{
+"num": 336,
+"name": "Hallmark Family",
+"cat": "Entertainment",
+"id": "nuvio_sport_scorezone_ch_us-hallmark-family",
+"ids": [
+"nuvio_sport_scorezone_ch_us-hallmark-family"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_scorezone_ch_us-hallmark-family"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hallmark-family-us.png",
+"epg": "464897",
+"pluto": null
+},
+{
+"num": 337,
+"name": "truTV",
+"cat": "Entertainment",
+"id": "nuvio_sport_cdn_ch_xx_tru-tv",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tru-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tru-tv"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/tru_tv_hd/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "truTV.us"
+},
+{
+"t": "iptv",
+"url": "https://turnerlive.warnermediacdn.com/hls/live/2023176/trueast/slate/VIDEO_0_3564000.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "truTV.us"
+},
+{
+"t": "dlhd",
+"id": 341,
+"emb": "https://waterera.net/e/r471djz6mcsb9"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1ydvv681k0jqfy02hajzx/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "trutv"
+},
+{
+"t": "cdnlive",
+"id": "Tru TV UHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a054/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a029/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tru-tv-us.png",
+"epg": "464987",
+"pluto": null
+},
+{
+"num": 338,
+"name": "Court TV",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_281_court-tv",
+"ids": [
+"nuvio_sport_dlv_ch_281_court-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_281_court-tv"
+},
+{
+"t": "iptv",
+"url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CourtTV.us"
+},
+{
+"t": "iptv",
+"url": "https://pb-2rv53xe17yzvq.akamaized.net/Court_TV_US.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CourtTV.us"
+},
+{
+"t": "iptv",
+"url": "https://wurlewscripps.global.transmit.live/hls/6913ad861e71ac7d1225dd7c/v1/scripps_courttv_2/vizio_us/latest/main/hls/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CourtTV.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5dae0b4841a7d0000938ddbd.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CourtTV.us"
+},
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CourtTV.us"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5dae0b4841a7d0000938ddbd/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://s11host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/playlist.m3u8?ads.cdnhost=s11host3.localnow.api.cms.amdvids.com&ads.playbackid=EE5C8C56-77A4-4D7D-BF0E-FAED2AC0F396&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=EE5C8C56-77A4-4D7D-BF0E-FAED2AC0F396&ads.n4=content_name&ads.v4=Court%20TV%20Legendary%20Trials&ads.n21=content_livestream&ads.v21=1&ads.n22=ua&ads.v22=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n23=device_type&ads.v23=&ads.n24=content_type&ads.v24=channel&ads.n25=us_privacy&ads.v25=1NYY&ads.n26=content_custom_3_param&ads.v26=channel&ads.n27=ip&ads.v27=187.14.239.54&ads.n28=app_store_url&ads.v28=&ads.n29=channel_id&ads.v29=EE5C8C56-77A4-4D7D-BF0E-FAED2AC0F396&ads.n30=channel_brand_id&ads.v30=AMDB013708&ads.n31=cust_devicename&ads.v31=desktop_web&ads.n32=network_name&ads.v32=court-tv-legendary-trials&ads.n33=w&ads.v33=1920&ads.n34=app_name&ads.v34=&ads.n35=channel_ext_id&ads.v35=&ads.n36=ifa_type&ads.v36=&ads.n37=channel_name&ads.v37=Court%20TV%20Legendary%20Trials&ads.n38=channel_rating&ads.v38=TV-PG&ads.n39=app_version&ads.v39=0.0.0&ads.n40=channel_language&ads.v40=en&ads.n41=channel_company_id&ads.v41=AMDP500140&ads.n42=content_custom_1_param&ads.v42=EE5C8C56-77A4-4D7D-BF0E-FAED2AC0F396&ads.n43=content_producer_name&ads.v43=LawNewz%20INC%20dba%20Law%20&%20Crime&ads.n44=device_make&ads.v44=&ads.n45=did&ads.v45=&ads.n46=content_custom_2_param&ads.v46=AMDB013708&ads.n47=content_provider&ads.v47=court-tv-legendary-trials&ads.n48=app_bundle&ads.v48=&ads.n49=channel_genre&ads.v49=True%20Crime&ads.n50=gpp&ads.v50=&ads.n51=channel_title&ads.v51=Court%20TV%20Legendary%20Trials&ads.n52=url&ads.v52=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n53=pos&ads.v53=midroll&ads.n54=gpp_sid&ads.v54=&ads.n55=dnt&ads.v55=&ads.n56=h&ads.v56=1080&ads.n57=channel_corp&ads.v57=LawNewz%20INC%20dba%20Law%20&%20Crime&ads.n58=device_model&ads.v58=",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991713/hls/playlist.m3u8?ads.xumo_channelId=99991713&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=ScrippsTVCourtTV&ads.csid=xumo_[PLATFORM]_ScrippsTVCourtTV_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Documentary,Crime,DO,Entertainment,GV,SM&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Documentary,Crime,DO,Entertainment,GV,SM&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=2048&ads.xumo_contentName=ScrippsTVCourtTV&ads.xumo_providerId=2048&ads.xumo_providerName=ScrippsTVCourtTV&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99991713&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://wurllawnewz.global.transmit.live/hls/6a5e9b69d8950f7f33594d41/v1/scripps_courttv_2/vizio_us/latest/main/hls/playlist.m3u8?wurl_channel=1096&wurl_name=CourtTV&coppa=0&rdid=%7bADID%7d&dnt=%7bTARGETOPT%7d&pr=%7bUSPRIVACY%7d&ifatype=%7bIFATYPE%7d&lmt=%7bLMT%7d&bundleid=%7bAPP_BUNDLE%7d&appname=%7bAPP_NAME%7d&appstoreurl=%7bAPP_STORE_URL%7d&domain=%7bDOMAIN%7d&w=%7bWIDTH%7d&h=%7bHEIGHT%7d&make=%7bDEVICE_MAKE%7d&vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6MzgwNTcxNjk3Nn0",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/court-tv-us.png",
+"epg": "465226",
+"pluto": null
+},
+{
+"num": 339,
+"name": "CMT",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_647_cmt",
+"ids": [
+"nuvio_sport_dlv_ch_647_cmt"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_647_cmt"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/cmt/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CMT.us"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_CMT/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CMT.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1dl2j7a1eycmfv0hzqo9q/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cmt"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5f68f53eb1e5800007390bf8/master.m3u8?advertisingId=channel&appName=rokuchannel&appVersion=1.0&bmodel=bm1&channel_id=channel&content=channel&content_rating=ROKU_ADS_CONTENT_RATING&content_type=livefeed&coppa=false&deviceDNT=1&deviceId=channel&deviceMake=rokuChannel&deviceModel=web&deviceType=rokuChannel&deviceVersion=1.0&embedPartner=rokuChannel&genre=ROKU_ADS_CONTENT_GENRE&is_lat=1&platform=web&rdid=channel&studio_id=viacom&tags=ROKU_CONTENT_TAGS",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5f68f53eb1e5800007390bf8.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cmt-us.png",
+"epg": "465107",
+"pluto": null
+},
+{
+"num": 340,
+"name": "TV One",
+"cat": "Entertainment",
+"id": "nuvio_sport_cdn_ch_xx_tv-one",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tv-one"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tv-one"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1oxx3bw1uf3t3s0datpdp/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "tv-one"
+},
+{
+"t": "cdnlive",
+"id": "TV One US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951379/hls/playlist.m3u8?ads.xumo_channelId=99951379&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=TVOneStarsandStories&ads.csid=xumo_[PLATFORM]_TVOneStarsandStories_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=4176&ads.xumo_contentName=TVOneStarsandStories&ads.xumo_providerId=4176&ads.xumo_providerName=TVOneStarsandStories&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951379&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://ec7b7225.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fVFZPbmVTdGFyc1N0b3JpZXNfSExT/playlist.m3u8?ads.wurl_channel=2118&ads.wurl_name=TVOneStars%26Stories&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6NDY3OTU2MjUyNH0",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://7c2bd3bc.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fVFZPbmVDcmltZUp1c3RpY2VfSExT/playlist.m3u8?ads.wurl_channel=2117&ads.wurl_name=TVOneCrime%26Justice&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6NDY3OTU2MjUyM30",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://i.imgur.com/tthm8Q5.png",
+"epg": "465208",
+"pluto": null
+},
+{
+"num": 341,
+"name": "OWN",
+"cat": "Entertainment",
+"id": "iguani-341",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_OWN/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "OWN.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1kmzbpw0x6hyj60gnwomr/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "oprah-winfrey-network"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/oprah-winfrey-network-us.png",
+"epg": "465259",
+"pluto": null
+},
+{
+"num": 342,
+"name": "Oxygen",
+"cat": "Entertainment",
+"id": "iguani-342",
+"ids": [],
+"sources": [
+{
+"t": "dlhd",
+"id": 332,
+"emb": "https://waterera.net/e/ithsr5n7rogpj"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/13uvzx71qqozoy080ilon/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "oxygen"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/oxygen-us.png",
+"epg": "464821",
+"pluto": null
+},
+{
+"num": 344,
+"name": "Logo",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_849_logo-tv",
+"ids": [
+"nuvio_sport_dlv_ch_849_logo-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_849_logo-tv"
+},
+{
+"t": "dlhd",
+"id": 849,
+"emb": "https://waterera.net/e/3hqcrf40waju1"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0t2rwnn0fb5d5t06mn69b/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "logo"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/logo-us.png",
+"epg": null,
+"pluto": null
+},
+{
+"num": 345,
+"name": "MeTV",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_662_metv",
+"ids": [
+"nuvio_sport_dlv_ch_662_metv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_662_metv"
+},
+{
+"t": "iptv",
+"url": "https://sr-live-weigel1.akamaized.net/out/v1/ec1a82ca1e6b438daf35445bfbec9ad8/index_5.m3u8",
+"q": null,
+"ref": null,
+"ua": null,
+"ch": "MeTV.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0lmxu4h1n7licd169kp82/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "metv"
+},
+{
+"t": "iptv",
+"url": "http://173.225.32.123/KPRY-MeTV-2347/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://i.imgur.com/97kclU5.png",
+"epg": "465323",
+"pluto": null
+},
+{
+"num": 346,
+"name": "Antenna TV",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_283_antenna-tv",
+"ids": [
+"nuvio_sport_dlv_ch_283_antenna-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_283_antenna-tv"
+},
+{
+"t": "dlhd",
+"id": 283,
+"emb": "https://waterera.net/e/1n5yp6kb4mkmh"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/antenna-us.png",
+"epg": "496613",
+"pluto": null
+},
+{
+"num": 347,
+"name": "Cozi TV",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_748_cozi-tv",
+"ids": [
+"nuvio_sport_dlv_ch_748_cozi-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_748_cozi-tv"
+},
+{
+"t": "dlhd",
+"id": 748,
+"emb": "https://waterera.net/e/nesxhcf11rap4"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cozi-tv-us.png",
+"epg": "464930",
+"pluto": null
+},
+{
+"num": 348,
+"name": "Comet",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_696_comet",
+"ids": [
+"nuvio_sport_dlv_ch_696_comet"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_696_comet"
+},
+{
+"t": "iptv",
+"url": "https://fast-channels.sinclairstoryline.com/COMET/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Comet.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/comet-us.png",
+"epg": "465305",
+"pluto": null
+},
+{
+"num": 349,
+"name": "Buzzr",
+"cat": "Entertainment",
+"id": "nuvio_sport_moviebox_tv_6447632200883397512",
+"ids": [
+"nuvio_sport_moviebox_tv_6447632200883397512"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_moviebox_tv_6447632200883397512"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_BUZZR/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Buzzr.us"
+},
+{
+"t": "iptv",
+"url": "https://buzzrota-ono.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Buzzr.us"
+},
+{
+"t": "iptv",
+"url": "https://buzzr-vizio.amagi.tv/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Buzzr.us"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5812bfbe4ced4f7b601b12e6.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Buzzr.us"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5812bfbe4ced4f7b601b12e6/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-buzzr-lgus/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/buzzr-us.png",
+"epg": "473210",
+"pluto": null
+},
+{
+"num": 350,
+"name": "Grit",
+"cat": "Entertainment",
+"id": "iguani-350",
+"ids": [],
+"sources": [
+{
+"t": "dlhd",
+"id": 752,
+"emb": "https://waterera.net/e/k5aipdvf1d31z"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/091cvyx0d5ekhm1kkjtwa/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "grit"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/grit-us.png",
+"epg": "465117",
+"pluto": null
+},
+{
+"num": 351,
+"name": "Heroes & Icons",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_282_heroes-icons-h-i",
+"ids": [
+"nuvio_sport_dlv_ch_282_heroes-icons-h-i"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_282_heroes-icons-h-i"
+},
+{
+"t": "dlhd",
+"id": 282,
+"emb": "https://waterera.net/e/mbfrogcj0kh5r"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0nw9iss1lqgcbn1m71r64/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "heroes-and-icons"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/heroes-and-icons-us.png",
+"epg": "464942",
+"pluto": null
+},
+{
+"num": 352,
+"name": "Bounce",
+"cat": "Entertainment",
+"id": "iguani-352",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_BOUNCE/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Bounce.us"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/9999613/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=9999613&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=BounceXL&ads.csid=xumo_[PLATFORM]_BounceXL_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Comedy,Entertainment,GV&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Comedy,Entertainment,GV&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3342&ads.xumo_contentName=BounceXL&ads.xumo_providerId=3342&ads.xumo_providerName=BounceXL&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=9999613&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://s11host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/playlist.m3u8?ads.cdnhost=s11host3.localnow.api.cms.amdvids.com&ads.playbackid=E8D95774-6E12-47D2-9FDF-DBE1D1652D26&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=E8D95774-6E12-47D2-9FDF-DBE1D1652D26&ads.n4=content_name&ads.v4=Bounce%20XL&ads.n21=channel_genre&ads.v21=Entertainment&ads.n22=content_livestream&ads.v22=1&ads.n23=channel_ext_id&ads.v23=&ads.n24=channel_brand_id&ads.v24=AMDB013705&ads.n25=gpp&ads.v25=&ads.n26=app_bundle&ads.v26=&ads.n27=network_name&ads.v27=bounce-xl&ads.n28=content_custom_3_param&ads.v28=channel&ads.n29=device_type&ads.v29=&ads.n30=app_store_url&ads.v30=&ads.n31=channel_title&ads.v31=Bounce%20XL&ads.n32=device_model&ads.v32=&ads.n33=ip&ads.v33=187.14.239.54&ads.n34=device_make&ads.v34=&ads.n35=channel_language&ads.v35=en&ads.n36=h&ads.v36=1080&ads.n37=pos&ads.v37=midroll&ads.n38=channel_company_id&ads.v38=AMDP500574&ads.n39=channel_name&ads.v39=Bounce%20XL&ads.n40=app_name&ads.v40=&ads.n41=w&ads.v41=1920&ads.n42=us_privacy&ads.v42=1NYY&ads.n43=channel_id&ads.v43=E8D95774-6E12-47D2-9FDF-DBE1D1652D26&ads.n44=did&ads.v44=&ads.n45=dnt&ads.v45=&ads.n46=content_type&ads.v46=channel&ads.n47=content_custom_1_param&ads.v47=E8D95774-6E12-47D2-9FDF-DBE1D1652D26&ads.n48=content_custom_2_param&ads.v48=AMDB013705&ads.n49=ifa_type&ads.v49=&ads.n50=content_provider&ads.v50=bounce-xl&ads.n51=url&ads.v51=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n52=app_version&ads.v52=0.0.0&ads.n53=channel_corp&ads.v53=ION%20Media%20Networks&ads.n54=channel_rating&ads.v54=TV-PG&ads.n55=cust_devicename&ads.v55=desktop_web&ads.n56=content_producer_name&ads.v56=ION%20Media%20Networks&ads.n57=gpp_sid&ads.v57=&ads.n58=ua&ads.v58=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6176fd25e83a5f0007a464c9.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://wurlewscripps.global.transmit.live/hls/68dab6f2432018160a46f75e/v1/scripps_bouncexl_1/lg_us/latest/main/hls/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://9286b882.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQm91bmNlWExfSExT/playlist.m3u8?ads.wurl_channel=938&ads.wurl_name=BounceXL&ads.coppa=0&ads.psid=%7bADID%7d&ads.targetopt=%7bTARGETOPT%7d&ads.us_privacy=%7bUSPRIVACY%7d&ads.ifa_type=%7bIFATYPE%7d&ads.lmt=%7bLMT%7d&ads.app_bundle=%7bAPP_BUNDLE%7d&ads.app_name=%7bAPP_NAME%7d&ads.app_store_url=%7bAPP_STORE_URL%7d&ads.url=%7bDOMAIN%7d&ads.w=%7bWIDTH%7d&ads.h=%7bHEIGHT%7d&ads.device_make=%7bDEVICE_MAKE%7d&ads.vizio_network_name=%7bVIZIO_NETWORK_NAME%7d&ads.vizdartoken=eyJhdWQiOiI5OCIsIndmcGNpZCI6Mzc2NTEwMzgwNX0",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/bounce-us.png",
+"epg": "465292",
+"pluto": null
+},
+{
+"num": 353,
+"name": "Charge!",
+"cat": "Entertainment",
+"id": "nuvio_sport_moviebox_tv_5083521712608659104",
+"ids": [
+"nuvio_sport_moviebox_tv_5083521712608659104"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_moviebox_tv_5083521712608659104"
+},
+{
+"t": "iptv",
+"url": "https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Charge.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/charge-us.png",
+"epg": "465085",
+"pluto": null
+},
+{
+"num": 354,
+"name": "Story Television",
+"cat": "Entertainment",
+"id": "iguani-354",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://2-fss-1.streamhoster.com/pl_122/206858-4412976-1/playlist.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "StoryTelevision.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/story-television-us.png",
+"epg": "464785",
+"pluto": null
+},
+{
+"num": 355,
+"name": "Ion Mystery",
+"cat": "Entertainment",
+"id": "iguani-355",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://bdd9b4ef.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fSU9OTXlzdGVyeV9ITFM/playlist.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "IONMystery.us"
+},
+{
+"t": "iptv",
+"url": "https://s11host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config14/playlist.m3u8?ads.cdnhost=s11host3.localnow.api.cms.amdvids.com&ads.playbackid=066D3CDB-3E22-41A6-B041-C7F85793BE7E&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=066D3CDB-3E22-41A6-B041-C7F85793BE7E&ads.n4=content_name&ads.v4=ION%20Mystery&ads.n21=h&ads.v21=1080&ads.n22=cust_devicename&ads.v22=desktop_web&ads.n23=w&ads.v23=1920&ads.n24=channel_language&ads.v24=en&ads.n25=app_store_url&ads.v25=&ads.n26=channel_genre&ads.v26=Drama&ads.n27=channel_name&ads.v27=ION%20Mystery&ads.n28=channel_rating&ads.v28=TV-PG&ads.n29=channel_title&ads.v29=ION%20Mystery&ads.n30=network_name&ads.v30=ion-mystery&ads.n31=channel_ext_id&ads.v31=&ads.n32=channel_company_id&ads.v32=AMDP500574&ads.n33=channel_corp&ads.v33=ION%20Media%20Networks&ads.n34=content_provider&ads.v34=ion-mystery&ads.n35=gpp&ads.v35=&ads.n36=channel_id&ads.v36=066D3CDB-3E22-41A6-B041-C7F85793BE7E&ads.n37=content_custom_1_param&ads.v37=066D3CDB-3E22-41A6-B041-C7F85793BE7E&ads.n38=device_model&ads.v38=&ads.n39=ua&ads.v39=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n40=gpp_sid&ads.v40=&ads.n41=app_name&ads.v41=&ads.n42=device_type&ads.v42=&ads.n43=content_custom_3_param&ads.v43=channel&ads.n44=app_version&ads.v44=0.0.0&ads.n45=content_livestream&ads.v45=1&ads.n46=dnt&ads.v46=&ads.n47=content_custom_2_param&ads.v47=AMDB013703&ads.n48=ifa_type&ads.v48=&ads.n49=device_make&ads.v49=&ads.n50=us_privacy&ads.v50=1NYY&ads.n51=did&ads.v51=&ads.n52=content_type&ads.v52=channel&ads.n53=app_bundle&ads.v53=&ads.n54=content_producer_name&ads.v54=ION%20Media%20Networks&ads.n55=url&ads.v55=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n56=ip&ads.v56=187.14.239.54&ads.n57=pos&ads.v57=midroll&ads.n58=channel_brand_id&ads.v58=AMDB013703",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951157/hls/playlist.m3u8?ads.xumo_channelId=99951157&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=&ads.caid=ScrippsIONMystery&ads.csid=xumo_[PLATFORM]_ScrippsIONMystery_ssai&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=Drama,Crime,GD,Entertainment,GV,SM&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=Drama,Crime,GD,Entertainment,GV,SM&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=3803&ads.xumo_contentName=ScrippsIONMystery&ads.xumo_providerId=3803&ads.xumo_providerName=ScrippsIONMystery&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.channelId=99951157&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dtqutq7lmcchv.cloudfront.net/10001/99951157/hls/playlist.m3u8?ads.xumo_channelId=99951157&ads._fw_ifa_type=&ads._fw_did=d62f44bb-6350-4142-b934-7cac6220f187&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=ScrippsIONMystery&ads.csid=xumo_web_ScrippsIONMystery_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=3803&ads.xumo_contentName=ScrippsIONMystery&ads.xumo_providerId=3803&ads.xumo_providerName=ScrippsIONMystery&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99951157&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://wurlewscripps.global.transmit.live/hls/68f94986a2037bf6aaa6d716/v1/scripps_ionmystery_1/lg_us/latest/main/hls/playlist.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/stvp-USBC24000223S",
+"q": "Audio",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/ion-mystery-us.png",
+"epg": "492942",
+"pluto": null
+},
+{
+"num": 356,
+"name": "AXS TV",
+"cat": "Entertainment",
+"id": "nuvio_sport_dlv_ch_742_axs-tv",
+"ids": [
+"nuvio_sport_dlv_ch_742_axs-tv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_742_axs-tv"
+},
+{
+"t": "iptv",
+"url": "https://tvsen3.aynaott.com/P2fJzfsg/index.m3u8",
+"q": "576p",
+"ref": null,
+"ua": null,
+"ch": "AXSTV.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/axs-tv-us.png",
+"epg": "464771",
+"pluto": null
+},
+{
+"num": 401,
+"name": "Bravo",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_307_bravo",
+"ids": [
+"nuvio_sport_dlv_ch_307_bravo"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_307_bravo"
+},
+{
+"t": "iptv",
+"url": "http://41.205.93.154/BRAVO/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Bravo.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0ep1hzl0v8amlb1wuy8hu/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "bravo"
+},
+{
+"t": "iptv",
+"url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951242/hls/master.m3u8?ads.xumo_channelId=99951242&ads.asnw=169843&ads.afid=380682251&ads.sfid=19194677&ads.csid=xumo_[PLATFORM]_NBCUBravoVault_ssai_cro&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads._fw_did=[IFA]&ads._fw_vcid2=512116:[IFA]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_genre=Reality,Drama,GD,Entertainment,GV,Reality-TV,Reality+Shows&ads._fw_content_language=[content_language]&ads._fw_content_rating=[content_rating]&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads._fw_deviceType=3-Connected_TV&ads.appVersion=[APP_VERSION]&ads.appName=XumoPlay&ads.xumo_contentId=3934&ads.xumo_contentName=NBCUBravoVault&ads.xumo_providerId=3934&ads.xumo_providerName=NBCUBravoVault&ads.channelId=99951242&ads._fw_ifa_type=[IFA_TYPE]",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6549310a53fc97000838fcc9.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://xumo-xumoent-vc-114-x0p7i.fast.nbcuni.com/live/master.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/bravo-us.png",
+"epg": "464753",
+"pluto": null
+},
+{
+"num": 402,
+"name": "TLC",
+"cat": "Reality",
+"id": "nuvio_sport_cdn_ch_xx_tlc",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tlc"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tlc"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TLC.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1d71n4f00wthy417fl2g4/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "tlc"
+},
+{
+"t": "cdnlive",
+"id": "TLC UHD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://edge01.cdn.omxx.net/live/ar/ae/osn/tlc/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://maxotts.maxdigitaltv.com/x-media/C88/master.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6b08381d28e76fad5af32671.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a03k",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0hh/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tlc-us.png",
+"epg": "464919",
+"pluto": null
+},
+{
+"num": 403,
+"name": "A&E",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_302_a-e",
+"ids": [
+"nuvio_sport_dlv_ch_302_a-e"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_302_a-e"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/a_and_e/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "AE.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0c4r73315dt0we0fitn3j/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "a-and-e"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a03g",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a052/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.78.106.127:5000/play/a0q9/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/a-and-e-us.png",
+"epg": null,
+"pluto": null
+},
+{
+"num": 404,
+"name": "History",
+"cat": "Reality",
+"id": "nuvio_sport_cdn_ch_xx_history",
+"ids": [
+"nuvio_sport_cdn_ch_xx_history"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_history"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/history/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "History.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/history/index.m3u8",
+"q": "360p",
+"ref": null,
+"ua": null,
+"ch": "History.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/00l9cyk0hoy9rx0kp05s0/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "history"
+},
+{
+"t": "cdnlive",
+"id": "History US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://s9host1.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config11/amg00376/AMG00376C16/segmented_playlist/0/36-90-2885.m3u8?ads.cdnhost=s9host1.localnow.api.cms.amdvids.com&ads.playbackid=41E6152D-2E5D-47B1-B910-6C069D7FDCD1&ads.n1=rule_id&ads.v1=3DD25AFA-F895-4BAA-9D6D-089AAD5E7187-1781621125&ads.n3=qp_content_id&ads.v3=41E6152D-2E5D-47B1-B910-6C069D7FDCD1&ads.n4=content_name&ads.v4=History%20&%20Warfare%20Now&ads.n21=url&ads.v21=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n22=channel_genre&ads.v22=History&ads.n23=cust_devicename&ads.v23=desktop_web&ads.n24=channel_ext_id&ads.v24=&ads.n25=channel_name&ads.v25=History%20&%20Warfare%20Now&ads.n26=channel_rating&ads.v26=TV-PG&ads.n27=content_livestream&ads.v27=1&ads.n28=h&ads.v28=1080&ads.n29=channel_company_id&ads.v29=AMDP500130&ads.n30=channel_title&ads.v30=History%20&%20Warfare%20Now&ads.n31=content_type&ads.v31=channel&ads.n32=content_producer_name&ads.v32=Blue%20Skye%20Entertainment%20%28US%29%20LLC&ads.n33=ua&ads.v33=Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F122.0.0.0%20Safari%2F537.36&ads.n34=channel_brand_id&ads.v34=AMDB013693&ads.n35=did&ads.v35=&ads.n36=content_custom_1_param&ads.v36=41E6152D-2E5D-47B1-B910-6C069D7FDCD1&ads.n37=channel_corp&ads.v37=Blue%20Skye%20Entertainment%20%28US%29%20LLC&ads.n38=channel_id&ads.v38=41E6152D-2E5D-47B1-B910-6C069D7FDCD1&ads.n39=gpp_sid&ads.v39=&ads.n40=content_custom_3_param&ads.v40=channel&ads.n41=content_provider&ads.v41=history-warfare-now&ads.n42=gpp&ads.v42=&ads.n43=app_version&ads.v43=0.0.0&ads.n44=device_type&ads.v44=&ads.n45=w&ads.v45=1920&ads.n46=ifa_type&ads.v46=&ads.n47=network_name&ads.v47=history-warfare-now&ads.n48=app_store_url&ads.v48=&ads.n49=device_make&ads.v49=&ads.n50=device_model&ads.v50=&ads.n51=channel_language&ads.v51=en&ads.n52=dnt&ads.v52=&ads.n53=content_custom_2_param&ads.v53=AMDB013693&ads.n54=app_name&ads.v54=&ads.n55=us_privacy&ads.v55=1NYY&ads.n56=pos&ads.v56=midroll&ads.n57=app_bundle&ads.v57=&ads.n58=ip&ads.v58=187.14.239.54",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-65819fc1b9adc4000813f37d.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a03j",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://live.corusdigitaldev.com/groupa/live/c0ebcb53-b9fa-4359-830b-714eb459c6d1/corus-history.isml/.mpd",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0jp/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/history-channel-us.png",
+"epg": "465176",
+"pluto": null
+},
+{
+"num": 405,
+"name": "Discovery",
+"cat": "Reality",
+"id": "nuvio_sport_cdn_ch_xx_discovery-channel",
+"ids": [
+"nuvio_sport_cdn_ch_xx_discovery-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_discovery-channel"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "DiscoveryChannel.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/discovery_channel/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "DiscoveryChannel.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/discovery/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "DiscoveryChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1ro2ows1kment903evirn/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "discovery-channel"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a03h",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dash2.antik.sk/stream/hisi_discovery/playlist_cbcs.mpd",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a0nf/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a01x/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0m0/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/discovery-channel-us.png",
+"epg": "465364",
+"pluto": null
+},
+{
+"num": 406,
+"name": "Investigation Discovery",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_324_investigation-discovery-id",
+"ids": [
+"nuvio_sport_dlv_ch_324_investigation-discovery-id"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_324_investigation-discovery-id"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/id/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "InvestigationDiscovery.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0ps7mz30pzsnvq1aw630m/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "investigation-discovery"
+},
+{
+"t": "iptv",
+"url": "https://bl.rutube.ru/livestream/a91d58870b9a0d23b2309d020ac4b354/index.m3u8?s=s8mTdm-bXe_EPanpgFwHIA&e=2097192831",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/investigation-discovery-us.png",
+"epg": "465294",
+"pluto": null
+},
+{
+"num": 407,
+"name": "Animal Planet",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_304_animal-planet",
+"ids": [
+"nuvio_sport_dlv_ch_304_animal-planet"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_304_animal-planet"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "AnimalPlanet.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0u3zo0p031ic0b12s5nn2/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "animal-planet"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a03i",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://tiger-hub.vercel.app@vodzong.mjunoon.tv:8087/streamtest/Animal-Planet-158-3/playlist.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a0ne/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://stream8.cinerama.uz/1043/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a01w/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/animal-planet-us.png",
+"epg": "465310",
+"pluto": null
+},
+{
+"num": 408,
+"name": "Nat Geo",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_328_national-geographic-ngc",
+"ids": [
+"nuvio_sport_dlv_ch_328_national-geographic-ngc",
+"nuvio_sport_cdn_ch_xx_national-geographic"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_328_national-geographic-ngc"
+},
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_national-geographic"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/natgeo/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NationalGeographic.us"
+},
+{
+"t": "dlhd",
+"id": 328,
+"emb": "https://waterera.net/e/6rzbcb98iq1u6"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/18r794415ngppi12qwiqy/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "national-geographic"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a019",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a0nh/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://stream8.cinerama.uz/1041/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a02f/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/national-geographic-us.png",
+"epg": "465089",
+"pluto": null
+},
+{
+"num": 409,
+"name": "Nat Geo Wild",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_745_nat-geo-wild",
+"ids": [
+"nuvio_sport_dlv_ch_745_nat-geo-wild"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_745_nat-geo-wild"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NationalGeographicWild.us"
+},
+{
+"t": "dlhd",
+"id": 745,
+"emb": "https://waterera.net/e/hojdyn73c771q"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1o6ikrb0riasjs1x17l0s/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nat-geo-wild"
+},
+{
+"t": "iptv",
+"url": "https://stream8.cinerama.uz/1042/tracks-v1a1/mono.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nat-geo-wild-us.png",
+"epg": "464884",
+"pluto": null
+},
+{
+"num": 410,
+"name": "Travel Channel",
+"cat": "Reality",
+"id": "nuvio_sport_cdn_ch_xx_travel-channel",
+"ids": [
+"nuvio_sport_cdn_ch_xx_travel-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_travel-channel"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/travel_channel/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TravelChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1sfof101ifqzke0fuw3tz/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "travel-channel"
+},
+{
+"t": "cdnlive",
+"id": "Travel Channel US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://tvsen6.aynaott.com/travelxp/index.m3u8?e=1784102608&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2d204479cea4c71c2290102ae4d75ea1",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=mV0hdukRYCk66QY3QP9aXw&e=2097192830",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/travel-channel-us.png",
+"epg": "465186",
+"pluto": null
+},
+{
+"num": 411,
+"name": "WE tv",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_655_wetv",
+"ids": [
+"nuvio_sport_dlv_ch_655_wetv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_655_wetv"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_WE_TV/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "WeTV.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0k2h2np0pl76mq0cms7zh/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "wetv"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/we-tv-us.png",
+"epg": "464955",
+"pluto": null
+},
+{
+"num": 412,
+"name": "Crime + Investigation",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_669_crime-investigation",
+"ids": [
+"nuvio_sport_dlv_ch_669_crime-investigation"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_669_crime-investigation"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_CRIME_INVESTIGATION/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CrimePlusInvestigation.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0jcm7ef0kf0vra03m0dzv/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "crime-and-investigation"
+},
+{
+"t": "iptv",
+"url": "https://dash2.antik.sk/stream/hisi_crime_and_invest/playlist_cbcs.mpd",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/6732499ce40c4a0008bb9894/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=0cbce59e-cc2f-47ca-9cf3-0b455f972104&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=1ea533c4-15cd-4cf5-9e13-476da2f24b67&userId=&serverSideAds=true",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/crime-and-investigation-us.png",
+"epg": "465040",
+"pluto": null
+},
+{
+"num": 413,
+"name": "Science Channel",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_294_science-channel",
+"ids": [
+"nuvio_sport_dlv_ch_294_science-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_294_science-channel"
+},
+{
+"t": "dlhd",
+"id": 294,
+"emb": "https://waterera.net/e/fkl7ma1e1ylk1"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1qy87o21k84k1r0zek1wt/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "science-channel"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/discovery-science-us.png",
+"epg": "464805",
+"pluto": null
+},
+{
+"num": 414,
+"name": "Smithsonian Channel",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_603_smithsonian-channel",
+"ids": [
+"nuvio_sport_dlv_ch_603_smithsonian-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_603_smithsonian-channel"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5f21ea08007a49000762d349/master.m3u8?advertisingId=channel&appName=rokuchannel&appVersion=1.0&bmodel=bm1&channel_id=channel&content=channel&content_rating=ROKU_ADS_CONTENT_RATING&content_type=livefeed&coppa=false&deviceDNT=1&deviceId=channel&deviceMake=rokuChannel&deviceModel=web&deviceType=rokuChannel&deviceVersion=1.0&embedPartner=rokuChannel&genre=ROKU_ADS_CONTENT_GENRE&is_lat=1&platform=web&rdid=channel&studio_id=viacom&tags=ROKU_CONTENT_TAGS",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5f21ea08007a49000762d349.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/smithsonian-channel-us.png",
+"epg": "465042",
+"pluto": null
+},
+{
+"num": 415,
+"name": "Destination America",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_651_destination-america",
+"ids": [
+"nuvio_sport_dlv_ch_651_destination-america"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_651_destination-america"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_DESTINATION_AMERICA/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "DestinationAmerica.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0u3c2ys0rdkozv0955jhy/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "destination-america"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/destination-america-us.png",
+"epg": "464932",
+"pluto": null
+},
+{
+"num": 416,
+"name": "Discovery Life",
+"cat": "Reality",
+"id": "nuvio_sport_dlv_ch_311_discovery-life-channel",
+"ids": [
+"nuvio_sport_dlv_ch_311_discovery-life-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_311_discovery-life-channel"
+},
+{
+"t": "dlhd",
+"id": 311,
+"emb": "https://waterera.net/e/o9m2i64hivhsf"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/04jtyrz0krzod10e5j0fe/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "discovery-life"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/discovery-life-us.png",
+"epg": "464838",
+"pluto": null
+},
+{
+"num": 501,
+"name": "Food Network",
+"cat": "Food",
+"id": "nuvio_sport_dlv_ch_384_the-food-network",
+"ids": [
+"nuvio_sport_dlv_ch_384_the-food-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_384_the-food-network"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_FOOD_NETWORK/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FoodNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/foodnetwork/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FoodNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/food_network/index.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "FoodNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0xbky8p1wnu9o60r5rdi3/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "food-network"
+},
+{
+"t": "iptv",
+"url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_food_network_hd/index.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a09l/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0om/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://190.61.42.218:9000/play/a00j/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/food-network-us.png",
+"epg": "464984",
+"pluto": null
+},
+{
+"num": 502,
+"name": "HGTV",
+"cat": "Food",
+"id": "nuvio_sport_dlv_ch_382_hgtv",
+"ids": [
+"nuvio_sport_dlv_ch_382_hgtv"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_382_hgtv"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1cq92wz0u14lg817j43sa/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hgtv"
+},
+{
+"t": "iptv",
+"url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_hg_hd/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-6b08383c28dc3e615215f16e.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://205.235.6.29:8000/play/a0ym/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a061/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0mp/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hgtv-us.png",
+"epg": "465028",
+"pluto": null
+},
+{
+"num": 503,
+"name": "Cooking Channel",
+"cat": "Food",
+"id": "nuvio_sport_dlv_ch_697_cooking-channel",
+"ids": [
+"nuvio_sport_dlv_ch_697_cooking-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_697_cooking-channel"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_COOKING/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CookingChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1grshxx08mzjsl0pefrw9/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cooking-channel"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cooking-channel-us.png",
+"epg": "465211",
+"pluto": null
+},
+{
+"num": 601,
+"name": "Disney Channel",
+"cat": "Kids",
+"id": "nuvio_sport_cdn_ch_xx_disney-channel",
+"ids": [
+"nuvio_sport_cdn_ch_xx_disney-channel"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_disney-channel"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/disney_channel/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "DisneyChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0i3hubv0wk47dd1l1o550/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "disney-channel"
+},
+{
+"t": "cdnlive",
+"id": "Disney Channel US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "http://4.30.180.36:8420/disneychannel/index.m3u8?token=test",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0oe/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://205.235.6.29:8000/play/a0zp/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a00n/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a027/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/disney-channel-us.png",
+"epg": "465349",
+"pluto": null
+},
+{
+"num": 602,
+"name": "Disney Junior",
+"cat": "Kids",
+"id": "nuvio_sport_dlv_ch_652_disney-jr",
+"ids": [
+"nuvio_sport_dlv_ch_652_disney-jr"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_652_disney-jr"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/disney_junior/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "DisneyJunior.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156/disneyjr/index.m3u8",
+"q": "576p",
+"ref": null,
+"ua": null,
+"ch": "DisneyJunior.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/12axgb204j4al111stg8p/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "disney-junior"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a00z",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0ny/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a02s/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a02h/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.200.5:2277/play/a0dm/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/disney-jr-us.png",
+"epg": "465320",
+"pluto": null
+},
+{
+"num": 603,
+"name": "Disney XD",
+"cat": "Kids",
+"id": "nuvio_sport_dlv_ch_314_disney-xd",
+"ids": [
+"nuvio_sport_dlv_ch_314_disney-xd"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_314_disney-xd"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/disney_xd/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "DisneyXD.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0sw6uxy1c6ro7z0wmk5ex/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "disney-xd"
+},
+{
+"t": "iptv",
+"url": "https://chunk.tvnow247.today/api/proxy/playlist?token=eyJjaGFubmVsSWQiOiIzMTQiLCJjaGFpbiI6ImNhc3QiLCJlZ3Jlc3NJZCI6ImIybWlycm9yIiwidHMiOjE3OTY5MjgzNDQ3OTB9",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/disney-xd-us.png",
+"epg": "464807",
+"pluto": null
+},
+{
+"num": 604,
+"name": "Nickelodeon",
+"cat": "Kids",
+"id": "nuvio_sport_cdn_ch_xx_nickelodeon",
+"ids": [
+"nuvio_sport_cdn_ch_xx_nickelodeon"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_nickelodeon"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_NICKELODEON/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Nickelodeon.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1ewxgzu023dos60vlh62k/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nickelodeon"
+},
+{
+"t": "cdnlive",
+"id": "Nickelodeon US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5ca673e0d0bd6c2689c94ce3.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0ol/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a02w/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://stream8.cinerama.uz/1500/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a05t/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nickelodeon-us.png",
+"epg": "465251",
+"pluto": null
+},
+{
+"num": 605,
+"name": "Nick Jr.",
+"cat": "Kids",
+"id": "nuvio_sport_dlv_ch_329_nick-jr",
+"ids": [
+"nuvio_sport_dlv_ch_329_nick-jr"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_329_nick-jr"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/nick_jr/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "NickJr.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/nickjr/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "NickJr.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1bex0aj18f1l6i1q5egjg/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "nick-jr"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0mm/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a00e/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a07x/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a024/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://tvsen5.aynaott.com/nickjr/index.m3u8?e=1784102581&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1a9cf0bc5e79f08de29d345545216d31",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nick-jr-us.png",
+"epg": "464911",
+"pluto": null
+},
+{
+"num": 606,
+"name": "Cartoon Network",
+"cat": "Kids",
+"id": "nuvio_sport_dlv_ch_339_cartoon-network",
+"ids": [
+"nuvio_sport_dlv_ch_339_cartoon-network"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_339_cartoon-network"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CartoonNetwork.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/cartoon/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CartoonNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_1_5128000.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "CartoonNetwork.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/162nn8p18ljgc71v5dou4/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cartoon-network"
+},
+{
+"t": "iptv",
+"url": "http://45.132.87.69:8080/cartoon_network/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a00g",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://bl.rutube.ru/livestream/d2119cfb95146b3983cf05c1fe35e66f/index.m3u8?s=SBAsUrxODR6nk6ktHKTpoQ&e=2090795468&scheme=https",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a085/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0py/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cartoon-network-us.png",
+"epg": "465267",
+"pluto": null
+},
+{
+"num": 607,
+"name": "Boomerang",
+"cat": "Kids",
+"id": "nuvio_sport_dlv_ch_648_boomerang",
+"ids": [
+"nuvio_sport_dlv_ch_648_boomerang"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_648_boomerang"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Boomerang.us"
+},
+{
+"t": "iptv",
+"url": "http://212.5.144.156:8080/boomerang/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Boomerang.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1ujnn3b0hkqmmi08xuqo1/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "boomerang"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0g0/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://toy.vcdn.fyi/boomreborn/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/boomerang-us.png",
+"epg": "464755",
+"pluto": null
+},
+{
+"num": 608,
+"name": "Universal Kids",
+"cat": "Kids",
+"id": "nuvio_sport_cdn_ch_xx_universal-kids",
+"ids": [
+"nuvio_sport_cdn_ch_xx_universal-kids"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_universal-kids"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0sblbke06znbra0qcdtpb/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "universal-kids"
+},
+{
+"t": "cdnlive",
+"id": "Universal Kids US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/universal-kids-us.png",
+"epg": null,
+"pluto": null
+},
+{
+"num": 609,
+"name": "Discovery Family",
+"cat": "Kids",
+"id": "nuvio_sport_dlv_ch_657_discovery-family",
+"ids": [
+"nuvio_sport_dlv_ch_657_discovery-family"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_657_discovery-family"
+},
+{
+"t": "iptv",
+"url": "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "DiscoveryFamily.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0kz5jxw0k0mi1w094aui9/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "discovery-family"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/discovery-family-us.png",
+"epg": "465152",
+"pluto": null
+},
+{
+"num": 610,
+"name": "PBS Kids",
+"cat": "Kids",
+"id": "iguani-610",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "PBSKids.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/pbs-kids-dot-icon-us.png",
+"epg": "464925",
+"pluto": null
+},
+{
+"num": 701,
+"name": "HBO",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_321_hbo",
+"ids": [
+"nuvio_sport_dlv_ch_321_hbo"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_321_hbo"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0vyvl7y1gwwplb0m12enw/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hbo"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a00h",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a001/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a0bc/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0f161/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0l2/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hbo-us.png",
+"epg": "464745",
+"pluto": null
+},
+{
+"num": 702,
+"name": "HBO 2",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_689_hbo-2",
+"ids": [
+"nuvio_sport_dlv_ch_689_hbo-2"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_689_hbo-2"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0bw1dc40kywxrm1y8ftlz/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hbo-2"
+},
+{
+"t": "iptv",
+"url": "http://91.235.165.117:8002/play/a08l/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a02o/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/argentina/hbo-2-ar.png",
+"epg": "465041",
+"pluto": null
+},
+{
+"num": 703,
+"name": "HBO Signature",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_693_hbo-signature",
+"ids": [
+"nuvio_sport_dlv_ch_693_hbo-signature"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_693_hbo-signature"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1pyvgkv0aka5wt0egkh3b/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hbo-signature"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0re/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a06r/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/argentina/hbo-signature-ar.png",
+"epg": "465279",
+"pluto": null
+},
+{
+"num": 704,
+"name": "HBO Comedy",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_690_hbo-comedy",
+"ids": [
+"nuvio_sport_dlv_ch_690_hbo-comedy"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_690_hbo-comedy"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/hbo_comedy/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "HBOComedy.us"
+},
+{
+"t": "dlhd",
+"id": 690,
+"emb": "https://waterera.net/e/6rzbuka8175bt"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1dd8w091suqq0119kb31x/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hbo-comedy"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hbo-comedy-us.png",
+"epg": "464953",
+"pluto": null
+},
+{
+"num": 705,
+"name": "HBO Family",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_691_hbo-family",
+"ids": [
+"nuvio_sport_dlv_ch_691_hbo-family"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_691_hbo-family"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0upi66x0hnm8820wdky4y/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hbo-family"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a00k",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0nv/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0l5/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a02r/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a0ba/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/hbo-family-us.png",
+"epg": null,
+"pluto": null
+},
+{
+"num": 706,
+"name": "HBO Zone",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_694_hbo-zone",
+"ids": [
+"nuvio_sport_dlv_ch_694_hbo-zone"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_694_hbo-zone"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/00snqsg12ufiyt0ufhal4/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "hbo-zone"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/argentina/hbo-ar.png",
+"epg": "465104",
+"pluto": null
+},
+{
+"num": 707,
+"name": "Showtime",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_333_showtime",
+"ids": [
+"nuvio_sport_dlv_ch_333_showtime"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_333_showtime"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1az2pv01wqk8zi11yns1c/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "showtime"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5f988934a507de00075d9ae7/master.m3u8?advertisingId=channel&appName=rokuchannel&appVersion=1.0&bmodel=bm1&channel_id=channel&content=channel&content_rating=ROKU_ADS_CONTENT_RATING&content_type=livefeed&coppa=false&deviceDNT=1&deviceId=channel&deviceMake=rokuChannel&deviceModel=web&deviceType=rokuChannel&deviceVersion=1.0&embedPartner=rokuChannel&genre=ROKU_ADS_CONTENT_GENRE&is_lat=1&platform=web&rdid=channel&studio_id=viacom&tags=ROKU_CONTENT_TAGS",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/index.m3u8",
+"q": "HD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/showtime-us.png",
+"epg": "465332",
+"pluto": null
+},
+{
+"num": 708,
+"name": "Showtime 2",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_792_showtime-2-sho-2",
+"ids": [
+"nuvio_sport_dlv_ch_792_showtime-2-sho-2"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_792_showtime-2-sho-2"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_2/index.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "Showtime2.us"
+},
+{
+"t": "dlhd",
+"id": 792,
+"emb": "https://waterera.net/e/86xm5a6gum19o"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/18onfhu0tcnd770f8j724/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "showtime-2"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/showtime-2-us.png",
+"epg": "465402",
+"pluto": null
+},
+{
+"num": 709,
+"name": "Cinemax",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_374_cinemax",
+"ids": [
+"nuvio_sport_dlv_ch_374_cinemax"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_374_cinemax"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_MOREMAX/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "CinemaxHits.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0m0yysq155l4ml0wmil1i/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "cinemax"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a04m",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://dash2.antik.sk/stream/hisi_cinemax_2/playlist_cbcs.mpd",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0il/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://88.212.15.50/live/test_cinemax2_hd_hevc/playlist.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a002/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/cinemax-us.png",
+"epg": "464917",
+"pluto": null
+},
+{
+"num": 710,
+"name": "Starz",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_335_starz",
+"ids": [
+"nuvio_sport_dlv_ch_335_starz"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_335_starz"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_STARZ/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Starz.us"
+},
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Starz.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/16fgsju1pnic1t0n4pa9a/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "starz"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/starz-us.png",
+"epg": "464975",
+"pluto": null
+},
+{
+"num": 711,
+"name": "Starz Encore",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_975_starz-encore",
+"ids": [
+"nuvio_sport_dlv_ch_975_starz-encore"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_975_starz-encore"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/starz_encore/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "StarzEncore.us"
+},
+{
+"t": "dlhd",
+"id": 975,
+"emb": "https://waterera.net/e/twouv1uij3bqy"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/starz-encore-us.png",
+"epg": "464893",
+"pluto": null
+},
+{
+"num": 712,
+"name": "MGM+",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_791_mgm-epix",
+"ids": [
+"nuvio_sport_dlv_ch_791_mgm-epix"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_791_mgm-epix"
+},
+{
+"t": "dlhd",
+"id": 791,
+"emb": "https://waterera.net/e/4yinl20rkc01u"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0iwgl9y17cc98n0oq9i2y/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "mgm-plus"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/mgm-plus-us.png",
+"epg": "465261",
+"pluto": null
+},
+{
+"num": 713,
+"name": "TCM",
+"cat": "Movies",
+"id": "nuvio_sport_dlv_ch_644_tcm",
+"ids": [
+"nuvio_sport_dlv_ch_644_tcm"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_644_tcm"
+},
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/tcm/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TCM.us"
+},
+{
+"t": "iptv",
+"url": "https://turnerlive.warnermediacdn.com/hls/live/2023186/tcmeast/noslate/VIDEO_1_5128000.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TCM.us"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a02s",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0jw/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://158.172.217.18:8000/play/a038/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://38.190.100.202:8000/play/a07c/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.224.255.210:8001/play/a0qw/index.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tcm-us.png",
+"epg": "465196",
+"pluto": null
+},
+{
+"num": 714,
+"name": "IFC",
+"cat": "Movies",
+"id": "iguani-714",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://23.237.104.106:8080/USA_IFC/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "IFC.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/18fnw800u8dhll0y42an5/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "ifc"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/ifc-us.png",
+"epg": "465081",
+"pluto": null
+},
+{
+"num": 715,
+"name": "The Movie Channel",
+"cat": "Movies",
+"id": "iguani-715",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://edge02.cdn.omxx.net/live/en/us/unit/the_movie_channel/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TheMovieChannel.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/16mresy17avykp0ewewao/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "tmc"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/the-movie-channel-us.png",
+"epg": "465365",
+"pluto": null
+},
+{
+"num": 716,
+"name": "Movies!",
+"cat": "Movies",
+"id": "iguani-716",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "Movies.us"
+},
+{
+"t": "iptv",
+"url": "https://bozztv.com/dvrfl03/hdirect/hdirect-ovair1-movies!/index.m3u8",
+"q": "480p",
+"ref": null,
+"ua": null,
+"ch": "Movies.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/movies-us.png",
+"epg": "516449",
+"pluto": null
+},
+{
+"num": 717,
+"name": "Lifetime Movies",
+"cat": "Movies",
+"id": "iguani-717",
+"ids": [],
+"sources": [
+{
+"t": "iptv",
+"url": "http://23.237.104.27:8080/USA_LMN/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "LifetimeMovies.us"
+},
+{
+"t": "dlhd",
+"id": 389,
+"emb": "https://waterera.net/e/xzwfgibysnbey"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1t9dc2w00br9sx13nldbm/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "lifetime-movies"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/lifetime-movies-us.png",
+"epg": "464929",
+"pluto": null
+},
+{
+"num": 801,
+"name": "Univision",
+"cat": "Spanish",
+"id": "nuvio_sport_dlv_ch_132_univision",
+"ids": [
+"nuvio_sport_dlv_ch_132_univision"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_132_univision"
+},
+{
+"t": "iptv",
+"url": "https://unidfp-nlds154.global.ssl.fastly.net/nlds/univisionnow/univision_chi2/as/live/univision_chi2_hd_pc.m3u8?t1=null",
+"q": "2160p",
+"ref": "http://tv.univision.com/player/channel/univision-chicago",
+"ua": null,
+"ch": "Univision.us"
+},
+{
+"t": "iptv",
+"url": "https://streaming-live-fcdn.api.prd.univisionnow.com/unieast/unieast.isml/hls/unieast.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "Univision.us"
+},
+{
+"t": "iptv",
+"url": "http://168.228.44.241:9997/play/a09d/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "Univision.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/1y0agop1si0do21153kpq/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "univision"
+},
+{
+"t": "iptv",
+"url": "http://45.167.1.138:8000/play/a06k",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://138.121.15.230:9002/UNIVISION/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.119.215.61:8000/play/a0kr/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://45.228.234.62:8000/play/a07a/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "http://181.78.106.127:5000/play/ca006/index.m3u8",
+"q": "FHD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/univision-us.png",
+"epg": "464782",
+"pluto": null
+},
+{
+"num": 802,
+"name": "Telemundo",
+"cat": "Spanish",
+"id": "nuvio_sport_dlv_ch_131_telemundo",
+"ids": [
+"nuvio_sport_dlv_ch_131_telemundo"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_131_telemundo"
+},
+{
+"t": "iptv",
+"url": "http://190.60.46.156:8089/TELEMUNDO/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TelemundoInternacional.us"
+},
+{
+"t": "iptv",
+"url": "http://138.121.15.230:9002/TELEMUNDO/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TelemundoInternacional.us"
+},
+{
+"t": "iptv",
+"url": "http://168.196.127.137:6001/play/a05t/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TelemundoInternacional.us"
+},
+{
+"t": "iptv",
+"url": "http://190.93.224.42/TELEMUNDO/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TelemundoInternacional.us"
+},
+{
+"t": "iptv",
+"url": "https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TelemundoCorpusChristi.us"
+},
+{
+"t": "iptv",
+"url": "https://streaming.onnethn.com/TELEMUNDO/index.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "TelemundoInternacional.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/09ltl4b04motoc143frk0/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "telemundo"
+},
+{
+"t": "iptv",
+"url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951225/hls/master.m3u8?ads.xumo_channelId=99951225&ads.xumo_streamId=99951225&ads.channelId=99951225&ads.channelName=telemundonoticiasca_us&ads.caid=TelemundoNoticiasCA&ads.csid=xumo_[PLATFORM]_TelemundoNoticiasCA_ssai&ads._fw_coppa=0&ads.xumo_contentId=3903&ads.xumo_contentName=TelemundoNoticiasCA&ads.xumo_providerId=3903&ads.xumo_providerName=TelemundoNoticiasCA&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads._fw_is_lat=[IS_LAT]&ads._fw_us_privacy=[CCPA_Value]&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]&ads.appName=XumoPlay",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d1rqgw5gocwo9i.cloudfront.net/10009/99991747/hls/master.m3u8?ads.xumo_channelId=99991747&ads._fw_ifa_type=[IFA_TYPE]&ads._fw_did=[IFA]&ads.amznappId=[AMZN_APP_ID]&ads.lat=[LAT]&ads.lon=[LON]&ads.os=[OS]&ads.osv=[OS_VERSION]&ads.asnw=169843&ads.afid=137391198&ads.sfid=16926452&ads.caid=xumo_telemundoaldia&ads.csid=xumo_[PLATFORM]_TelemundoNewsSports_ssai_cro&ads._fw_is_lat=0&ads._fw_us_privacy=[CCPA_Value]&ads._fw_coppa=0&ads.genre=[CONTENT_IMDB_GENRE]&ads._fw_content_category=[IAB_content_category]&ads._fw_content_language=[content_language]&ads._fw_content_genre=[content_genre]&ads._fw_content_rating=[content_rating]&ads.xumo_contentId=2561&ads.xumo_contentName=TelemundoNewsSports&ads.xumo_providerId=2561&ads.xumo_providerName=TelemundoNewsSports&ads.xumo_channelName=Telemundo%2520Al%2520Dia&ads._fw_deviceMake=[device_make]&ads._fw_device_model=[device_model]&ads._fw_devicetype=3-Connected_TV&ads.channelId=99991747&ads.xumo_platform=[PLATFORM]&ads.site_id=[publica_site_id]&ads.appName=xumo&ads.appVersion=[APP_VERSION]&ads._fw_app_bundle=[app_bundle]&ads._fw_app_store_url=[app_store_url]",
+"q": "Audio",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://jmp2.uk/plu-5cf96cc422df39f1a338d165.m3u8",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5cf96cc422df39f1a338d165/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+"q": "SD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://d368vp0qqzvkid.cloudfront.net/11603/88889705/hls/master.m3u8?ads.xumo_channelId=88889705a&ads.xumo_ifaType=&ads.xumo_providerId=3819&ads.xumo_providerName=NBCNPHI",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/telemundo-us.png",
+"epg": "464962",
+"pluto": null
+},
+{
+"num": 803,
+"name": "UniM\u00e1s",
+"cat": "Spanish",
+"id": "nuvio_sport_dlv_ch_133_unimas",
+"ids": [
+"nuvio_sport_dlv_ch_133_unimas"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_dlv_ch_133_unimas"
+},
+{
+"t": "iptv",
+"url": "https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "UniMas.us"
+},
+{
+"t": "iptv",
+"url": "http://168.228.44.241:9997/play/a09e/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "UniMas.us"
+},
+{
+"t": "iptv",
+"url": "https://unidfp-nlds158.global.ssl.fastly.net/nlds/univisionnow/unimas_west2/as/live/unimas_west2_hd_pc.m3u8?t1=null",
+"q": "1080p",
+"ref": "https://tv.univision.com",
+"ua": null,
+"ch": "UniMas.us"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/unimas-us.png",
+"epg": "464928",
+"pluto": null
+},
+{
+"num": 804,
+"name": "TUDN",
+"cat": "Spanish",
+"id": "nuvio_sport_cdn_ch_xx_tudn",
+"ids": [
+"nuvio_sport_cdn_ch_xx_tudn"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_tudn"
+},
+{
+"t": "iptv",
+"url": "https://streaming-live-fcdn.api.prd.univisionnow.com/tudn/tudn.isml/hls/tudn.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "TUDN.us"
+},
+{
+"t": "cdnlive",
+"id": "TUDN UHD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/tudn-us.png",
+"epg": "465174",
+"pluto": null
+},
+{
+"num": 805,
+"name": "ESPN Deportes",
+"cat": "Spanish",
+"id": "nuvio_sport_cdn_ch_xx_espn-deportes",
+"ids": [
+"nuvio_sport_cdn_ch_xx_espn-deportes"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_espn-deportes"
+},
+{
+"t": "iptv",
+"url": "http://168.228.194.242:48002/play/a0of/index.m3u8",
+"q": "1080p",
+"ref": null,
+"ua": null,
+"ch": "ESPNDeportes.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0nrho3t18foyt90zv7vs9/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "espn-deportes"
+},
+{
+"t": "cdnlive",
+"id": "ESPN Deportes US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/espn-deportes-us.png",
+"epg": "464949",
+"pluto": null
+},
+{
+"num": 806,
+"name": "FOX Deportes",
+"cat": "Spanish",
+"id": "nuvio_sport_cdn_ch_xx_fox-deportes",
+"ids": [
+"nuvio_sport_cdn_ch_xx_fox-deportes"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_fox-deportes"
+},
+{
+"t": "iptv",
+"url": "https://live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u8",
+"q": "720p",
+"ref": null,
+"ua": null,
+"ch": "FoxDeportes.us"
+},
+{
+"t": "iptv",
+"url": "https://cache0.wonvt.st/live/0abl34w0f29hih0e5qgvt/master.m3u8",
+"ref": "https://tvnow.st/",
+"via": "TVNow",
+"ch": "fox-deportes"
+},
+{
+"t": "cdnlive",
+"id": "Fox Deportes HD US",
+"code": ""
+},
+{
+"t": "iptv",
+"url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/63d0269d60bc8f000890facc/master.m3u8?advertisingId=&appName=web&appVersion=9.1.2&deviceDNT=0&deviceId=3381b567-a644-421d-b0ea-ad74513b1f1e&deviceMake=Chrome&deviceModel=web&deviceType=web&deviceVersion=126.0.0&sid=98147206-8436-4783-be66-3b669bb45cfe&userId=&serverSideAds=true",
+"q": "HD",
+"via": "usa-tv-next"
+},
+{
+"t": "iptv",
+"url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vkpoljjpkj/out/v1/502bcf68b3514cd28a220e6f0a43816f/cenc.mpd",
+"q": "SD",
+"via": "usa-tv-next"
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/live/logos/fox-deportes.png",
+"epg": "465156",
+"pluto": null
+},
+{
+"num": 807,
+"name": "NBC Universo",
+"cat": "Spanish",
+"id": "nuvio_sport_cdn_ch_xx_nbc-universo",
+"ids": [
+"nuvio_sport_cdn_ch_xx_nbc-universo"
+],
+"sources": [
+{
+"t": "ns",
+"id": "nuvio_sport_cdn_ch_xx_nbc-universo"
+},
+{
+"t": "dlhd",
+"id": 845,
+"emb": "https://waterera.net/e/d269ntfch9is"
+},
+{
+"t": "cdnlive",
+"id": "NBC Universo UHD US",
+"code": ""
+}
+],
+"logo": "https://cdn.jsdelivr.net/gh/tv-logo/tv-logos@main/countries/united-states/nbc-universo-us.png",
+"epg": "465329",
+"pluto": null
+}
+]
+}
