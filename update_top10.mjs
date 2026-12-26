@@ -298,5 +298,13 @@ async function trendingDigital() {
 const trending = await safely("trending digital", trendingDigital, []);
 console.log(`trending digital: ${trending.length} | ${trending.slice(0, 6).map((m) => m.name).join(", ")}`);
 
+// TMDB sometimes has no poster under the id JustWatch gives (A Christmas Carol, 2019): take the one Stremio shows.
+for (const m of lists.flatMap((l) => l.metas).filter((x) => !x.poster && /^tt\d+$/.test(x.id))) {
+  const url = `https://images.metahub.space/poster/medium/${m.id}/img`;
+  const r = await fetch(url, { method: "HEAD" }).catch(() => null);
+  if (r && r.ok) { m.poster = url; console.log(`backup poster: ${m.name}`); }
+  else console.log(`no poster anywhere: ${m.name}`);
+}
+
 fs.writeFileSync("top10.json", JSON.stringify({ updated: new Date().toISOString(), lists, trailers, trending }, null, 1));
 console.log(`wrote top10.json with ${lists.length} lists`);
