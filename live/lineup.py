@@ -240,7 +240,17 @@ TOP = [101,102,103,104,105,106,107,117,118,112, 201,202,203,205,207,209,211,214,
 # so "Switch link" never lands on them. The hourly language check (linklang.py) finds new ones automatically.
 FOREIGN = {"CNBC", "Nat Geo"}   # for these channels, the DEMOTE entries below are foreign feeds -> removed
 
-DEMOTE = {"FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: showed CNN on the emulator
+DEMOTE = {# 2026-12-26, looked at one by one: Telemundo Internacional (other programmes, no Premier League), a Corpus Christi
+          # station that shows a city camera, NBC 10 Philadelphia, and Pluto's "watch elsewhere" card
+          "Telemundo": ["iptv:http://190.60.46.156:8089/TELEMUNDO/index.m3u8",
+                        "iptv:http://138.121.15.230:9002/TELEMUNDO/index.m3u8",
+                        "iptv:http://168.196.127.137:6001/play/a05t/index.m3u8",
+                        "iptv:http://190.93.224.42/TELEMUNDO/index.m3u8",
+                        "iptv:https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8",
+                        "iptv:https://jmp2.uk/plu-5cf96cc422df39f1a338d165.m3u8",
+                        "iptv:https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5cf96cc422df39f1a338d165/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+                        "iptv:https://d368vp0qqzvkid.cloudfront.net/11603/88889705/hls/master.m3u8?ads.xumo_channelId=88889705a&ads.xumo_ifaType=&ads.xumo_providerId=3819&ads.xumo_providerName=NBCNPHI"],
+          "FOX News": ["ns:nuvio_sport_cdn_ch_xx_fox-news"],   # 2026-11-29: showed CNN on the emulator
           # 2026-11-30: only cdnlive "CNBC US" is the US feed (US drug ads, Shark Tank at night). The others are
           # CNBC Arabia (Arabic), CNBC Bazaar (Hindi), CNBC International/Europe (Squawk Box at 7 PM ET)
           "CNBC": ["ns:nuvio_sport_cdn_ch_xx_cnbc", "iptv:https://cnbc-live.akamaized.net/cnbc/master.m3u8",
