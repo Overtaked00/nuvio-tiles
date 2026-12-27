@@ -9,6 +9,7 @@ import concurrent.futures as cf, datetime, json, os, re, sys, time, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "latino.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+OUR_LOGOS = "https://cdn.jsdelivr.net/gh/Overtaked00/nuvio-tiles@main/live/logos/"
 KEEP, HIST = 6, 12
 E, M, C, L, N, P = "Ecuador", "México", "Colombia", "Chile", "Novelas", "Cine y series"
 # Seen on 2026-12-26 with another channel's picture, so left out: Gamavisión (showed TV UNAM), Win+ Fútbol (Red+).
@@ -36,6 +37,12 @@ LATINO = [
  (893,"Space",P,["Space.ar"]), (894,"Golden Plus",P,["GoldenPlus.mx"]), (895,"Studio Universal",P,["StudioUniversalLatinAmerica.us"]),
  (896,"Estrella TV",P,["EstrellaTV.us"]), (897,"FX",P,["FXLatinAmerica.us","FX.mx"]),
 ]
+
+def our_logo(num):
+    """Our own copy, with its dark parts made white for the app's dark background. Wikipedia answers "429 Too Many
+    Requests" to the TV, so a channel without a copy here can come up blank: add live/logos/latino-<number>.png."""
+    f = f"latino-{num}.png"
+    return OUR_LOGOS + f if os.path.exists(os.path.join(HERE, "logos", f)) else None
 
 def get(url, h, n, timeout=8):
     r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, **h}), timeout=timeout)
@@ -99,7 +106,7 @@ def main():
         pick = (pick + [s for s in good if s not in pick])[:KEEP] or old.get(num, {}).get("sources", [])
         if pick:
             out.append({"num": num, "name": name, "cat": cat, "region": cat, "id": f"iguani-{num}", "ids": [], "sources": pick,
-                        "logo": next((logos[i] for i in ids if i in logos), None) or old.get(num, {}).get("logo"),
+                        "logo": our_logo(num) or next((logos[i] for i in ids if i in logos), None) or old.get(num, {}).get("logo"),
                         "links": sum(1 for s in pick if s.get("home") or s["hist"][-1])})
     if old and len(out) < 0.8 * len(old): sys.exit(f"only {len(out)} of {len(old)} channels: keeping the last list")
     json.dump({"updated": datetime.datetime.now(datetime.timezone.utc).isoformat()[:19] + "Z", "channels": out}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
